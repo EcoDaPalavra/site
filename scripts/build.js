@@ -315,7 +315,7 @@ async function main() {
 
   const postEntries=posts.map(p=>({loc:SITE_URL+postPath(p),lastmod:modified(p),images:featuredImages(p)}));
   const pageEntries=pages.map(p=>({loc:SITE_URL+pagePath(p,pageById),lastmod:modified(p),images:featuredImages(p)}));
-  if(!pageEntries.some(e=>e.loc===SITE_URL+"/liturgia-diaria/")) pageEntries.push({loc:SITE_URL+"/liturgia-diaria/",lastmod:latest,images:[]});
+  if(!pageEntries.some(e=>e.loc===SITE_URL+"/liturgia-diaria/")) pageEntries.push({loc:SITE_URL+"/liturgia-diaria/",lastmod:modified(sortedPosts[0]) || modified(pages[0]) || new Date().toISOString(),images:[]});
   writeUrlset("post-sitemap.xml",postEntries);
   writeUrlset("page-sitemap.xml",pageEntries);
   writeUrlset("category-sitemap.xml",categoryEntries);
