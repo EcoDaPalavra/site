@@ -221,15 +221,11 @@ async function main() {
   writeUrlset("page-sitemap.xml",pageEntries);
   writeUrlset("category-sitemap.xml",categoryEntries);
   const tagFiles=[];
-  for(let i=0;i<tagEntries.length;i+=SITEMAP_CHUNK_SIZE){
-    const number=Math.floor(i/SITEMAP_CHUNK_SIZE)+1;
-    const filename="post_tag-sitemap"+number+".xml";
-    writeUrlset(filename,tagEntries.slice(i,i+SITEMAP_CHUNK_SIZE));
+  const tagSitemapCount=Math.max(3,Math.ceil(tagEntries.length/SITEMAP_CHUNK_SIZE));
+  for(let i=0;i<tagSitemapCount;i++){
+    const filename="post_tag-sitemap"+(i+1)+".xml";
+    writeUrlset(filename,tagEntries.slice(i*SITEMAP_CHUNK_SIZE,(i+1)*SITEMAP_CHUNK_SIZE));
     tagFiles.push(filename);
-  }
-  if(!tagFiles.length){
-    writeUrlset("post_tag-sitemap1.xml",[]);
-    tagFiles.push("post_tag-sitemap1.xml");
   }
   const sitemapFiles=["post-sitemap.xml","page-sitemap.xml","category-sitemap.xml"].concat(tagFiles);
   const latest=posts.concat(pages,categories,tags).map(modified).filter(Boolean).sort().pop() || new Date().toISOString();
