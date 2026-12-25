@@ -272,6 +272,8 @@ async function main() {
   const publicationCards=sortedPosts.map(p=>'<article class="post-card"><a class="post-card-image" href="'+urlPath(postPath(p))+'">'+imageFor(p,"")+'</a><div class="post-card-content"><p class="post-meta">'+esc(dateFor(p))+'</p><h2><a href="'+urlPath(postPath(p))+'">'+esc(plain(p.title&&p.title.rendered||"Sem título"))+'</a></h2><p>'+esc(excerptFor(p).slice(0,150))+'</p><a class="text-link" href="'+urlPath(postPath(p))+'">Leia mais →</a></div></article>').join("");
   write(path.join(OUT,"publicacoes","index.html"),shell("Todas as publicações",'<header class="archive-intro"><p class="eyebrow">Arquivo completo</p><h1>Todas as publicações</h1><p>Artigos organizados do mais recente para o mais antigo.</p></header><div class="post-grid">'+publicationCards+'</div>',"Todas as publicações do Eco da Palavra, da mais recente para a mais antiga.",SITE_URL+"/publicacoes/"));
   write(path.join(OUT,"assets/style.css"),css());
+  const liturgySource=fs.readFileSync(path.join(process.cwd(),"pages/liturgia-diaria.html"),"utf8");
+  write(path.join(OUT,"liturgia-diaria","index.html"),liturgySource.replace(/__BASE_PATH__/g,BASE_PATH));
   write(path.join(OUT,"404.html"),shell("Página não encontrada","<h1>Página não encontrada</h1>","Página não encontrada.",SITE_URL+urlPath("404.html")));
   write(path.join(OUT,"robots.txt"),"User-agent: *\nAllow: /\nSitemap: "+SITE_URL+"/sitemap_index.xml\n");
 
