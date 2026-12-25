@@ -3,7 +3,7 @@ const path = require("node:path");
 const OUT = path.join(process.cwd(), "dist");
 const SITE = "https://ecodapalavra.com.br";
 const BASE = String(process.env.BASE_PATH || "/site/").replace(/^\/?/, "/").replace(/\/?$/, "/");
-const DATA_URL = "https://raw.githubusercontent.com/JosueSantos/wp-biblia-ave-maria-plugin/d857cf78db55f1a9fc4e50d2cdc33e670ec36ef5/bibliaAveMaria.json";
+const DATA_DIR = path.join(process.cwd(), "data", "biblia-ave-maria");
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug = v => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function write(file, data) { fs.mkdirSync(path.dirname(file), {recursive:true}); fs.writeFileSync(file,data,"utf8"); }
@@ -32,19 +32,18 @@ function bookLd(book,s,desc) {
   return {"@context":"https://schema.org","@type":"Book","name":book.nome+" — Bíblia Ave Maria","inLanguage":"pt-BR","url":SITE+"/biblia/"+s+"/","description":desc,"isPartOf":{"@type":"Book","name":"Bíblia Ave Maria"},"publisher":{"@type":"Organization","name":"Eco da Palavra","url":SITE}};
 }
 async function main() {
-  let response=null;
-  let lastError=null;
-  for(let attempt=0;attempt<4;attempt++){
-    try{
-      response=await fetch(DATA_URL,{headers:{"User-Agent":"EcoDaPalavra-static-build/1.0","Accept":"application/json"}});
-      if(response.ok) break;
-      if(response.status<500 && response.status!==429) break;
-      lastError=new Error("HTTP "+response.status);
-    }catch(error){lastError=error;}
-    if(attempt<3) await new Promise(resolve=>setTimeout(resolve,500*Math.pow(2,attempt)));
+  const data = {antigoTestamento:[], novoTestamento:[]};
+  const shards = fs.readdirSync(DATA_DIR).filter(name => /^parte-\\d+\\.json$/.test(name)).sort();
+  if (!shards.length) throw Error("Base local da Bíblia não encontrada em "+DATA_DIR);
+  for (const name of shards) {
+    const shard = JSON.parse(fs.readFileSync(path.join(DATA_DIR,name),"utf8"));
+    for (const [testament,list] of Object.entries(shard)) {
+      if (!Array.isArray(data[testament]) || !Array.isArray(list)) throw Error("Estrutura inválida na base local: "+name);
+      data[testament].push(...list);
+    }
   }
-  if(!response||!response.ok) throw Error("Falha ao baixar JSON da Bíblia após tentativas: "+(lastError?lastError.message:"HTTP "+(response&&response.status)));
-  const data=await response.json();
+  const totalBooks = Object.values(data).reduce((n,list)=>n+list.length,0);
+  if (totalBooks !== 73) throw Error("Base local incompleta: "+totalBooks+" livros.");
   const groups=Object.entries(data);
   const books=groups.flatMap(([testament,list])=>list.map(book=>({testament,book})));
   if(books.length<60) throw Error("JSON incompleto: "+books.length+" livros.");
