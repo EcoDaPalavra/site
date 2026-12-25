@@ -24,13 +24,17 @@ jobs:
         env:
           BASE_PATH: /site/
         run: node scripts/build.js
+      - name: Generate Bible pages
+        env:
+          BASE_PATH: /site/
+        run: node scripts/build-biblia.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: \${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
     steps:
