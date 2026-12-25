@@ -280,8 +280,8 @@ async function main() {
   }
   for(const p of pages) renderPage(p,pageById,sortedPosts);
   const reflectionCategory=categories.find(c=>{
-    const name=String(c.name||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
-    const slug=String(c.slug||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
+    const name=String(c.name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    const slug=String(c.slug||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
     return name==="reflexao dominical" || slug==="reflexao-dominical";
   });
   const reflectionPosts=reflectionCategory
