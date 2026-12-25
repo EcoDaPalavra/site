@@ -20,7 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/build.js
+      - name: Generate static site
+        env:
+          BASE_PATH: /site/
+        run: node scripts/build.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
