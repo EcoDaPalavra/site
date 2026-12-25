@@ -1,0 +1,33 @@
+name: Validate static Bible
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/build-biblia.js"
+      - ".github/workflows/deploy.yml"
+      - ".github/workflows/validate-biblia.yml"
+      - "scripts/build.js"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Bible generator syntax
+        run: node --check scripts/build-biblia.js
+      - name: Build static site
+        env:
+          BASE_PATH: /site/
+        run: node scripts/build.js
+      - name: Generate and verify Bible pages
+        env:
+          BASE_PATH: /site/
+        run: |
+          node scripts/build-biblia.js
+          test -s dist/biblia/index.html
+          test -s dist/biblia/genesis/index.html
+          test -s dist/biblia/genesis/1/index.html
+          grep -q "No princípio, Deus criou o céu e a terra" dist/biblia/genesis/1/index.html
+          grep -q "biblia-sitemap.xml" dist/sitemap_index.xml

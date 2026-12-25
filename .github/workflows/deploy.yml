@@ -24,6 +24,10 @@ jobs:
         env:
           BASE_PATH: /site/
         run: node scripts/build.js
+      - name: Generate Bible pages
+        env:
+          BASE_PATH: /site/
+        run: node scripts/build-biblia.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
