@@ -33,7 +33,7 @@ function bookLd(book,s,desc) {
 }
 async function main() {
   const data = {antigoTestamento:[], novoTestamento:[]};
-  const shards = fs.readdirSync(DATA_DIR).filter(name => /^parte-\\d+\\.json$/.test(name)).sort();
+  const shards = fs.readdirSync(DATA_DIR).filter(name => /^parte-\d+\.json$/.test(name)).sort();
   if (!shards.length) throw Error("Base local da Bíblia não encontrada em "+DATA_DIR);
   for (const name of shards) {
     const shard = JSON.parse(fs.readFileSync(path.join(DATA_DIR,name),"utf8"));
