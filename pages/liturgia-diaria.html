@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Liturgia Diária — Leituras do dia">
   <meta name="twitter:description" content="Acompanhe as leituras e o Evangelho do dia.">
+  <link rel="stylesheet" href="__BASE_PATH__assets/accessibility.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%237b342e'/%3E%3Cpath d='M20 7v26M12 14h16' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
     :root{--bg:#f7f5f0;--surface:#fff;--surface-2:#f1eee8;--text:#282622;--muted:#77736c;--line:#e7e2d9;--accent:#783b35;--accent-2:#9b5b4f;--accent-soft:#f4e9e5;--shadow:0 8px 30px rgba(45,35,25,.055);--reading-size:17px;--radius:17px}
@@ -70,13 +71,14 @@
   </script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Pular para o conteúdo</a>
 <header class="topbar">
   <a class="brand" href="__BASE_PATH__" aria-label="Eco da Palavra - início"><img class="brand-logo" src="https://ecodapalavra8.wordpress.com/wp-content/uploads/2026/12/62837-eco-removebg-preview.png" alt="Eco da Palavra"><span class="brand-copy"><span class="brand-name">Liturgia Diária</span><span class="brand-sub">Palavra de Deus para cada dia</span></span></a><nav class="lit-nav" aria-label="Navegação principal"><a href="__BASE_PATH__">Início</a><a href="__BASE_PATH__publicacoes/">Publicações</a><a href="https://instagram.com/artjosumarq" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
   <span class="top-spacer"></span>
   <button class="icon-btn" id="printBtn" title="Imprimir liturgia" aria-label="Imprimir liturgia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/><path d="M17 11h.01"/></svg></button>
   <button class="icon-btn" id="themeBtn" title="Alternar tema" aria-label="Alternar tema"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
 </header>
-<main class="page">
+<main class="page" id="main-content" tabindex="-1">
   <section class="intro"><div class="eyebrow">Liturgia da Igreja</div><h1>A Palavra de cada dia</h1><p>Encontre as leituras da celebração, acompanhe o salmo e medite o Evangelho. Escolha uma data no calendário para navegar.</p></section>
   <div class="mobile-calendar">
     <div class="panel"><div class="calendar-head"><span class="month-label" id="mobileMonthLabel"></span><span class="cal-nav"><button id="mobilePrev" aria-label="Mês anterior">‹</button><button id="mobileNext" aria-label="Próximo mês">›</button></span></div><div class="weekdays"><span> D </span><span> S </span><span> T </span><span> Q </span><span> Q </span><span> S </span><span> S </span></div><div class="calendar-grid" id="mobileCalendarGrid"></div><div class="calendar-actions"><button class="small-btn" id="mobileToday">Hoje</button><input class="date-input" type="date" id="mobileDateInput" aria-label="Escolher data"></div></div>
@@ -92,6 +94,7 @@
       <div id="relatedPosts"></div>
     </section>
   </div>
+  <section class="reading-assistant" aria-label="Leitura em voz alta"><div class="reading-assistant__title">Ouvir liturgia</div><div class="reading-assistant__controls"><button type="button" data-speech="play">Ouvir</button><button type="button" data-speech="pause" disabled>Pausar</button><button type="button" data-speech="stop" disabled>Parar</button><label>Velocidade <select data-speech="rate"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.5">1,5×</option></select></label></div><p class="reading-assistant__status" data-speech="status" aria-live="polite">A leitura usa a voz disponível no seu dispositivo.</p></section>
   <footer class="footer">Que a Palavra ilumine seu caminho.<br>Conteúdo consultado em tempo real na API Liturgia Diária.</footer>
 </main>
 <script>
@@ -286,5 +289,6 @@
   renderCalendar();loadDay();
 })();
 </script>
+<script src="__BASE_PATH__assets/accessibility.js" defer></script>
 </body>
 </html>
