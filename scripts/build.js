@@ -132,25 +132,44 @@ function chordPress(raw) {
   }
   return '<div class="song">'+out.join("\n")+'</div>';
 }
-function renderPost(p) {
-  const title=p.title && p.title.rendered || "Sem título";
-  const c=p.content && p.content.rendered || "";
-  const m=c.match(/\[chordpress\b[^\]]*\]([\s\S]*?)\[\/chordpress\]/i);
-  let body=c;
-  if(m){
-    const before=c.slice(0,m.index);
-    const image=featuredImages(p)[0] || "";
+function renderPost(p, allPosts, allTags) {
+  const title=plain(p.title && p.title.rendered || "Sem título");
+  const raw=p.content && p.content.rendered || "";
+  const chord=raw.match(/\[chordpress\b[^\]]*\]([\s\S]*?)\[\/chordpress\]/i);
+  const image=featuredImages(p)[0] || "";
+  let content=raw;
+  if(chord){
+    const before=raw.slice(0,chord.index);
     const video=before.match(/youtube\.com\/embed\/([A-Za-z0-9_-]+)/);
-    const intro=plain(before).replace(/\s+/g," ").trim();
-    body=(image?'<img class="cover" src="'+esc(image)+'" alt="'+esc(title)+'">':"")+
-      (intro?'<p class="intro">'+esc(intro)+'</p>':"")+
+    const intro=plain(before);
+    content=(intro?'<p class="post-intro">'+esc(intro)+'</p>':"")+
       (video?'<div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+video[1]+'" title="'+esc(title)+'" allowfullscreen></iframe></div>':"")+
-      chordPress(m[1])+'<p class="print"><button onclick="window.print()">Imprimir</button></p>';
+      chordPress(chord[1])+'<p class="print"><button onclick="window.print()">Imprimir</button></p>';
   }
-  const desc=plain(p.excerpt && p.excerpt.rendered || "").slice(0,155);
-  const route=postPath(p);
-  write(path.join(OUT,route.replace(/^\/|\/$/g,""),"index.html"),
-    shell(title,'<article><h1>'+esc(title)+'</h1>'+body+'</article>',desc,SITE_URL+route));
+  const route=postPath(p), canonical=SITE_URL+route, d=new Date(p.date);
+  const dateLabel=Number.isNaN(d.getTime())?"":d.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric",timeZone:"UTC"});
+  const tags=(allTags||[]).filter(t=>(p.tags||[]).includes(t.id));
+  const tagHtml=tags.length?'<nav class="post-tags" aria-label="Assuntos deste artigo">'+tags.map(t=>'<a href="'+urlPath("tag/"+t.slug)+'">'+esc(plain(t.name))+'</a>').join("")+'</nav>':"";
+  const sorted=(allPosts||[]).slice().sort((x,y)=>String(y.date).localeCompare(String(x.date)));
+  const index=sorted.findIndex(x=>x.id===p.id), newer=index>0?sorted[index-1]:null, older=index>=0?sorted[index+1]:null;
+  function neighbor(item,label){return item?'<a class="post-neighbor" href="'+urlPath(postPath(item))+'"><small>'+label+'</small><strong>'+esc(plain(item.title&&item.title.rendered||"Sem título"))+'</strong></a>':'<span class="post-neighbor is-empty"><small>'+label+'</small><strong>Não há outra publicação</strong></span>';}
+  const related=tags.flatMap(t=>(allPosts||[]).filter(x=>x.id!==p.id&&(x.tags||[]).includes(t.id))).filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i).sort((x,y)=>String(y.date).localeCompare(String(x.date))).slice(0,4);
+  const recommendations=related.length?related:sorted.filter(x=>x.id!==p.id).slice(0,4);
+  const relatedHtml=recommendations.length?'<section class="post-related"><h2>Veja também</h2><div class="related-post-grid">'+recommendations.map(x=>'<a href="'+urlPath(postPath(x))+'">'+(featuredImages(x)[0]?'<img src="'+esc(featuredImages(x)[0])+'" alt="" loading="lazy">':'')+'<span>'+esc(plain(x.title&&x.title.rendered||"Sem título"))+'</span></a>').join("")+'</div></section>':"";
+  const avatar="https://ecodapalavra8.wordpress.com/wp-content/uploads/2026/12/efa27-whatsapp-image-2025-04-01-at-08.07.22.jpeg";
+  const author='<section class="author-card"><img src="'+avatar+'" alt="Josué Marques" loading="lazy"><div><strong>Josué Marques</strong><p>Autor e escritor do Eco da Palavra</p><a href="https://instagram.com/artjosumarq" target="_blank" rel="noopener noreferrer">Acompanhe no Instagram</a></div></section>';
+  const instagram='<section class="instagram-card"><p class="eyebrow">Continue essa conexão</p><h2>O Eco também está no Instagram</h2><p>Reflexões, mensagens e novos conteúdos para acompanhar no dia a dia.</p><a class="instagram-follow" href="https://instagram.com/artjosumarq" target="_blank" rel="noopener noreferrer">◎ Seguir @artjosumarq</a></section>';
+  const share='<nav class="share-links" aria-label="Compartilhar artigo"><span>Compartilhe:</span><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(canonical)+'">Facebook</a><a target="_blank" rel="noopener noreferrer nofollow" href="https://api.whatsapp.com/send?text='+encodeURIComponent(title+" "+canonical)+'">WhatsApp</a><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(canonical)+'">LinkedIn</a><button type="button" class="copy-link" data-copy-url="'+esc(canonical)+'">Copiar link</button></nav>';
+  const article='<article class="post-article" id="post-'+p.id+'" data-post-url="'+esc(route)+'"><header class="post-header"><p class="post-meta">Publicado em <time datetime="'+esc(p.date)+'">'+esc(dateLabel)+'</time></p><h1>'+esc(title)+'</h1>'+tagHtml+'</header>'+(image?'<figure class="post-featured"><img src="'+esc(image)+'" alt="'+esc(title)+'" fetchpriority="high"><figcaption>'+esc(title)+'</figcaption></figure>':"")+'<div class="post-content">'+content+'</div>'+share+author+relatedHtml+'</article>';
+  const body='<div class="post-layout">'+article+'<aside class="post-sidebar" aria-label="Mais do Eco da Palavra">'+instagram+'<section class="post-navigation"><h2>Continue a leitura</h2>'+neighbor(newer,"Publicação mais recente")+neighbor(older,"Publicação mais antiga")+'</section>'+author+'</aside></div><nav class="chronological-nav" aria-label="Navegação cronológica">'+neighbor(newer,"Publicação mais recente")+neighbor(older,"Publicação mais antiga")+'</nav><div id="infinite-post-sentinel" aria-live="polite"></div><p class="infinite-fallback"><a href="'+urlPath("publicacoes")+'">Ver todas as publicações</a></p>';
+  let page=shell(title,body,plain(p.excerpt&&p.excerpt.rendered||title).slice(0,155),canonical);
+  page=page.replace('<meta property="og:type" content="website">','<meta property="og:type" content="article"><meta property="article:published_time" content="'+esc(p.date)+'"><meta property="article:modified_time" content="'+esc(p.modified||p.date)+'">');
+  if(image) page=page.replace('<meta property="og:image" content="'+LOGOS.shared+'">','<meta property="og:image" content="'+esc(image)+'">');
+  const jsonLd='<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","headline":title,"datePublished":p.date,"dateModified":p.modified||p.date,"mainEntityOfPage":canonical,"image":image?[image]:undefined,"author":{"@type":"Person","name":"Josué Marques","image":avatar},"publisher":{"@type":"Organization","name":"Eco da Palavra","logo":{"@type":"ImageObject","url":LOGOS.shared}}})+'</script>';
+  page=page.replace("</head>",jsonLd+"</head>");
+  const extra='<script>(function(){var b=document.querySelector(".copy-link");if(b)b.addEventListener("click",function(){var u=b.getAttribute("data-copy-url");if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){b.textContent="Link copiado";});else window.prompt("Copie o link:",u);});var box=document.getElementById("infinite-post-sentinel"),next="'+(older?urlPath(postPath(older)):"")+'",busy=false,done=!next;if(!box||done||!("IntersectionObserver"in window))return;var io=new IntersectionObserver(function(es){if(!es.some(function(e){return e.isIntersecting})||busy||done)return;busy=true;var msg=document.createElement("p");msg.className="infinite-loading";msg.textContent="Carregando a próxima publicação…";box.appendChild(msg);fetch(next).then(function(r){if(!r.ok)throw Error();return r.text();}).then(function(t){var doc=new DOMParser().parseFromString(t,"text/html"),art=doc.querySelector(".post-article");if(!art)throw Error();var clone=art.cloneNode(true);clone.classList.add("infinite-loaded-post");var label=document.createElement("h2");label.className="infinite-separator";label.textContent="Próxima publicação";clone.insertBefore(label,clone.firstChild);box.appendChild(clone);msg.remove();var links=doc.querySelectorAll(".chronological-nav .post-neighbor[href]");next=links.length?links[links.length-1].getAttribute("href"):"";done=!next;if(done)io.disconnect();}).catch(function(){msg.textContent="Não foi possível carregar automaticamente. Use os links de navegação cronológica."}).finally(function(){busy=false;});},{rootMargin:"700px 0px"});io.observe(box);})();</script>';
+  page=page.replace("</body>",extra+"</body>");
+  write(path.join(OUT,route.replace(/^\/|\/$/g,""),"index.html"),page);
 }
 function pagePath(p, byId) {
   if (p.parent && byId.has(p.parent)) return pagePath(byId.get(p.parent),byId) + p.slug + "/";
@@ -230,7 +249,7 @@ async function main() {
     const route=postPath(p);
     if(seen.has(route)) throw Error("URL duplicada entre artigos: "+route);
     seen.add(route);
-    renderPost(p);
+    renderPost(p,posts,tags);
   }
   for(const p of pages) renderPage(p,pageById);
 
