@@ -32,8 +32,18 @@ function bookLd(book,s,desc) {
   return {"@context":"https://schema.org","@type":"Book","name":book.nome+" — Bíblia Ave Maria","inLanguage":"pt-BR","url":SITE+"/biblia/"+s+"/","description":desc,"isPartOf":{"@type":"Book","name":"Bíblia Ave Maria"},"publisher":{"@type":"Organization","name":"Eco da Palavra","url":SITE}};
 }
 async function main() {
-  const response=await fetch(DATA_URL);
-  if(!response.ok) throw Error("Falha ao baixar JSON da Bíblia: HTTP "+response.status);
+  let response=null;
+  let lastError=null;
+  for(let attempt=0;attempt<4;attempt++){
+    try{
+      response=await fetch(DATA_URL,{headers:{"User-Agent":"EcoDaPalavra-static-build/1.0","Accept":"application/json"}});
+      if(response.ok) break;
+      if(response.status<500 && response.status!==429) break;
+      lastError=new Error("HTTP "+response.status);
+    }catch(error){lastError=error;}
+    if(attempt<3) await new Promise(resolve=>setTimeout(resolve,500*Math.pow(2,attempt)));
+  }
+  if(!response||!response.ok) throw Error("Falha ao baixar JSON da Bíblia após tentativas: "+(lastError?lastError.message:"HTTP "+(response&&response.status)));
   const data=await response.json();
   const groups=Object.entries(data);
   const books=groups.flatMap(([testament,list])=>list.map(book=>({testament,book})));
