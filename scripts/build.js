@@ -197,7 +197,7 @@ async function main() {
     const desc=plain(p.excerpt && p.excerpt.rendered || p.content && p.content.rendered || "").slice(0,180);
     return '<article class="card"><h2><a href="'+urlPath(postPath(p))+'">'+esc(title)+'</a></h2><p>'+esc(desc)+'</p></article>';
   }).join("");
-  write(path.join(OUT,"index.html"),shell("Início",'<h1>Eco da Palavra</h1><p>Fé, música e Palavra que transforma.</p>'+homeCards,"Fé, música e Palavra que transforma.",SITE_URL+urlPath("")));
+  write(path.join(OUT,"index.html"),shell("Início",'<h1>Eco da Palavra</h1><p>Fé, música e Palavra que transforma.</p>'+homeCards,"Fé, música e Palavra que transforma.",SITE_URL+"/"));
   write(path.join(OUT,"assets/style.css"),css());
   write(path.join(OUT,"404.html"),shell("Página não encontrada","<h1>Página não encontrada</h1>","Página não encontrada.",SITE_URL+urlPath("404.html")));
   write(path.join(OUT,"robots.txt"),"User-agent: *\nAllow: /\nSitemap: "+SITE_URL+"/sitemap_index.xml\n");
@@ -206,13 +206,13 @@ async function main() {
   for(const cat of categories){
     const items=posts.filter(p=>(p.categories||[]).includes(cat.id));
     renderArchive(cat.name,items,"category",cat.slug);
-    categoryEntries.push({loc:SITE_URL+"/category/"+cat.slug+"/",lastmod:modified(cat),images:[]});
+    categoryEntries.push({loc:SITE_URL+"/category/"+cat.slug+"/",lastmod:items.map(modified).filter(Boolean).sort().pop() || modified(cat),images:Array.from(new Set(items.flatMap(featuredImages)))});
   }
   const tagEntries=[];
   for(const tag of tags){
     const items=posts.filter(p=>(p.tags||[]).includes(tag.id));
     renderArchive(tag.name,items,"tag",tag.slug);
-    tagEntries.push({loc:SITE_URL+"/tag/"+tag.slug+"/",lastmod:modified(tag),images:[]});
+    tagEntries.push({loc:SITE_URL+"/tag/"+tag.slug+"/",lastmod:items.map(modified).filter(Boolean).sort().pop() || modified(tag),images:Array.from(new Set(items.flatMap(featuredImages)))});
   }
 
   const postEntries=posts.map(p=>({loc:SITE_URL+postPath(p),lastmod:modified(p),images:featuredImages(p)}));
