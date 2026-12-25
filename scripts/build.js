@@ -7,7 +7,7 @@ const BASE_PATH = normalizeBasePath(process.env.BASE_PATH || "/site/");
 const OUT = path.join(process.cwd(), "dist");
 const SITEMAP_CHUNK_SIZE = 1000;
 const LOGOS = {
-  header: "https://ecodapalavra8.wordpress.com/wp-content/uploads/2026/12/dd84b-logo-principal-header.png",
+  header: "https://ecodapalavra8.wordpress.com/wp-content/uploads/2026/12/62837-eco-removebg-preview.png",
   shared: "https://ecodapalavra8.wordpress.com/wp-content/uploads/2026/12/655a8-logo-eco-da-palavra-para-shared.png",
   faviconDark: "https://ecodapalavra8.wordpress.com/wp-content/uploads/2026/12/24dac-logo_favicon_escura__112x112.png",
   horizontal: "https://ecodapalavra8.wordpress.com/wp-content/uploads/2026/12/34221-logo-horizontal.png",
@@ -30,7 +30,12 @@ function xml(v) {
   return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
 }
 function plain(h) {
-  return String(h || "").replace(/<br\s*\/?>/gi,"\n").replace(/<\/p>/gi,"\n").replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/&#8211;/g,"–").replace(/&#8217;/g,"’").replace(/&#038;|&amp;/g,"&").replace(/&quot;/g,'"').trim();
+  const named = {nbsp:" ",amp:"&",quot:'"' ,apos:"\'",lt:"<",gt:">",ndash:"–",mdash:"—",lsquo:"‘",rsquo:"’",ldquo:"“",rdquo:"”",hellip:"…",copy:"©",reg:"®",trade:"™",bull:"•"};
+  const stripped = String(h || "").replace(/<br\s*\/?>/gi,"\n").replace(/<\/p>/gi,"\n").replace(/<[^>]*>/g,"");
+  return stripped.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(all,key)=>{
+    if(key[0]==="#"){const hex=key[1].toLowerCase()==="x";const n=parseInt(key.slice(hex?2:1),hex?16:10);return Number.isFinite(n)&&n>0&&n<=0x10ffff?String.fromCodePoint(n):all;}
+    return Object.prototype.hasOwnProperty.call(named,key)?named[key]:all;
+  }).replace(/\s+/g," ").trim();
 }
 function write(file, data) {
   fs.mkdirSync(path.dirname(file),{recursive:true});
