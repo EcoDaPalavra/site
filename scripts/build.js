@@ -118,8 +118,8 @@ function chordLine(line) {
 }
 function chordPress(raw) {
   const source=String(raw||"")
-    .replace(/<br\\s*\\/?\\s*>/gi,"\n")
-    .replace(/<\\/(?:p|div|li|section)>/gi,"\n")
+    .replace(/<br\s*\/?\s*>/gi,"\n")
+    .replace(/<\/(?:p|div|li|section)>/gi,"\n")
     .replace(/<[^>]*>/g,"")
     .replace(/&nbsp;/gi," ")
     .replace(/&amp;/gi,"&")
@@ -130,14 +130,14 @@ function chordPress(raw) {
   const lines=source.split(/\r?\n/).map(x=>x.trim()).filter(Boolean), out=[];
   for(const line of lines){
     let m;
-    if((m=line.match(/^\\{title:\\s*(.*?)\\}$/i))){out.push('<h2 class="song-title">'+esc(m[1])+'</h2>');continue;}
-    if((m=line.match(/^\\{composer:\\s*(.*?)\\}$/i))){out.push('<p class="song-composer">Música: '+esc(m[1])+'</p>');continue;}
-    if((m=line.match(/^\\{comment:\\s*(.*?)\\}$/i))){out.push('<h3 class="song-comment">'+esc(m[1])+'</h3>');continue;}
-    if(/^\\{start_of_chorus\\}$/i.test(line)){out.push('<section class="chorus">');continue;}
-    if(/^\\{end_of_chorus\\}$/i.test(line)){out.push('</section>');continue;}
-    if(/^\\{start_of_verse\\}$/i.test(line)){out.push('<section class="verse">');continue;}
-    if(/^\\{end_of_verse\\}$/i.test(line)){out.push('</section>');continue;}
-    if(/^\\{/.test(line)) continue;
+    if((m=line.match(/^\{title:\s*(.*?)\}$/i))){out.push('<h2 class="song-title">'+esc(m[1])+'</h2>');continue;}
+    if((m=line.match(/^\{composer:\s*(.*?)\}$/i))){out.push('<p class="song-composer">Música: '+esc(m[1])+'</p>');continue;}
+    if((m=line.match(/^\{comment:\s*(.*?)\}$/i))){out.push('<h3 class="song-comment">'+esc(m[1])+'</h3>');continue;}
+    if(/^\{start_of_chorus\}$/i.test(line)){out.push('<section class="chorus">');continue;}
+    if(/^\{end_of_chorus\}$/i.test(line)){out.push('</section>');continue;}
+    if(/^\{start_of_verse\}$/i.test(line)){out.push('<section class="verse">');continue;}
+    if(/^\{end_of_verse\}$/i.test(line)){out.push('</section>');continue;}
+    if(/^\{/.test(line)) continue;
     out.push(chordLine(line));
   }
   return '<div class="song">'+out.join("\n")+'</div>';
