@@ -1,0 +1,40 @@
+name: Validate accessibility and speech
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "assets/accessibility.*"
+      - "scripts/build.js"
+      - "scripts/build-biblia.js"
+      - "pages/liturgia-diaria.html"
+      - ".github/workflows/validate-accessibility.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check scripts/build.js
+          node --check scripts/build-biblia.js
+          node --check assets/accessibility.js
+      - name: Build site and Bible
+        env:
+          BASE_PATH: /site/
+        run: |
+          node scripts/build.js
+          node scripts/build-biblia.js
+      - name: Verify accessibility features in generated pages
+        run: |
+          test -s dist/assets/accessibility.css
+          test -s dist/assets/accessibility.js
+          grep -q 'Pular para o conteúdo' dist/index.html
+          grep -q 'data-speech="play"' dist/index.html
+          grep -q 'data-speech="play"' dist/liturgia-diaria/index.html
+          grep -q 'data-speech="play"' dist/biblia/index.html
+          grep -q 'data-speech="play"' dist/biblia/genesis/1/index.html
+          grep -q 'prefers-reduced-motion' dist/assets/accessibility.css
+          grep -q 'SpeechSynthesisUtterance' dist/assets/accessibility.js

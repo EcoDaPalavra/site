@@ -1,0 +1,17 @@
+(function(){
+"use strict";
+var panel=document.querySelector(".reading-assistant");if(!panel)return;
+var synth=window.speechSynthesis,supported=!!(synth&&window.SpeechSynthesisUtterance);
+var play=panel.querySelector('[data-speech="play"]'),pause=panel.querySelector('[data-speech="pause"]'),stop=panel.querySelector('[data-speech="stop"]'),rate=panel.querySelector('[data-speech="rate"]'),status=panel.querySelector('[data-speech="status"]');
+if(!supported){status.textContent="A leitura em voz alta não está disponível neste navegador.";play.disabled=pause.disabled=stop.disabled=true;return;}
+var chunks=[],index=0,active=false,paused=false,runId=0;
+function getText(){var root=document.querySelector(".post-content")||document.querySelector(".bible-main")||document.querySelector(".page")||document.querySelector("main#main-content")||document.querySelector("main.container");if(!root)return[];var clone=root.cloneNode(true);clone.querySelectorAll("script,style,nav,button,input,select,textarea,form,.sidebar,.calendar-panel,.mobile-calendar,.tools-row,.reading-assistant,.bible-chapter-nav,.bible-search,.post-related,.post-tags,.song-tools,.print,.video").forEach(function(n){n.remove();});return (clone.innerText||clone.textContent||"").split(/\n+/).map(function(s){return s.replace(/\s+/g," ").trim();}).filter(function(s){return s.length>1;});}
+function update(){play.disabled=active&&!paused;pause.disabled=!active||paused;stop.disabled=!active;pause.textContent=paused?"Continuar":"Pausar";}
+function finish(id){if(id!==runId)return;active=false;paused=false;chunks=[];index=0;status.textContent="Leitura concluída.";update();}
+function speakNext(id){if(id!==runId||paused||!active)return;if(index>=chunks.length){finish(id);return;}var u=new SpeechSynthesisUtterance(chunks[index++]);u.lang="pt-BR";u.rate=Number(rate.value)||1;var voices=synth.getVoices();var v=voices.find(function(x){return /^pt-BR$/i.test(x.lang);})||voices.find(function(x){return /^pt/i.test(x.lang);});if(v)u.voice=v;u.onend=function(){speakNext(id);};u.onerror=function(e){if(e.error!=="canceled"&&e.error!=="interrupted"){status.textContent="Não foi possível continuar a leitura.";finish(id);}};synth.speak(u);status.textContent="Lendo trecho "+index+" de "+chunks.length+".";}
+play.addEventListener("click",function(){if(active&&paused){paused=false;synth.resume();update();status.textContent="Leitura retomada.";return;}chunks=getText();if(!chunks.length){status.textContent="Não encontrei texto disponível para leitura nesta página.";return;}runId++;var id=runId;synth.cancel();index=0;active=true;paused=false;update();status.textContent="Preparando leitura…";speakNext(id);});
+pause.addEventListener("click",function(){if(!active)return;if(paused){paused=false;synth.resume();status.textContent="Leitura retomada.";}else{paused=true;synth.pause();status.textContent="Leitura pausada.";}update();});
+stop.addEventListener("click",function(){runId++;synth.cancel();active=false;paused=false;chunks=[];index=0;status.textContent="Leitura interrompida.";update();});
+rate.addEventListener("change",function(){if(active&&!paused)status.textContent="A nova velocidade será aplicada ao próximo trecho.";});
+window.addEventListener("pagehide",function(){runId++;synth.cancel();});update();
+})();
