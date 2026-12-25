@@ -190,7 +190,7 @@ function renderPage(p, byId, allPosts) {
     }).join("");
     body+='<section class="home-section about-latest" aria-labelledby="about-latest-title"><div class="section-heading"><div><p>Continue acompanhando</p><h2 id="about-latest-title">Últimas publicações</h2></div><a href="'+urlPath("publicacoes")+'">Todas as publicações →</a></div><div class="post-grid">'+cards+'</div></section>';
   }
-  write(path.join(OUT,route.replace(/^\/$|\/$/g,""),"index.html"),shell(title,body,plain(p.excerpt && p.excerpt.rendered || title),SITE_URL+route));
+  write(path.join(OUT,route.replace(/^\/|\/$/g,""),"index.html"),shell(title,body,plain(p.excerpt && p.excerpt.rendered || title),SITE_URL+route));
 }
 function renderArchive(title, items, kind, slug) {
   const route="/" + kind + "/" + slug + "/";
@@ -203,7 +203,7 @@ function renderArchive(title, items, kind, slug) {
     return '<article class="post-card"><a class="post-card-image" href="'+urlPath(href)+'">'+(image?'<img src="'+esc(image)+'" alt="'+esc(label)+'" loading="lazy">':'<span class="post-card-placeholder">Eco da Palavra</span>')+'</a><div class="post-card-content"><p class="post-meta">'+esc(date)+'</p><h2><a href="'+urlPath(href)+'">'+esc(label)+'</a></h2><p>'+esc(desc)+'</p><a class="text-link" href="'+urlPath(href)+'">Leia mais →</a></div></article>';
   }).join("");
   const body='<header class="archive-intro"><p class="eyebrow">Explore o conteúdo</p><h1>'+esc(title)+'</h1><p>Publicações relacionadas a este tema.</p></header><div class="post-grid">'+cards+'</div>';
-  write(path.join(OUT,route.replace(/^\/$|\/$/g,""),"index.html"),shell(title,body,"Conteúdos: "+title,SITE_URL+route));
+  write(path.join(OUT,route.replace(/^\/|\/$/g,""),"index.html"),shell(title,body,"Conteúdos: "+title,SITE_URL+route));
 }
 function sitemapUrl(loc, lastmod, images) {
   let out="<url><loc>"+xml(loc)+"</loc>";
