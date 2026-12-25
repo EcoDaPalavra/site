@@ -74,7 +74,7 @@ function shell(title, body, description, canonical) {
     '"><meta property="og:type" content="website"><meta property="og:title" content="' + esc(title) +
     '"><meta property="og:description" content="' + desc +
     '"><meta property="og:url" content="' + esc(canonicalUrl) +
-    '"><link rel="preconnect" href="https://i0.wp.com"><link rel="stylesheet" href="' + urlPath("assets/style.css") +
+    '"><link rel="preconnect" href="https://i0.wp.com"><link rel="stylesheet" href="' + BASE_PATH + "assets/style.css" +
     '"></head><body><div class="topline"></div><header class="site-header"><div class="header-inner"><a class="brand" href="' + urlPath("") +
     '"><span class="brand-mark">E</span><span class="brand-name">Eco <i>da</i> Palavra<small>Fé que se faz palavra e vida</small></span></a><nav class="main-nav" aria-label="Navegação principal"><a href="' + urlPath("") +
     '">Início</a><a href="' + urlPath("liturgia-diaria") +
