@@ -25,3 +25,63 @@ html[data-theme="dark"] .site-tool-button,html[data-theme="dark"] .font-tools bu
 html[data-theme="dark"] .reading-assistant button,html[data-theme="dark"] .reading-assistant select{background:#303744;color:#f3f1eb;border-color:#596273}
 
 @media print{.reading-assistant,.site-tools,[data-speech],.reading-assistant__controls,.reading-assistant__status{display:none!important}}
+
+/* Escala tipográfica: aplicada aos blocos de leitura que usam tamanhos explícitos. */
+body{font-size:calc(16px * var(--site-font-scale,1))}
+.post-content{font-size:calc(17px * var(--site-font-scale,1))!important}
+.about-page__body p{font-size:calc(17px * var(--site-font-scale,1))!important}
+.song .line{font-size:calc(16px * var(--site-font-scale,1))!important}
+.bible-verse{font-size:calc(17px * var(--site-font-scale,1))!important}
+.santo-story-section p{font-size:calc(17px * var(--site-font-scale,1))!important}
+.hero-copy p,.post-card-content>p:not(.post-meta){font-size:calc(15px * var(--site-font-scale,1))!important}
+.tag-cloud a,.post-tags a{font-size:calc(12px * var(--site-font-scale,1))!important}
+.tag-group li{font-size:calc(13px * var(--site-font-scale,1))!important}
+.reading-body,.psalm-line{font-size:calc(var(--reading-size,17px) * var(--site-font-scale,1))}
+
+/* Tema escuro: superfícies específicas das páginas editoriais e ferramentas. */
+html[data-theme="dark"] .home-hero{background:#20252e!important;border-color:#414854!important}
+html[data-theme="dark"] .home-hero .hero-copy{background:#232832!important;color:#e8e6e1!important}
+html[data-theme="dark"] .home-hero .hero-copy h2,
+html[data-theme="dark"] .home-hero .hero-copy p{color:#e8e6e1!important}
+html[data-theme="dark"] .home-hero .hero-copy .eyebrow{color:#e2bd80!important}
+html[data-theme="dark"] .about-page{background:#232832!important;color:#e8e6e1!important;border-color:#414854!important;box-shadow:none}
+html[data-theme="dark"] .about-page h1,
+html[data-theme="dark"] .about-page__body p,
+html[data-theme="dark"] .about-page__body strong{color:#e8e6e1!important}
+html[data-theme="dark"] .about-page__lead,
+html[data-theme="dark"] .about-page__eyebrow{color:#e2bd80!important;border-color:#414854!important}
+html[data-theme="dark"] .song{background:#232832!important;color:#e8e6e1!important;border-color:#414854!important}
+html[data-theme="dark"] .song section{background:transparent!important;border-color:#596273!important;color:#e8e6e1!important}
+html[data-theme="dark"] .song .chorus{background:#303744!important;border-color:#c39b62!important}
+html[data-theme="dark"] .song-title,
+html[data-theme="dark"] .song-comment,
+html[data-theme="dark"] .pair b{color:#e2bd80!important}
+html[data-theme="dark"] .song-composer,
+html[data-theme="dark"] .song-key,
+html[data-theme="dark"] .song-tools-label{color:#c6cbd4!important}
+html[data-theme="dark"] .song-tools{background:#1d222b!important;border-color:#414854!important;color:#e8e6e1!important}
+html[data-theme="dark"] .song-tools button{background:#303744!important;color:#f3f1eb!important;border-color:#596273!important}
+html[data-theme="dark"] .song-tools button:hover,
+html[data-theme="dark"] .song-tools button:focus-visible{background:#5369ba!important;border-color:#8093e2!important;color:#fff!important}
+html[data-theme="dark"] .post-tags a,
+html[data-theme="dark"] .tag-cloud a{background:#303744!important;color:#d5ddff!important;border-color:#596273!important}
+html[data-theme="dark"] .post-tags a:hover,
+html[data-theme="dark"] .tag-cloud a:hover{background:#5369ba!important;color:#fff!important;border-color:#8093e2!important}
+html[data-theme="dark"] .tag-group{background:#232832!important;border-color:#414854!important}
+html[data-theme="dark"] .tag-group h2,
+html[data-theme="dark"] .directory-title{color:#e2bd80!important;border-color:#414854!important}
+html[data-theme="dark"] .tag-group li{color:#e8e6e1!important;border-color:#414854!important}
+html[data-theme="dark"] .tag-group li a{color:#d5ddff!important}
+html[data-theme="dark"] .tag-group li span{color:#b9c0cc!important}
+html[data-theme="dark"] .bible-testament,
+html[data-theme="dark"] .bible-chapter,
+html[data-theme="dark"] .bible-reading{background:#232832!important;border-color:#414854!important;color:#e8e6e1!important}
+html[data-theme="dark"] .bible-testament h2,
+html[data-theme="dark"] .bible-chapter h2,
+html[data-theme="dark"] .bible-reading h2{color:#e2bd80!important;border-color:#414854!important}
+html[data-theme="dark"] .bible-book-grid a,
+html[data-theme="dark"] .bible-chapter-nav a,
+html[data-theme="dark"] .bible-prev-next a{background:#303744!important;color:#e8e6e1!important;border-color:#596273!important}
+html[data-theme="dark"] .bible-verse{color:#e8e6e1!important}
+html[data-theme="dark"] .bible-verse sup{color:#e2bd80!important}
+html[data-theme="dark"] .bible-book-grid a small{color:#c6cbd4!important}
