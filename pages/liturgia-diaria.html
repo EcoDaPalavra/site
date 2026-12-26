@@ -79,7 +79,10 @@
     .liturgy-actions{justify-content:flex-start;margin-top:12px}
     @media(max-width:850px){.site-header .header-inner{min-height:0;flex-wrap:wrap;padding:15px 0;gap:14px}.site-header .brand-logo{width:min(190px,52vw);max-height:60px}.site-header .nav-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;border:1px solid rgba(255,255,255,.45);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}.site-header .main-nav{display:none;flex:1 0 100%;width:100%;justify-content:flex-start;gap:8px 20px;padding:15px 18px}.site-header .main-nav.is-open{display:flex;background:rgba(13,28,83,.18)}.site-header .main-nav a{padding:9px 2px;font-size:13px}}
     @media(max-width:600px){.site-header .header-inner{width:90%}.site-header .brand-logo{width:min(180px,50vw);max-height:56px}}
-  </style>
+  .layout:has(>.site-sidebar){grid-template-columns:minmax(250px,280px) minmax(0,1fr) 245px}
+  .layout:has(>.site-sidebar)>.site-sidebar{position:sticky;top:84px}
+  @media(max-width:1200px){.layout:has(>.site-sidebar){grid-template-columns:260px minmax(0,1fr)}.layout:has(>.site-sidebar)>.site-sidebar{grid-column:2;position:static}}
+  @media(max-width:760px){.layout:has(>.site-sidebar){grid-template-columns:1fr}.layout:has(>.site-sidebar)>.site-sidebar{grid-column:1}}  </style>
   <script type="application/ld+json" id="structured-data">
   {"@context":"https://schema.org","@type":"WebPage","name":"Liturgia Diária","description":"Leituras, salmo responsorial e Evangelho do dia.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Eco da Palavra","url":"https://ecodapalavra.com.br/"}}
   </script>
@@ -102,6 +105,7 @@ __SITE_HEADER__
       <div class="source-note">Fonte dos textos litúrgicos: <a href="https://liturgiadiaria.edicoescnbb.com.br/" target="_blank" rel="noopener noreferrer">CNBB — Liturgia Diária</a>.</div>
       <div id="relatedPosts"></div>
     </section>
+    __SITE_SIDEBAR__
   </div>
 
   <footer class="footer">Que a Palavra ilumine seu caminho.<br>Conteúdo consultado em tempo real na API Liturgia Diária.</footer>
@@ -295,14 +299,14 @@ __SITE_HEADER__
     catch(err){if(token!==requestToken)return;$('liturgiaContent').innerHTML=`<div class="error"><strong>Não foi possível carregar a liturgia.</strong>${escapeHTML(err.message||'Verifique sua conexão e tente novamente.')}<br>Confira se a API está disponível e se permite requisições deste endereço.<br><button class="small-btn" id="retryBtn">Tentar novamente</button></div>`;$('retryBtn').addEventListener('click',loadDay);}
     finally{if(token===requestToken)document.querySelector('.content').setAttribute('aria-busy','false')}
   }
-  function setTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem('liturgia-theme',theme);$('themeIcon').innerHTML=theme==='dark'?'<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#171715':'#f7f5f0'}
+  function setTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem('eco-site-theme',theme);localStorage.setItem('liturgia-theme',theme);$('themeIcon').innerHTML=theme==='dark'?'<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5 8.5 8.5 0 1 0 20.5 14.5Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#171715':'#f7f5f0'}
   $('prevMonth').addEventListener('click',()=>shiftMonth(-1));$('nextMonth').addEventListener('click',()=>shiftMonth(1));$('mobilePrev').addEventListener('click',()=>shiftMonth(-1));$('mobileNext').addEventListener('click',()=>shiftMonth(1));
   function calendarClick(e){const b=e.target.closest('[data-date]');if(b){const d=parseDate(b.dataset.date);if(d)goDate(d)}}$('calendarGrid').addEventListener('click',calendarClick);$('mobileCalendarGrid').addEventListener('click',calendarClick);
   $('todayBtn').addEventListener('click',()=>goDate(today));$('mobileToday').addEventListener('click',()=>goDate(today));$('dateInput').addEventListener('change',e=>{const d=parseDate(e.target.value);if(d)goDate(d)});$('mobileDateInput').addEventListener('change',e=>{const d=parseDate(e.target.value);if(d)goDate(d)});
   $('fontDown').addEventListener('click',()=>{fontSize=Math.max(14,fontSize-1);document.documentElement.style.setProperty('--reading-size',fontSize+'px')});$('fontUp').addEventListener('click',()=>{fontSize=Math.min(25,fontSize+1);document.documentElement.style.setProperty('--reading-size',fontSize+'px')});
   $('themeBtn').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));$('printBtn').addEventListener('click',()=>window.print());
   window.addEventListener('popstate',()=>{const d=parseDate(new URLSearchParams(location.search).get('date'));if(d)goDate(d)});
-  setTheme(localStorage.getItem('liturgia-theme')|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  setTheme(localStorage.getItem('eco-site-theme')||localStorage.getItem('liturgia-theme')|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
   renderCalendar();loadDay();
 })();
 </script>
