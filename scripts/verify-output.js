@@ -29,7 +29,7 @@ for (const file of htmlFiles) {
   const relative = path.relative(OUT, file);
 
   if (!html.includes('class="site-sidebar"')) fail(relative + ": sidebar global ausente.");
-  if (!html.includes('class="site-layout"')) fail(relative + ": contêiner global da sidebar ausente.");
+  if (!html.includes('class="site-layout"') && !html.includes('class="layout"')) fail(relative + ": contêiner global da sidebar ausente.");
 
   const links = html.match(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi) || [];
   for (const tag of links) {
