@@ -8,6 +8,7 @@ on:
       - "assets/santo-do-dia.js"
       - "scripts/build.js"
       - "scripts/build-biblia.js"
+      - "scripts/verify-output.js"
       - "pages/liturgia-diaria.html"
       - ".github/workflows/validate-accessibility.yml"
 jobs:
@@ -25,12 +26,17 @@ jobs:
           node --check assets/accessibility.js
           node --check assets/songs.js
           node --check assets/santo-do-dia.js
+          node --check scripts/verify-output.js
       - name: Build site and Bible
         env:
           BASE_PATH: /site/
         run: |
           node scripts/build.js
           node scripts/build-biblia.js
+      - name: Verify every page, CSS and accessibility features
+        env:
+          BASE_PATH: /site/
+        run: node scripts/verify-output.js
       - name: Verify accessibility features in generated pages
         run: |
           test -s dist/assets/accessibility.css
