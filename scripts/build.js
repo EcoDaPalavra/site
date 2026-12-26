@@ -197,11 +197,36 @@ function pagePath(p, byId) {
   if (p.parent && byId.has(p.parent)) return pagePath(byId.get(p.parent),byId) + p.slug + "/";
   return "/" + p.slug + "/";
 }
+function aboutPageMarkup() {
+  const paragraphs = [
+    '<p>Sou <strong>Josué Santos</strong>, missionário digital católico e criador do <em>Eco da Palavra</em>. Este projeto nasceu do desejo sincero de ajudar outras pessoas a mergulharem mais fundo na riqueza da <strong>Liturgia da Palavra</strong>. Em cada celebração, a Igreja nos oferece uma verdadeira preciosidade, com leituras cuidadosamente escolhidas que dialogam entre si e nos revelam os mistérios do Reino.</p>',
+    '<p>No entanto, é comum que, em meio à rotina ou mesmo durante a homilia, muitos detalhes preciosos dessas leituras acabem passando despercebidos. Às vezes, uma simples expressão, uma imagem ou um gesto no texto bíblico pode carregar uma profundidade espiritual capaz de transformar nossa maneira de viver a fé. É nesse olhar atento e orante que o <em>Eco da Palavra</em> se fundamenta.</p>',
+    '<p>Acredito com convicção que <strong>cada versículo das Escrituras tem um valor eterno</strong>. Nada está ali por acaso. A Palavra de Deus é viva, eficaz, e fala com frescor novo a cada domingo. O Espírito Santo continua soprando através dela — e a missão deste projeto é justamente <strong>escutar esse sopro e fazer com que ele ecoe</strong>, alcançando corações sedentos de sentido, fé e intimidade com Deus.</p>',
+    '<p>Aqui no <em>Eco da Palavra</em>, a proposta é simples e profunda: <strong>refletir sobre as leituras com atenção aos detalhes</strong>, destacando pequenas grandes revelações que possam passar despercebidas nas homilias, mas que iluminam o nosso caminho espiritual.</p>',
+    '<p>Este espaço não substitui a homilia, nem pretende ser um estudo bíblico exaustivo. Pelo contrário: trata-se de um <strong>complemento orante</strong>, um convite à escuta mais sensível da Palavra proclamada. Minha inspiração vem do desejo de partilhar o que ressoa no meu coração ao meditar essas leituras com calma e espírito de oração.</p>',
+    '<p>Você também pode me encontrar no <strong>Instagram</strong>, onde compartilho trechos das reflexões do <em>Eco da Palavra</em>, conteúdos visuais inspiradores e atualizações sobre esse trabalho de evangelização digital:</p><div class="about-actions"><a class="about-button about-button--primary" href="https://www.instagram.com/artjosumarq" target="_blank" rel="noopener noreferrer">◎ Instagram · @artjosumarq</a></div>',
+    '<p>Além deste projeto, mantenho também um <strong>site pessoal</strong>, que reúne meu <strong>currículo profissional</strong> e outros projetos nos quais atuo. Ele não é voltado para reflexões espirituais, mas pode ser um ponto de contato para quem deseja conhecer um pouco mais da minha trajetória e das frentes em que trabalho:</p><div class="about-actions"><a class="about-button about-button--secondary" href="https://josuesantos.github.io/" target="_blank" rel="noopener noreferrer">↗ Conheça meu site pessoal</a></div>',
+    '<p>A internet, quando bem usada, pode ser uma verdadeira terra de missão. Por isso, desejo que este espaço seja <strong>um santuário virtual da Palavra</strong>, onde cada visitante possa parar, escutar, refletir e deixar-se tocar por Deus. Que a Palavra proclamada na Igreja também <strong>encontre eco na sua vida cotidiana</strong> — nas suas escolhas, nos seus relacionamentos, nos seus momentos de dor e de esperança.</p>',
+    '<p>Se você chegou até aqui, sinta-se acolhido(a). Este é um espaço de espiritualidade, aberto a todos que desejam <strong>mergulhar na beleza das Escrituras</strong> com profundidade e simplicidade.</p>',
+    '<p>Que o <em>Eco da Palavra</em> te ajude a escutar mais de perto a voz de Deus e a viver a liturgia com um coração mais desperto e apaixonado.</p>',
+    '<p class="about-blessing"><strong>Seja bem-vindo(a) ao Eco da Palavra. Que a Palavra proclamada no altar também ressoe em cada canto da sua vida.</strong></p>'
+  ];
+  return '<style>' +
+    '.about-page{max-width:900px;margin:38px auto 80px;padding:clamp(24px,5vw,58px);background:var(--white);border:1px solid var(--line);box-shadow:0 18px 55px rgba(53,45,30,.055)}' +
+    '.about-page__eyebrow{margin:0 0 10px;color:var(--gold-dark);font:700 10px/1.4 var(--sans);letter-spacing:2.4px;text-transform:uppercase}' +
+    '.about-page h1{margin:0 0 8px;font:400 clamp(38px,6vw,58px)/1.08 var(--serif);letter-spacing:-1.5px;color:var(--ink)}' +
+    '.about-page__lead{margin:0 0 34px;padding-bottom:25px;border-bottom:1px solid var(--line);color:var(--gold-dark);font:italic 400 clamp(19px,2.5vw,24px)/1.45 var(--serif)}' +
+    '.about-page__body{max-width:710px;margin:auto}.about-page__body p{margin:0 0 23px;font:400 17px/1.95 var(--serif);color:#454237}.about-page__body strong{color:#28271f;font-weight:700}.about-page__body em{color:#65543a}' +
+    '.about-actions{display:flex;flex-wrap:wrap;gap:12px;margin:-7px 0 28px}.about-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 20px;border-radius:3px;text-decoration:none;font:700 11px/1.4 var(--sans);letter-spacing:.45px;transition:transform .2s,box-shadow .2s,background .2s}.about-button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(45,42,35,.12)}.about-button--primary{background:linear-gradient(110deg,var(--blue),var(--blue-bright));color:white}.about-button--secondary{background:#f0ebe1;border:1px solid #ded3c0;color:#51432e}.about-blessing{margin-top:36px!important;padding:24px 25px;border-left:3px solid var(--gold);background:#f7f3eb;color:#51432e!important;font-size:18px!important;line-height:1.75!important}' +
+    '@media(max-width:600px){.about-page{margin:22px auto 50px;padding:25px 20px}.about-page__lead{margin-bottom:25px}.about-page__body p{font-size:16px;line-height:1.85}.about-button{width:100%}.about-blessing{padding:19px!important}}' +
+    '</style><article class="about-page"><p class="about-page__eyebrow">Nossa missão</p><h1>Sobre</h1><p class="about-page__lead"><strong>Bem-vindo ao Eco da Palavra</strong></p><div class="about-page__body">' + paragraphs.join('') + '</div></article>';
+}
 function renderPage(p, byId, allPosts) {
   const title=p.title && p.title.rendered || "Página";
   const route=pagePath(p,byId);
-  let body='<article><h1>'+esc(title)+'</h1>'+stripLegacyBlogger(p.content && p.content.rendered || "")+'</article>';
-  write(path.join(OUT,route.replace(/^\/|\/$/g,""),"index.html"),shell(title,body,plain(p.excerpt && p.excerpt.rendered || title),SITE_URL+route));
+  const isAbout=p.slug==="sobre-mim" || p.slug==="sobre";
+  const body=isAbout?aboutPageMarkup():'<article><h1>'+esc(title)+'</h1>'+stripLegacyBlogger(p.content && p.content.rendered || "")+'</article>';
+  write(path.join(OUT,route.replace(/^\/|\/$/g,""),"index.html"),shell(isAbout?"Sobre":title,body,isAbout?"Conheça a missão do Eco da Palavra e o propósito deste espaço de espiritualidade.":plain(p.excerpt && p.excerpt.rendered || title),SITE_URL+route));
 }
 function renderArchive(title, items, kind, slug) {
   const route="/" + kind + "/" + slug + "/";
