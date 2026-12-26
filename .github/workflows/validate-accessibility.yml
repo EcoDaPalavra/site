@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "assets/accessibility.*"
+      - "assets/songs.js"
       - "scripts/build.js"
       - "scripts/build-biblia.js"
       - "pages/liturgia-diaria.html"
@@ -21,6 +22,7 @@ jobs:
           node --check scripts/build.js
           node --check scripts/build-biblia.js
           node --check assets/accessibility.js
+          node --check assets/songs.js
       - name: Build site and Bible
         env:
           BASE_PATH: /site/
@@ -31,6 +33,7 @@ jobs:
         run: |
           test -s dist/assets/accessibility.css
           test -s dist/assets/accessibility.js
+          test -s dist/assets/songs.js
           grep -q 'Pular para o conteúdo' dist/index.html
           ! grep -q 'data-speech="play"' dist/index.html
           ! grep -q 'data-speech="play"' dist/publicacoes/index.html
