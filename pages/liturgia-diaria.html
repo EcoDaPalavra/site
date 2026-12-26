@@ -186,10 +186,13 @@ __SITE_HEADER__
     }
     return `<article class="reading-card"><div class="reading-top"><span class="reading-type">${escapeHTML(label)}${r._variantIndex?` · alternativa ${r._variantIndex}`:''}</span><span class="reading-ref">${escapeHTML(ref)}</span></div>${title?`<p class="reading-start">${escapeHTML(title)}</p>`:''}${pre?`<p class="reading-pre">${escapeHTML(pre)}</p>`:''}<div class="reading-body">${body||'<p class="plain-paragraph">Texto não informado para esta parte da celebração.</p>'}</div>${footer?`<p class="reading-footer">${escapeHTML(footer)}</p>`:''}</article>`;
   }
+  function celebrationReaderMarkup(){
+    return '<section class="reading-assistant" aria-label="Leitura em voz alta"><div class="reading-assistant__title">Ouvir esta celebração</div><div class="reading-assistant__controls"><button type="button" data-speech="play">Ouvir</button><button type="button" data-speech="pause" disabled>Pausar</button><button type="button" data-speech="stop" disabled>Parar</button><label>Velocidade <select data-speech="rate"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.5">1,5×</option></select></label></div><p class="reading-assistant__status" data-speech="status" aria-live="polite">A leitura usa a voz disponível no seu dispositivo.</p></section>';
+  }
   function renderCelebration(c,index){
     const title=safeText(c.title||c.name||`Celebração ${index+1}`);const readings=normalizeReadings(c);
     if(!readings.length)return `<section class="celebration"><h2 class="celebration-title">${escapeHTML(title)}</h2><div class="empty">Não há leituras estruturadas disponíveis para esta celebração.</div></section>`;
-    return `<section class="celebration"><h2 class="celebration-title">${escapeHTML(title)}</h2>`<section class="reading-assistant" aria-label="Leitura em voz alta"><div class="reading-assistant__title">Ouvir esta celebração</div><div class="reading-assistant__controls"><button type="button" data-speech="play">Ouvir</button><button type="button" data-speech="pause" disabled>Pausar</button><button type="button" data-speech="stop" disabled>Parar</button><label>Velocidade <select data-speech="rate"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.5">1,5×</option></select></label></div><p class="reading-assistant__status" data-speech="status" aria-live="polite">A leitura usa a voz disponível no seu dispositivo.</p></section>`${readings.map(readingMarkup).join('')}</section>`;
+    return `<section class="celebration"><h2 class="celebration-title">${escapeHTML(title)}</h2>${celebrationReaderMarkup()}${readings.map(readingMarkup).join('')}</section>`;
   }
   function colorValue(c){const s=safeText(c).toLowerCase();const map={branco:'#eee8d7',verde:'#4d9667',vermelho:'#b7433d',roxo:'#8061a5',rosa:'#d58b9b',preto:'#4c4c4c'};return map[s]||'#9b806a'}
   function renderData(data){
