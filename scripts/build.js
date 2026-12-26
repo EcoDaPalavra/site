@@ -100,15 +100,18 @@ function stripLegacyBlogger(html) {
 function shell(title, body, description, canonical) {
   const canonicalUrl = canonical || SITE_URL + urlPath("");
   const desc = esc(plain(description || title).slice(0, 160));
-  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#5369ba"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><title>' +
+  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#5369ba"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><title>' +
     esc(title) + ' | Eco da Palavra</title><meta name="description" content="' + desc +
     '"><link rel="canonical" href="' + esc(canonicalUrl) +
-    '"><meta property="og:type" content="website"><meta property="og:title" content="' + esc(title) +
+    '"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Eco da Palavra"><meta property="og:title" content="' + esc(title) +
     '"><meta property="og:description" content="' + desc +
     '"><meta property="og:url" content="' + esc(canonicalUrl) +
     '"><meta property="og:image" content="' + LOGOS.shared +
-    '"><link rel="icon" type="image/png" href="' + LOGOS.favicon +
-    '"><link rel="apple-touch-icon" href="' + LOGOS.faviconDark +
+    '"><meta property="og:image:alt" content="Eco da Palavra"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + esc(title) +
+    '"><meta name="twitter:description" content="' + desc +
+    '"><meta name="twitter:image" content="' + LOGOS.shared +
+    '"><link rel="icon" type="image/png" sizes="32x32" href="' + LOGOS.favicon +
+    '"><link rel="apple-touch-icon" href="' + LOGOS.favicon +
     '"><link rel="preconnect" href="https://i0.wp.com"><link rel="stylesheet" href="' + BASE_PATH + "assets/style.css" +
     '"><link rel="stylesheet" href="' + BASE_PATH + "assets/accessibility.css" +
     '"><script src="' + BASE_PATH + "assets/accessibility.js" +
@@ -186,7 +189,7 @@ function renderPost(p, allPosts, allTags) {
   const body='<div class="post-layout">'+article+'<aside class="post-sidebar" aria-label="Mais do Eco da Palavra">'+instagram+'<section class="post-navigation"><h2>Continue a leitura</h2>'+neighbor(newer,"Publicação mais recente")+neighbor(older,"Publicação mais antiga")+'</section>'+author+'</aside></div><nav class="chronological-nav" aria-label="Navegação cronológica">'+neighbor(newer,"Publicação mais recente")+neighbor(older,"Publicação mais antiga")+'</nav><div id="infinite-post-sentinel" aria-live="polite"></div><p class="infinite-fallback"><a href="'+urlPath("publicacoes")+'">Ver todas as publicações</a></p>';
   let page=shell(title,body,plain(p.excerpt&&p.excerpt.rendered||title).slice(0,155),canonical);
   page=page.replace('<meta property="og:type" content="website">','<meta property="og:type" content="article"><meta property="article:published_time" content="'+esc(p.date)+'"><meta property="article:modified_time" content="'+esc(p.modified||p.date)+'">');
-  if(image) page=page.replace('<meta property="og:image" content="'+LOGOS.shared+'">','<meta property="og:image" content="'+esc(image)+'">');
+  if(image){page=page.replace('<meta property="og:image" content="'+LOGOS.shared+'">','<meta property="og:image" content="'+esc(image)+'">');page=page.replace('<meta name="twitter:image" content="'+LOGOS.shared+'">','<meta name="twitter:image" content="'+esc(image)+'">');page=page.replace('<meta property="og:image:alt" content="Eco da Palavra">','<meta property="og:image:alt" content="'+esc(title)+'">');}
   const jsonLd='<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":"BlogPosting","headline":title,"datePublished":p.date,"dateModified":p.modified||p.date,"mainEntityOfPage":canonical,"image":image?[image]:undefined,"author":{"@type":"Person","name":"Josué Marques","image":avatar},"publisher":{"@type":"Organization","name":"Eco da Palavra","logo":{"@type":"ImageObject","url":LOGOS.shared}}})+'</script>';
   page=page.replace("</head>",jsonLd+"</head>");
   const extra='<script>(function(){var b=document.querySelector(".copy-link");if(b)b.addEventListener("click",function(){var u=b.getAttribute("data-copy-url");if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){b.textContent="Link copiado";});else window.prompt("Copie o link:",u);});var notes=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],flats=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];function shiftChord(chord,steps){var flat=chord.indexOf("b")!==-1;return chord.replace(/([A-G])([#b]?)/g,function(_,letter,acc){var index=notes.indexOf(letter+acc);if(index<0)return _;var next=((index+steps)%12+12)%12;return (flat?flats:notes)[next];});}var offsets=new WeakMap();document.addEventListener("click",function(e){var btn=e.target.closest(".song-tools button");if(!btn)return;var tools=btn.closest(".song-tools"),article=btn.closest(".post-article")||document, song=article.querySelector(".song");if(!song)return;if(btn.hasAttribute("data-font")){var size=Number(song.dataset.fontSize||16)+(Number(btn.getAttribute("data-font"))||0);size=Math.max(12,Math.min(28,size));song.dataset.fontSize=String(size);song.querySelectorAll(".line").forEach(function(line){line.style.fontSize=size+"px";});}else if(btn.hasAttribute("data-transpose")){var delta=Number(btn.getAttribute("data-transpose"))||0,current=offsets.get(song)||0,next=current+delta;offsets.set(song,next);song.querySelectorAll(".pair b").forEach(function(node){if(!node.dataset.originalChord)node.dataset.originalChord=node.textContent.trim();var original=node.dataset.originalChord;node.textContent=original?shiftChord(original,next):" ";});var out=tools.querySelector(".song-key");if(out)out.textContent=next===0?"Original":(next>0?"+":"")+next+" semitom"+(Math.abs(next)===1?"":"s");}else if(btn.classList.contains("lyrics-toggle")){var active=song.classList.toggle("lyrics-only");btn.setAttribute("aria-pressed",String(active));btn.textContent=active?"Mostrar cifras":"Somente letra";}});var box=document.getElementById("infinite-post-sentinel"),next="'+(older?urlPath(postPath(older)):"")+'",busy=false,done=!next;if(!box||done||!("IntersectionObserver"in window))return;var io=new IntersectionObserver(function(es){if(!es.some(function(e){return e.isIntersecting})||busy||done)return;busy=true;var msg=document.createElement("p");msg.className="infinite-loading";msg.textContent="Carregando a próxima publicação…";box.appendChild(msg);fetch(next).then(function(r){if(!r.ok)throw Error();return r.text();}).then(function(t){var doc=new DOMParser().parseFromString(t,"text/html"),art=doc.querySelector(".post-article");if(!art)throw Error();var clone=art.cloneNode(true);clone.classList.add("infinite-loaded-post");var label=document.createElement("h2");label.className="infinite-separator";label.textContent="Próxima publicação";clone.insertBefore(label,clone.firstChild);box.appendChild(clone);msg.remove();var olderLink=doc.querySelector(".chronological-nav .post-neighbor[data-label=\"Publicação mais antiga\"][href]");next=olderLink?olderLink.getAttribute("href"):"";done=!next;if(done)io.disconnect();}).catch(function(){msg.textContent="Não foi possível carregar automaticamente. Use os links de navegação cronológica."}).finally(function(){busy=false;});},{rootMargin:"700px 0px"});io.observe(box);})();</script>';
@@ -282,6 +285,37 @@ article{max-width:820px;margin:50px auto}.container>h1,.container article>h1{fon
 @media(max-width:900px){.post-layout{grid-template-columns:1fr}.post-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.post-sidebar .author-card{grid-column:1/-1}}
 @media(max-width:600px){.post-layout{margin-top:22px;gap:16px}.post-article{padding:19px 16px}.post-content{font-size:16px;line-height:1.8}.post-sidebar{grid-template-columns:1fr}.post-sidebar .author-card{grid-column:auto}.related-post-grid{grid-template-columns:1fr}.chronological-nav{grid-template-columns:1fr}.post-header h1{font-size:31px}.share-links{gap:6px}.share-links span{width:100%}}
 `;
+/* Revisão UX: identidade azul consistente e imagens quadradas */
+.site-header{background:linear-gradient(112deg,#4057a7 0%,#5369ba 56%,#087fca 100%);border-bottom:0;box-shadow:0 5px 20px rgba(36,58,125,.16)}
+.site-header .brand{color:#fff}.site-header .brand-logo{filter:brightness(0) invert(1)}
+.site-header .main-nav{background:transparent;box-shadow:none;padding:8px 0}
+.site-header .main-nav a{color:#fff}.site-header .main-nav a:hover,.site-header .main-nav a:focus-visible{color:#fff}
+.site-header .nav-toggle{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45);color:#fff}.site-header .nav-toggle span{background:#fff}
+.topline{height:4px;background:linear-gradient(90deg,#d9b66f,#f0dcae,#d9b66f)}
+.home-hero{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);min-height:0;align-items:stretch}
+.hero-image{min-height:0;aspect-ratio:1/1}.hero-image img{object-fit:cover}
+.post-card-image{aspect-ratio:1/1}.post-card-image img{display:block;width:100%;height:100%;object-fit:cover}
+.post-featured{width:min(100%,680px);aspect-ratio:1/1;margin:0 auto 28px;overflow:hidden;background:var(--soft)}
+.post-featured img{display:block;width:100%;height:100%;max-height:none;object-fit:cover}
+.related-post-grid img{width:76px;height:76px;aspect-ratio:1/1;flex:0 0 76px;object-fit:cover}
+.featured-mini img{width:112px;height:112px;aspect-ratio:1/1;flex:0 0 112px;object-fit:cover}
+.post-card-placeholder{aspect-ratio:1/1;min-height:0}
+@media(max-width:850px){.site-header .main-nav{background:rgba(13,28,83,.18);padding:12px 16px}.site-header .brand-logo{width:min(190px,52vw)}}
+@media(max-width:600px){
+ .home-hero{grid-template-columns:1fr}.hero-image{aspect-ratio:1/1;min-height:0}
+ .post-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .post-card{display:flex;flex-direction:column;min-width:0}
+ .post-card-image{width:100%;height:auto;min-height:0;aspect-ratio:1/1}
+ .post-card-content{padding:12px 12px 14px}
+ .post-card h2,.post-card h3{font-size:17px;line-height:1.28}
+ .post-card p{font-size:12px;line-height:1.55}
+ .post-card .text-link{font-size:9px;letter-spacing:.5px}
+ .featured-mini img{width:88px;height:88px;flex-basis:88px}
+ .post-featured{width:min(100%,520px);margin-bottom:22px}
+ .related-post-grid img{width:68px;height:68px;flex-basis:68px}
+}
+@media(max-width:360px){.post-grid{grid-template-columns:1fr}}
+
 }
 function sitemapStylesheet() {
   return '<?xml version="1.0" encoding="UTF-8"?>'+
