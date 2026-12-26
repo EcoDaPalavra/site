@@ -13,7 +13,7 @@ function escapeHTML(value){
   return String(value==null?"":value).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});
 }
 function safeImage(value){
-  try{var url=new URL(value,location.href);return url.protocol==="https:"?url.href:"";}catch(error){return "";}
+  try{var url=new URL(value,"https://santo.cancaonova.com/");return url.protocol==="https:"?url.href:"";}catch(error){return "";}
 }
 function render(data,stale){
   var title=String(data.title||"Santo do Dia").trim();
