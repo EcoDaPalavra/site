@@ -89,7 +89,15 @@ function socialLinks() {
     '<a href="https://josuesantos.github.io/" target="_blank" rel="noopener noreferrer nofollow" aria-label="Site pessoal de Josué Santos" title="Site pessoal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3z"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6v2H5v12h12v-6h2z"/></svg></a></div>';
 }
 function siteHeader() {
-  return '<div class="topline"></div><header class="site-header"><div class="header-inner"><a class="brand" href="' + urlPath("") + '"><img class="brand-logo" src="' + LOGOS.header + '" alt="Eco da Palavra"></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu"><span></span><span></span><span></span></button><nav class="main-nav" id="main-nav" aria-label="Navegação principal"><a href="' + urlPath("") + '">Início</a><a href="' + urlPath("publicacoes") + '">Publicações</a><a href="' + urlPath("liturgia-diaria") + '">Liturgia Diária</a><a href="' + urlPath("biblia") + '">Bíblia</a><a href="' + urlPath("santo-do-dia") + '">Santo do Dia</a><a href="' + urlPath("category/musica") + '">Músicas</a><a href="' + urlPath("tags") + '">Temas</a><a href="' + urlPath("sobre-mim") + '">Sobre</a></nav><div class="site-tools" role="group" aria-label="Preferências de leitura"><button type="button" class="site-tool-button theme-toggle" data-site-theme aria-pressed="false" aria-label="Ativar tema escuro">Tema escuro</button><div class="font-tools" role="group" aria-label="Tamanho do texto"><span>Texto</span><button type="button" data-site-font="-1" aria-label="Diminuir fonte">A−</button><button type="button" data-site-font="1" aria-label="Aumentar fonte">A+</button></div></div></div></header>';
+  return '<div class="topline"></div><header class="site-header"><div class="header-inner"><a class="brand" href="' + urlPath("") + '"><img class="brand-logo" src="' + LOGOS.header + '" alt="Eco da Palavra"></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu"><span></span><span></span><span></span></button><nav class="main-nav" id="main-nav" aria-label="Navegação principal"><div class="main-nav-links"><a href="' + urlPath("") + '">Início</a><a href="' + urlPath("publicacoes") + '">Publicações</a><a href="' + urlPath("liturgia-diaria") + '">Liturgia Diária</a><a href="' + urlPath("biblia") + '">Bíblia</a><a href="' + urlPath("santo-do-dia") + '">Santo do Dia</a><a href="' + urlPath("category/musica") + '">Músicas</a><a href="' + urlPath("tags") + '">Temas</a><a href="' + urlPath("sobre-mim") + '">Sobre</a></div><div class="site-tools" role="group" aria-label="Preferências de leitura"><button type="button" class="site-tool-button theme-toggle" data-site-theme aria-pressed="false" aria-label="Ativar tema escuro">Tema escuro</button><div class="font-tools" role="group" aria-label="Tamanho do texto"><span>Texto</span><button type="button" data-site-font="-1" aria-label="Diminuir fonte">A−</button><button type="button" data-site-font="1" aria-label="Aumentar fonte">A+</button></div></div></nav></div></header>';
+}
+
+function siteSidebar() {
+  const avatar="https://ecodapalavra8.wordpress.com/wp-content/uploads/2026/12/efa27-whatsapp-image-2025-04-01-at-08.07.22.jpeg";
+  return '<aside class="site-sidebar" aria-label="Explore o Eco da Palavra"><section class="site-sidebar-card"><p class="eyebrow">Explore</p><h2>Alimente sua fé</h2><nav class="site-sidebar-nav" aria-label="Atalhos do site"><a href="'+urlPath("liturgia-diaria")+'"><span>†</span> Liturgia Diária</a><a href="'+urlPath("biblia")+'"><span>✦</span> Bíblia</a><a href="'+urlPath("santo-do-dia")+'"><span>☼</span> Santo do Dia</a><a href="'+urlPath("category/musica")+'"><span>♫</span> Músicas e cifras</a><a href="'+urlPath("tags")+'"><span>⌕</span> Temas e reflexões</a></nav></section><section class="site-sidebar-card site-sidebar-note"><p class="eyebrow">Nossa missão</p><h2>A Palavra que encontra morada</h2><p>Reflexões, liturgia e música para aprofundar a vivência da fé no cotidiano.</p><a class="site-sidebar-link" href="'+urlPath("sobre-mim")+'">Conheça o Eco da Palavra →</a></section><section class="site-sidebar-card site-sidebar-social"><p class="eyebrow">Continue essa conexão</p><h2>O Eco também está no Instagram</h2><p>Mensagens e novos conteúdos para acompanhar no dia a dia.</p><a class="instagram-follow" href="https://instagram.com/artjosumarq" target="_blank" rel="noopener noreferrer">◎ Seguir @artjosumarq</a><div class="site-sidebar-author"><img src="'+avatar+'" alt=""><span><strong>Josué Marques</strong><small>Autor do Eco da Palavra</small></span></div></section></aside>';
+}
+function santoDoDiaMarkup() {
+  return '<header class="archive-intro santo-intro"><p class="eyebrow">Santoral</p><h1>Santo do Dia</h1><p>Conheça a história e o testemunho dos santos celebrados hoje.</p></header><section class="santo-day-card" id="santo-do-dia-content" aria-live="polite" aria-busy="true"><div class="santo-loading"><span class="santo-spinner" aria-hidden="true"></span><p>Buscando o santo celebrado hoje…</p></div></section><p class="santo-source">Conteúdo consultado na <a href="https://santo.cancaonova.com/" target="_blank" rel="noopener noreferrer">Canção Nova</a>.</p>';
 }
 function readingAssistantMarkup(label) {
   return '<section class="reading-assistant" aria-label="Leitura em voz alta"><div class="reading-assistant__title">' + esc(label || "Ouvir conteúdo") + '</div><div class="reading-assistant__controls"><button type="button" data-speech="play">Ouvir</button><button type="button" data-speech="pause" disabled>Pausar</button><button type="button" data-speech="stop" disabled>Parar</button><label>Velocidade <select data-speech="rate"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option><option value="1.5">1,5×</option></select></label></div><p class="reading-assistant__status" data-speech="status" aria-live="polite">A leitura usa a voz disponível no seu dispositivo.</p></section>';
@@ -115,8 +123,8 @@ function shell(title, body, description, canonical) {
     '"><link rel="preconnect" href="https://i0.wp.com"><link rel="stylesheet" href="' + BASE_PATH + "assets/style.css" +
     '"><link rel="stylesheet" href="' + BASE_PATH + "assets/accessibility.css" +
     '"><script src="' + BASE_PATH + "assets/accessibility.js" +
-    '" defer></script><script src="' + BASE_PATH + "assets/songs.js" + '" defer></script></head><body><a class="skip-link" href="#main-content">Pular para o conteúdo</a>' + siteHeader() + '<main class="container" id="main-content" tabindex="-1">' + body +
-    '</main><footer class="site-footer"><div class="footer-inner"><a class="brand brand-footer" href="' + urlPath("") + '"><img class="brand-logo-footer" src="' + LOGOS.horizontal + '" alt="Eco da Palavra"></a><p>Que a Palavra encontre morada no coração e ecoe em nossas vidas.</p>' + socialLinks() + '<span>© Eco da Palavra</span></div></footer><script>(function(){var button=document.querySelector(".nav-toggle");var nav=document.getElementById("main-nav");if(!button||!nav)return;function close(){button.setAttribute("aria-expanded","false");button.setAttribute("aria-label","Abrir menu");nav.classList.remove("is-open");}button.addEventListener("click",function(){var open=button.getAttribute("aria-expanded")==="true";button.setAttribute("aria-expanded",String(!open));button.setAttribute("aria-label",open?"Abrir menu":"Fechar menu");nav.classList.toggle("is-open",!open);});nav.addEventListener("click",function(event){if(event.target.closest("a"))close();});document.addEventListener("keydown",function(event){if(event.key==="Escape")close();});window.addEventListener("resize",function(){if(window.innerWidth>850)close();});})();</script></body></html>';
+    '" defer></script><script src="' + BASE_PATH + "assets/songs.js" + '" defer></script><script src="' + BASE_PATH + "assets/santo-do-dia.js" + '" defer></script></head><body><a class="skip-link" href="#main-content">Pular para o conteúdo</a>' + siteHeader() + '<div class="site-layout"><main class="container" id="main-content" tabindex="-1">' + body +
+    '</main>' + siteSidebar() + '</div><footer class="site-footer"><div class="footer-inner"><a class="brand brand-footer" href="' + urlPath("") + '"><img class="brand-logo-footer" src="' + LOGOS.horizontal + '" alt="Eco da Palavra"></a><p>Que a Palavra encontre morada no coração e ecoe em nossas vidas.</p>' + socialLinks() + '<span>© Eco da Palavra</span></div></footer><script>(function(){var button=document.querySelector(".nav-toggle");var nav=document.getElementById("main-nav");if(!button||!nav)return;function close(){button.setAttribute("aria-expanded","false");button.setAttribute("aria-label","Abrir menu");nav.classList.remove("is-open");}button.addEventListener("click",function(){var open=button.getAttribute("aria-expanded")==="true";button.setAttribute("aria-expanded",String(!open));button.setAttribute("aria-label",open?"Abrir menu":"Fechar menu");nav.classList.toggle("is-open",!open);});nav.addEventListener("click",function(event){if(event.target.closest("a"))close();});document.addEventListener("keydown",function(event){if(event.key==="Escape")close();});window.addEventListener("resize",function(){if(window.innerWidth>850)close();});})();</script></body></html>';
 }
 function chordLine(line) {
   const re=/\[([^\]]+)\]/g; let m,cursor=0,out="";
@@ -186,7 +194,7 @@ function renderPost(p, allPosts, allTags) {
   const instagram='<section class="instagram-card"><p class="eyebrow">Continue essa conexão</p><h2>O Eco também está no Instagram</h2><p>Reflexões, mensagens e novos conteúdos para acompanhar no dia a dia.</p><a class="instagram-follow" href="https://instagram.com/artjosumarq" target="_blank" rel="noopener noreferrer">◎ Seguir @artjosumarq</a></section>';
   const share='<nav class="share-links" aria-label="Compartilhar artigo"><span>Compartilhe:</span><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(canonical)+'">Facebook</a><a target="_blank" rel="noopener noreferrer nofollow" href="https://api.whatsapp.com/send?text='+encodeURIComponent(title+" "+canonical)+'">WhatsApp</a><a target="_blank" rel="noopener noreferrer nofollow" href="https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(canonical)+'">LinkedIn</a><button type="button" class="copy-link" data-copy-url="'+esc(canonical)+'">Copiar link</button></nav>';
   const article='<article class="post-article" id="post-'+p.id+'" data-post-url="'+esc(route)+'"><header class="post-header"><p class="post-meta">Publicado em <time datetime="'+esc(p.date)+'">'+esc(dateLabel)+'</time></p><h1>'+esc(title)+'</h1>'+tagHtml+'</header>'+(image?'<figure class="post-featured"><img src="'+esc(image)+'" alt="'+esc(title)+'" fetchpriority="high"><figcaption>'+esc(title)+'</figcaption></figure>':"")+'<div class="post-content">'+readingAssistantMarkup("Ouvir artigo")+content+'</div>'+share+author+relatedHtml+'</article>';
-  const body='<div class="post-layout">'+article+'<aside class="post-sidebar" aria-label="Mais do Eco da Palavra">'+instagram+'<section class="post-navigation"><h2>Continue a leitura</h2>'+neighbor(newer,"Publicação mais recente")+neighbor(older,"Publicação anterior")+'</section>'+author+'</aside></div><nav class="chronological-nav" aria-label="Navegação cronológica">'+neighbor(newer,"Publicação mais recente")+neighbor(older,"Publicação anterior")+'</nav><div id="infinite-post-sentinel" aria-live="polite"></div><p class="infinite-fallback"><a href="'+urlPath("publicacoes")+'">Ver todas as publicações</a></p>';
+  const body='<div class="post-layout">'+article+'</div><nav class="chronological-nav" aria-label="Navegação cronológica">'+neighbor(newer,"Publicação mais recente")+neighbor(older,"Publicação anterior")+'</nav><div id="infinite-post-sentinel" aria-live="polite"></div><p class="infinite-fallback"><a href="'+urlPath("publicacoes")+'">Ver todas as publicações</a></p>';
   let page=shell(title,body,plain(p.excerpt&&p.excerpt.rendered||raw||title).slice(0,160),canonical);
   page=page.replace('<meta property="og:type" content="website">','<meta property="og:type" content="article"><meta property="article:published_time" content="'+esc(p.date)+'"><meta property="article:modified_time" content="'+esc(p.modified||p.date)+'">');
   if(image){page=page.replace('<meta property="og:image" content="'+LOGOS.shared+'">','<meta property="og:image" content="'+esc(image)+'">');page=page.replace('<meta name="twitter:image" content="'+LOGOS.shared+'">','<meta name="twitter:image" content="'+esc(image)+'">');page=page.replace('<meta property="og:image:alt" content="Eco da Palavra">','<meta property="og:image:alt" content="'+esc(title)+'">');}
@@ -353,6 +361,54 @@ article{max-width:820px;margin:50px auto}.container>h1,.container article>h1{fon
  .post-article{padding:16px 12px}
 }
 
+.site-header .main-nav{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;background:transparent;box-shadow:none}.site-header .main-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.65vw,24px);flex-wrap:wrap;padding:11px 18px;border-radius:8px;background:linear-gradient(110deg,var(--blue) 0%,var(--blue-bright) 100%);box-shadow:0 5px 14px rgba(83,105,186,.16)}
+.site-header .main-nav .site-tools{flex:1 0 100%;display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0;padding:5px 2px 0;border-top:1px solid rgba(255,255,255,.18);background:transparent;box-shadow:none}
+.site-header .site-tools .site-tool-button,.site-header .site-tools .font-tools button{min-height:29px;padding:4px 9px;border:1px solid rgba(255,255,255,.32);border-radius:6px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.88);font:500 10px/1.2 var(--sans)}
+.site-header .site-tools .font-tools{gap:4px;color:rgba(255,255,255,.68);font:500 10px var(--sans)}
+.site-header .site-tools .font-tools button{min-width:30px;font-weight:700}
+.site-layout{width:min(1440px,96%);margin:0 auto 76px;display:grid;grid-template-columns:minmax(0,1fr) 258px;gap:28px;align-items:start}
+.site-layout>.container,.site-layout>.bible-main{width:100%;max-width:1180px;margin:0;min-width:0}
+.site-sidebar{display:grid;gap:13px;position:sticky;top:18px;margin:28px 0 0;min-width:0}
+.site-sidebar-card{padding:17px;background:var(--white);border:1px solid var(--line);border-radius:8px;min-width:0}
+.site-sidebar-card h2{margin:0 0 10px;font:400 21px/1.25 var(--serif);color:var(--ink)}
+.site-sidebar-card p:not(.eyebrow){margin:0 0 12px;color:var(--muted);font:12px/1.65 var(--sans)}
+.site-sidebar-nav{display:grid;gap:2px}
+.site-sidebar-nav a{display:flex;align-items:center;gap:10px;padding:9px 3px;border-top:1px solid var(--line);color:var(--blue);font:600 12px/1.4 var(--sans);text-decoration:none}
+.site-sidebar-nav a span{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--soft);font-size:14px}
+.site-sidebar-nav a:hover,.site-sidebar-link:hover{text-decoration:underline;text-underline-offset:3px}
+.site-sidebar-link{font:700 10px var(--sans);color:var(--blue);text-decoration:none}
+.site-sidebar-social .instagram-follow{margin:10px 0 0}
+.site-sidebar-author{display:flex;align-items:center;gap:9px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.site-sidebar-author img{width:36px;height:36px;flex:0 0 36px;border-radius:50%;object-fit:cover}
+.site-sidebar-author strong,.site-sidebar-author small{display:block;font-family:var(--sans)}
+.site-sidebar-author strong{font-size:11px}.site-sidebar-author small{margin-top:2px;color:var(--muted);font-size:10px}
+.post-layout{display:block}
+.santo-intro{margin:32px auto 20px}
+.santo-day-card{max-width:900px;margin:0 auto;padding:clamp(18px,4vw,34px);background:var(--white);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(40,35,25,.05);min-height:220px}
+.santo-loading{display:grid;place-items:center;min-height:180px;color:var(--muted);font:13px var(--sans)}
+.santo-spinner{width:25px;height:25px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:eco-spin .8s linear infinite}
+@keyframes eco-spin{to{transform:rotate(360deg)}}
+.santo-day-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.62fr);gap:24px;align-items:center;margin-bottom:24px}
+.santo-day-header h2{margin:5px 0 8px;font:400 clamp(25px,3vw,36px)/1.2 var(--serif);color:var(--ink)}
+.santo-date{color:var(--muted);font:11px var(--sans)}
+.santo-day-image{display:block;width:100%;max-height:300px;aspect-ratio:4/3;object-fit:contain;background:var(--soft);border-radius:8px}
+.santo-day-text{font:16px/1.85 var(--serif);color:var(--ink);white-space:pre-line}
+.santo-day-text p{margin:0 0 16px}
+.santo-other{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.santo-other h3{font:400 21px var(--serif);margin:0 0 12px}
+.santo-other ul{margin:0;padding-left:20px;color:var(--muted);font:13px/1.7 var(--sans)}
+.santo-source{text-align:center;color:var(--muted);font:11px var(--sans);margin:16px 0 30px}
+@media(max-width:1100px){.site-layout{width:92%;grid-template-columns:minmax(0,1fr) 230px;gap:18px}.site-sidebar{top:12px}}
+@media(max-width:850px){.site-layout{display:flex;flex-direction:column;width:90%;gap:22px}.site-layout>.container,.site-layout>.bible-main{width:100%}.site-sidebar{position:static;width:100%;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.site-sidebar-card{padding:15px}.site-header .main-nav{display:none;flex:1 0 100%;width:100%;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;background:transparent;box-shadow:none}.site-header .main-nav.is-open{display:flex}.site-header .main-nav-links{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:12px 15px;border-radius:8px;background:rgba(13,28,83,.18);box-shadow:none}.site-header .main-nav a{padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.13)}.site-header .main-nav .site-tools{flex:0 0 auto;width:100%;justify-content:flex-start;margin-top:9px;padding:12px 0 2px;border-top:1px solid rgba(255,255,255,.2)}.site-header .site-tools .site-tool-button,.site-header .site-tools .font-tools button{min-height:38px;padding:7px 11px;font-size:12px}.site-header .site-tools .font-tools{font-size:12px}.site-header .site-tools .font-tools button{min-width:38px}}
+@media(max-width:520px){.site-sidebar{grid-template-columns:1fr}.santo-day-header{grid-template-columns:1fr}.santo-day-image{max-height:250px;aspect-ratio:16/9}.santo-day-card{padding:16px}.santo-day-text{font-size:15px}}
+html[data-theme="dark"] .site-sidebar-card,html[data-theme="dark"] .santo-day-card{background:#232832!important;color:#e8e6e1!important;border-color:#414854!important}
+html[data-theme="dark"] .site-sidebar-card h2,html[data-theme="dark"] .santo-day-header h2,html[data-theme="dark"] .santo-day-text{color:#e8e6e1!important}
+html[data-theme="dark"] .site-sidebar-nav a{color:#b9c6ff}
+html[data-theme="dark"] .site-sidebar-nav a span{background:#303744}
+html[data-theme="dark"] .santo-day-image{background:#303744}
+@media print{.site-sidebar{display:none!important}}
+
+
 `;}
 function sitemapStylesheet() {
   return '<?xml version="1.0" encoding="UTF-8"?>'+
@@ -377,6 +433,7 @@ async function main() {
     renderPost(p,posts,tags);
   }
   for(const p of pages) renderPage(p,pageById,sortedPosts);
+  write(path.join(OUT,"santo-do-dia","index.html"),shell("Santo do Dia",santoDoDiaMarkup(),"Conheça a história e o testemunho dos santos celebrados hoje.",SITE_URL+"/santo-do-dia/"));
   const reflectionCategory=categories.find(c=>{
     const name=String(c.name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
     const slug=String(c.slug||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
@@ -475,8 +532,9 @@ async function main() {
   write(path.join(OUT,"assets/accessibility.css"),fs.readFileSync(path.join(process.cwd(),"assets/accessibility.css"),"utf8"));
   write(path.join(OUT,"assets/accessibility.js"),fs.readFileSync(path.join(process.cwd(),"assets/accessibility.js"),"utf8"));
   write(path.join(OUT,"assets/songs.js"),fs.readFileSync(path.join(process.cwd(),"assets/songs.js"),"utf8"));
+  write(path.join(OUT,"assets/santo-do-dia.js"),fs.readFileSync(path.join(process.cwd(),"assets/santo-do-dia.js"),"utf8"));
   const liturgySource=fs.readFileSync(path.join(process.cwd(),"pages/liturgia-diaria.html"),"utf8");
-  write(path.join(OUT,"liturgia-diaria","index.html"),liturgySource.replace(/__BASE_PATH__/g,BASE_PATH).replace(/__SITE_HEADER__/g,siteHeader()));
+  write(path.join(OUT,"liturgia-diaria","index.html"),liturgySource.replace(/__BASE_PATH__/g,BASE_PATH).replace(/__SITE_HEADER__/g,siteHeader()).replace(/__SITE_SIDEBAR__/g,siteSidebar()));
   write(path.join(OUT,"404.html"),shell("Página não encontrada","<h1>Página não encontrada</h1>","Página não encontrada.",SITE_URL+urlPath("404.html")));
   write(path.join(OUT,"robots.txt"),"User-agent: *\nAllow: /\nSitemap: "+SITE_URL+"/sitemap_index.xml\n");
 
@@ -496,6 +554,7 @@ async function main() {
   const postEntries=posts.map(p=>({loc:SITE_URL+postPath(p),lastmod:modified(p),images:featuredImages(p)}));
   const pageEntries=pages.map(p=>({loc:SITE_URL+pagePath(p,pageById),lastmod:modified(p),images:featuredImages(p)}));
   if(!pageEntries.some(e=>e.loc===SITE_URL+"/liturgia-diaria/")) pageEntries.push({loc:SITE_URL+"/liturgia-diaria/",lastmod:modified(sortedPosts[0]) || modified(pages[0]) || new Date().toISOString(),images:[]});
+  if(!pageEntries.some(e=>e.loc===SITE_URL+"/santo-do-dia/")) pageEntries.push({loc:SITE_URL+"/santo-do-dia/",lastmod:modified(sortedPosts[0]) || new Date().toISOString(),images:[]});
   writeUrlset("post-sitemap.xml",postEntries);
   writeUrlset("page-sitemap.xml",pageEntries);
   writeUrlset("category-sitemap.xml",categoryEntries);
