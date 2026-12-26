@@ -56,6 +56,22 @@ function scan(root){
   if(root.matches&&root.matches(".reading-assistant"))initPanel(root);
   if(root.querySelectorAll)root.querySelectorAll(".reading-assistant").forEach(initPanel);
 }
+
+function initSitePreferences(){
+  var html=document.documentElement,themeButton=document.querySelector("[data-site-theme]"),fontButtons=document.querySelectorAll("[data-site-font]");
+  var scale=1;
+  try{var savedTheme=localStorage.getItem("eco-site-theme");if(savedTheme==="dark"||savedTheme==="light")html.setAttribute("data-theme",savedTheme);var savedScale=Number(localStorage.getItem("eco-site-font-scale"));if(savedScale>=0.85&&savedScale<=1.3)scale=savedScale;}catch(error){}
+  function applyTheme(){
+    var dark=html.getAttribute("data-theme")==="dark";
+    if(themeButton){themeButton.setAttribute("aria-pressed",String(dark));themeButton.textContent=dark?"Tema claro":"Tema escuro";themeButton.setAttribute("aria-label",dark?"Ativar tema claro":"Ativar tema escuro");}
+    var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",dark?"#202329":"#5369ba");
+  }
+  function applyScale(){html.style.setProperty("--site-font-scale",String(scale));}
+  if(themeButton)themeButton.addEventListener("click",function(){var next=html.getAttribute("data-theme")==="dark"?"light":"dark";html.setAttribute("data-theme",next);try{localStorage.setItem("eco-site-theme",next);}catch(error){}applyTheme();});
+  fontButtons.forEach(function(button){button.addEventListener("click",function(){var step=Number(button.getAttribute("data-site-font"))||0;scale=Math.max(.85,Math.min(1.3,Math.round((scale+step*.05)*100)/100));applyScale();try{localStorage.setItem("eco-site-font-scale",String(scale));}catch(error){}});});
+  applyTheme();applyScale();
+}
+initSitePreferences();
 scan(document);
 var liturgy=document.getElementById("liturgiaContent");
 if(liturgy)new MutationObserver(function(records){if(activePanel&&!document.documentElement.contains(activePanel)&&activeStop)activeStop("A celebração foi alterada.");records.forEach(function(record){record.addedNodes.forEach(function(node){if(node.nodeType===1)scan(node);});});}).observe(liturgy,{childList:true,subtree:true});
