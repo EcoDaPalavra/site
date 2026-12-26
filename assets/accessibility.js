@@ -69,6 +69,8 @@ function initSitePreferences(){
   function applyScale(){html.style.setProperty("--site-font-scale",String(scale));}
   if(themeButton)themeButton.addEventListener("click",function(){var next=html.getAttribute("data-theme")==="dark"?"light":"dark";html.setAttribute("data-theme",next);try{localStorage.setItem("eco-site-theme",next);}catch(error){}applyTheme();});
   fontButtons.forEach(function(button){button.addEventListener("click",function(){var step=Number(button.getAttribute("data-site-font"))||0;scale=Math.max(.85,Math.min(1.3,Math.round((scale+step*.05)*100)/100));applyScale();try{localStorage.setItem("eco-site-font-scale",String(scale));}catch(error){}});});
+  var nav=document.querySelector(".main-nav"),toggle=document.querySelector(".nav-toggle");
+  if(nav)nav.addEventListener("click",function(event){if(event.target.closest("[data-site-theme],[data-site-font]")){nav.classList.remove("is-open");if(toggle){toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Abrir menu");}}});
   applyTheme();applyScale();
 }
 initSitePreferences();
