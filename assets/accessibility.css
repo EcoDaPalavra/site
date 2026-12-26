@@ -9,7 +9,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 /* Preferências globais de leitura */
 html{font-size:calc(16px * var(--site-font-scale,1));}
-.site-tools{display:flex;align-items:center;gap:10px;margin-left:12px;flex-wrap:wrap}
+.site-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .site-tool-button,.font-tools button{min-height:36px;padding:6px 10px;border:1px solid #c9c3b8;border-radius:8px;background:#fff;color:#292820;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer}
 .font-tools{display:flex;align-items:center;gap:5px;color:inherit;font:600 12px system-ui,sans-serif}
 .font-tools button{min-width:38px;font-weight:700}
@@ -23,5 +23,5 @@ html[data-theme="dark"] a{color:#aebdff}
 html[data-theme="dark"] .main-nav a,html[data-theme="dark"] .site-footer a{color:#e8e6e1}
 html[data-theme="dark"] .site-tool-button,html[data-theme="dark"] .font-tools button{background:#303744;color:#f3f1eb;border-color:#596273}
 html[data-theme="dark"] .reading-assistant button,html[data-theme="dark"] .reading-assistant select{background:#303744;color:#f3f1eb;border-color:#596273}
-@media(max-width:850px){.site-tools{margin:12px 0 0;width:100%;justify-content:flex-start}}
+
 @media print{.reading-assistant,.site-tools,[data-speech],.reading-assistant__controls,.reading-assistant__status{display:none!important}}
