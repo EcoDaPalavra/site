@@ -28,6 +28,10 @@ jobs:
         env:
           BASE_PATH: /site/
         run: node scripts/build-biblia.js
+      - name: Verify global sidebar and CSS on every page
+        env:
+          BASE_PATH: /site/
+        run: node scripts/verify-output.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

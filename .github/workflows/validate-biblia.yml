@@ -7,6 +7,7 @@ on:
       - ".github/workflows/deploy.yml"
       - ".github/workflows/validate-biblia.yml"
       - "scripts/build.js"
+      - "scripts/verify-output.js"
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -31,3 +32,4 @@ jobs:
           test -s dist/biblia/genesis/1/index.html
           grep -q "No princípio, Deus criou o céu e a terra" dist/biblia/genesis/1/index.html
           grep -q "biblia-sitemap.xml" dist/sitemap_index.xml
+          node scripts/verify-output.js

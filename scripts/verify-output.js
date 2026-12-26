@@ -1,0 +1,70 @@
+const fs = require("node:fs");
+const path = require("node:path");
+
+const OUT = path.resolve("dist");
+const BASE = String(process.env.BASE_PATH || "/").replace(/^\/?/, "/").replace(/\/?$/, "/");
+const failures = [];
+let htmlCount = 0;
+
+function walk(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, {withFileTypes:true}).flatMap(entry => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(full) : [full];
+  });
+}
+
+function fail(message) {
+  failures.push(message);
+}
+
+if (!fs.existsSync(OUT)) throw new Error("A pasta dist não foi gerada.");
+
+const htmlFiles = walk(OUT).filter(file => file.toLowerCase().endsWith(".html"));
+if (!htmlFiles.length) fail("Nenhuma página HTML foi gerada.");
+
+for (const file of htmlFiles) {
+  htmlCount++;
+  const html = fs.readFileSync(file, "utf8");
+  const relative = path.relative(OUT, file);
+
+  if (!html.includes('class="site-sidebar"')) fail(relative + ": sidebar global ausente.");
+  if (!html.includes('class="site-layout"') && !html.includes('class="layout"')) fail(relative + ": contêiner global da sidebar ausente.");
+
+  const links = html.match(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi) || [];
+  for (const tag of links) {
+    const match = tag.match(/href=["']([^"']+)["']/i);
+    if (!match) continue;
+    const href = match[1];
+    if (/^(https?:)?\/\//i.test(href) || href.startsWith("data:")) continue;
+    let asset = href;
+    if (asset.startsWith(BASE)) asset = asset.slice(BASE.length);
+    asset = asset.replace(/^\/+/, "").split(/[?#]/)[0];
+    const target = path.resolve(OUT, asset);
+    if (!target.startsWith(OUT + path.sep) || !fs.existsSync(target)) {
+      fail(relative + ": folha de estilos não encontrada: " + href);
+    }
+  }
+}
+
+const mainCss = path.join(OUT, "assets", "style.css");
+if (!fs.existsSync(mainCss) || fs.statSync(mainCss).size < 5000) {
+  fail("CSS principal ausente ou incompleto em dist/assets/style.css.");
+} else {
+  const css = fs.readFileSync(mainCss, "utf8");
+  const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const withoutStrings = withoutComments.replace(/(["'])(?:\\\\.|(?!\1)[^\\\\])*\1/g, "");
+  const opens = (withoutStrings.match(/\{/g) || []).length;
+  const closes = (withoutStrings.match(/\}/g) || []).length;
+  if (opens !== closes) fail("CSS principal com blocos desbalanceados: " + opens + " aberturas e " + closes + " fechamentos.");
+  for (const selector of [".site-layout", ".site-sidebar", ".santo-editorial-head", ".santo-story-section"]) {
+    if (!css.includes(selector)) fail("CSS principal sem regra esperada: " + selector);
+  }
+}
+
+if (failures.length) {
+  console.error("Falhas na validação do site:");
+  failures.forEach(item => console.error(" - " + item));
+  process.exit(1);
+}
+console.log("Validação concluída: " + htmlCount + " páginas HTML com sidebar global e todas as folhas de estilo encontradas.");
