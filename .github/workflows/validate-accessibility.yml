@@ -38,6 +38,10 @@ jobs:
           test -s dist/assets/songs.js
           test -s dist/assets/santo-do-dia.js
           grep -q 'Pular para o conteúdo' dist/index.html
+          grep -q 'site-sidebar' dist/index.html
+          grep -q 'site-sidebar' dist/liturgia-diaria/index.html
+          grep -q 'site-sidebar' dist/biblia/index.html
+          grep -q 'main-nav-links' dist/index.html
           ! grep -q 'data-speech="play"' dist/index.html
           ! grep -q 'data-speech="play"' dist/publicacoes/index.html
           grep -q 'data-speech="play"' dist/liturgia-diaria/index.html
