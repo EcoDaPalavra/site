@@ -379,7 +379,7 @@ async function main() {
   write(path.join(OUT,"assets/accessibility.css"),fs.readFileSync(path.join(process.cwd(),"assets/accessibility.css"),"utf8"));
   write(path.join(OUT,"assets/accessibility.js"),fs.readFileSync(path.join(process.cwd(),"assets/accessibility.js"),"utf8"));
   const liturgySource=fs.readFileSync(path.join(process.cwd(),"pages/liturgia-diaria.html"),"utf8");
-  write(path.join(OUT,"liturgia-diaria","index.html"),liturgySource.replace(/__BASE_PATH__/g,BASE_PATH));
+  write(path.join(OUT,"liturgia-diaria","index.html"),liturgySource.replace(/__BASE_PATH__/g,BASE_PATH).replace(/__SITE_HEADER__/g,siteHeader()));
   write(path.join(OUT,"404.html"),shell("Página não encontrada","<h1>Página não encontrada</h1>","Página não encontrada.",SITE_URL+urlPath("404.html")));
   write(path.join(OUT,"robots.txt"),"User-agent: *\nAllow: /\nSitemap: "+SITE_URL+"/sitemap_index.xml\n");
 
