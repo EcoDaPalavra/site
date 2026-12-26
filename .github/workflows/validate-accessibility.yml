@@ -32,9 +32,11 @@ jobs:
           test -s dist/assets/accessibility.css
           test -s dist/assets/accessibility.js
           grep -q 'Pular para o conteúdo' dist/index.html
-          grep -q 'data-speech="play"' dist/index.html
+          ! grep -q 'data-speech="play"' dist/index.html
+          ! grep -q 'data-speech="play"' dist/publicacoes/index.html
           grep -q 'data-speech="play"' dist/liturgia-diaria/index.html
-          grep -q 'data-speech="play"' dist/biblia/index.html
+          ! grep -q 'data-speech="play"' dist/biblia/index.html
+          grep -q 'data-speech="play"' dist/biblia/genesis/index.html
           grep -q 'data-speech="play"' dist/biblia/genesis/1/index.html
           grep -q 'prefers-reduced-motion' dist/assets/accessibility.css
           grep -q 'SpeechSynthesisUtterance' dist/assets/accessibility.js
