@@ -2,11 +2,12 @@
 "use strict";
 var notes=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 var flats=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+var pitchIndex={C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11};
 function transposeChord(chord,steps){
   var preferFlats=/(^|\/)\w*b/.test(chord);
   return chord.replace(/(^|\/)([A-G])([#b]?)/g,function(match,prefix,letter,accidental){
-    var index=notes.indexOf(letter+accidental);
-    if(index<0)return match;
+    var index=pitchIndex[letter+accidental];
+    if(typeof index!=="number")return match;
     var next=((index+steps)%12+12)%12;
     return prefix+(preferFlats?flats:notes)[next];
   });
