@@ -110,6 +110,11 @@ __SITE_HEADER__
   'use strict';
   const API = 'https://api-liturgia-diaria.vercel.app/';
   const $ = id => document.getElementById(id);
+  const menuToggle=document.querySelector(".nav-toggle"),mainNav=document.getElementById("main-nav");
+  if(menuToggle&&mainNav){
+    menuToggle.addEventListener("click",function(){const open=menuToggle.getAttribute("aria-expanded")==="true";menuToggle.setAttribute("aria-expanded",String(!open));menuToggle.setAttribute("aria-label",open?"Abrir menu":"Fechar menu");mainNav.classList.toggle("is-open",!open);});
+    mainNav.addEventListener("click",function(event){if(event.target.closest("a")){menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Abrir menu");mainNav.classList.remove("is-open");}});
+  }
   const ptDate = new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const monthFmt = new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'});
   const today = new Date(); today.setHours(12,0,0,0);
