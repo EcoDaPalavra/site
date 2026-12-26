@@ -22,13 +22,14 @@ function layout(title, description, canonical, body, ld) {
   const t=fs.readFileSync(path.join(OUT,"index.html"),"utf8");
   const header=(t.match(/<div class="topline"><\/div><header[\s\S]*?<\/header>/)||[""])[0];
   const footer=(t.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)||[""])[0];
-  if(!header||!footer) throw Error("Cabeçalho/rodapé do site não encontrado.");
+  const sidebar=(t.match(/<aside class="site-sidebar"[\s\S]*?<\/aside>/)||[""])[0];
+  if(!header||!footer||!sidebar) throw Error("Cabeçalho, sidebar ou rodapé do site não encontrado.");
   return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#5369ba">'+
     '<title>'+esc(title)+' | Eco da Palavra</title><meta name="description" content="'+esc(description.slice(0,160))+'"><link rel="canonical" href="'+esc(canonical)+'">'+
     '<meta property="og:type" content="article"><meta property="og:site_name" content="Eco da Palavra"><meta property="og:title" content="'+esc(title)+' | Eco da Palavra"><meta property="og:description" content="'+esc(description.slice(0,160))+'"><meta property="og:url" content="'+esc(canonical)+'">'+
     '<link rel="stylesheet" href="'+BASE+'assets/style.css"><link rel="stylesheet" href="'+BASE+'assets/biblia.css">'+
     (ld?'<script type="application/ld+json">'+JSON.stringify(ld).replace(/</g,"\\u003c")+'</script>':"")+
-    '<link rel="stylesheet" href="'+BASE+'assets/accessibility.css"><script src="'+BASE+'assets/accessibility.js" defer></script></head><body><a class="skip-link" href="#main-content">Pular para o conteúdo</a>'+header+'<main class="container bible-main" id="main-content" tabindex="-1">'+body+'</main>'+footer+
+    '<link rel="stylesheet" href="'+BASE+'assets/accessibility.css"><script src="'+BASE+'assets/accessibility.js" defer></script></head><body><a class="skip-link" href="#main-content">Pular para o conteúdo</a>'+header+'<div class="site-layout"><main class="container bible-main" id="main-content" tabindex="-1">'+body+'</main>'+sidebar+'</div>'+footer+
     '<script src="'+BASE+'assets/biblia.js" defer></script><script>(function(){var b=document.querySelector(".nav-toggle"),n=document.getElementById("main-nav");if(b&&n)b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!o));n.classList.toggle("is-open",!o);});})();</script></body></html>';
 }
 function bookLd(book,s,desc) {
