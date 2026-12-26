@@ -25,7 +25,7 @@ function safeImage(value){
   try{var url=new URL(value,"https://santo.cancaonova.com/");return url.protocol==="https:"?url.href:"";}catch(error){return "";}
 }
 function sectionize(value){
-  var source=textOnly(value),pattern=new RegExp("(^|\\n|\\s)(" + SECTION_LABELS.map(function(x){return x.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\$&");}).join("|") + ")\\s*:?\\s*","gi");
+  var source=textOnly(value),pattern=new RegExp("(^|\\n|\\s)(" + SECTION_LABELS.join("|") + ")\\s*:?\\s*","gi");
   var matches=[],m;
   while((m=pattern.exec(source))!==null){
     var label=m[2],start=m.index+m[0].length;
