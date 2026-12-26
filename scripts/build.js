@@ -408,7 +408,56 @@ html[data-theme="dark"] .site-sidebar-nav a span{background:#303744}
 html[data-theme="dark"] .santo-day-image{background:#303744}
 @media print{.site-sidebar{display:none!important}}
 
+/* Acabamento global: conteúdo e navegação lateral em todas as rotas */
+.site-layout{width:min(1440px,96%);margin:0 auto 72px;grid-template-columns:minmax(0,1fr) 258px;gap:28px}
+.site-layout>main{min-width:0}
+.site-layout>.container,.site-layout>.bible-main{max-width:none;width:100%;min-width:0}
+.site-sidebar{align-self:start}
+.site-sidebar-card{box-shadow:0 8px 24px rgba(40,35,25,.045)}
+.site-sidebar-card .eyebrow{margin:0 0 7px}
+.site-sidebar-nav a{transition:background .18s ease,color .18s ease;padding:10px 7px;border-radius:6px;border-top:0}
+.site-sidebar-nav a:hover{background:var(--soft);text-decoration:none}
+.site-sidebar-link{display:inline-flex;margin-top:10px}
+@media(max-width:1100px){.site-layout{width:92%;grid-template-columns:minmax(0,1fr) 230px;gap:18px}}
+@media(max-width:850px){.site-layout{width:90%;display:flex;flex-direction:column;gap:24px}.site-layout>main{width:100%}.site-sidebar{width:100%;position:static;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.site-sidebar{grid-template-columns:1fr}.site-sidebar-card{padding:16px}}
 
+/* Santo do Dia: leitura editorial, com destaque para imagem e seções */
+.santo-intro{max-width:960px;margin:38px auto 22px}
+.santo-intro h1{font-size:clamp(34px,5vw,48px);letter-spacing:-1.2px}
+.santo-intro>p:last-child{max-width:620px;font-size:15px;line-height:1.7}
+.santo-day-card{max-width:960px;min-height:260px;margin:0 auto;padding:0;overflow:hidden;border-radius:12px;box-shadow:0 14px 38px rgba(40,35,25,.075)}
+.santo-editorial-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.62fr);gap:clamp(22px,4vw,44px);align-items:center;padding:clamp(22px,4vw,42px);background:linear-gradient(135deg,#f5f1e8 0%,#fffefa 70%)}
+.santo-editorial-heading h2{max-width:620px;margin:8px 0 12px;font:400 clamp(30px,4vw,44px)/1.12 var(--serif);letter-spacing:-.8px;color:var(--ink)}
+.santo-date{display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.72);font:600 11px/1.3 var(--sans);color:var(--muted)}
+.santo-stale-note{margin:12px 0 0;color:var(--muted);font:11px/1.5 var(--sans)}
+.santo-portrait{margin:0;min-width:0}
+.santo-portrait img{display:block;width:100%;max-height:340px;aspect-ratio:4/3;object-fit:cover;border-radius:9px;box-shadow:0 12px 28px rgba(35,30,20,.14)}
+.santo-portrait figcaption{margin:7px 0 0;text-align:right;color:var(--muted);font:10px/1.4 var(--sans)}
+.santo-story{max-width:780px;margin:0 auto;padding:clamp(24px,4vw,44px)}
+.santo-story-section{margin:0 0 28px}
+.santo-story-section:last-child{margin-bottom:0}
+.santo-story-section h2{margin:0 0 10px;color:var(--gold-dark);font:700 11px/1.4 var(--sans);letter-spacing:1.2px;text-transform:uppercase}
+.santo-story-section p{margin:0;color:#454237;font:17px/1.9 var(--serif);white-space:pre-line}
+.santo-story-section .santo-quote{margin:16px 0;padding:17px 21px;border-left:3px solid var(--gold);background:var(--paper);color:var(--ink)}
+.santo-story-section .santo-quote p{font-style:italic}
+.santo-other{margin:0;padding:24px clamp(22px,4vw,42px) 30px;border-top:1px solid var(--line);background:var(--paper)}
+.santo-other h2{margin:4px 0 16px;font:400 25px/1.25 var(--serif);color:var(--ink)}
+.santo-other ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:0;padding:0;list-style:none}
+.santo-other li{position:relative;padding:9px 10px 9px 25px;border-bottom:1px solid var(--line);font:13px/1.5 var(--sans);color:var(--muted)}
+.santo-other li:before{content:"✦";position:absolute;left:4px;color:var(--gold)}
+.santo-error{max-width:620px;margin:auto;padding:30px;text-align:center;font:14px/1.7 var(--sans)}
+.santo-error strong{display:block;margin-bottom:8px;font:600 18px var(--serif)}
+.santo-error button{margin:12px auto}
+.santo-source{margin:15px auto 38px}
+html[data-theme="dark"] .santo-editorial-head{background:linear-gradient(135deg,#252b35,#20252e)}
+html[data-theme="dark"] .santo-story-section p{color:#e8e6e1}
+html[data-theme="dark"] .santo-story-section h2,html[data-theme="dark"] .santo-other h2{color:#e2bd80}
+html[data-theme="dark"] .santo-story-section .santo-quote,html[data-theme="dark"] .santo-other{background:#1d222b}
+html[data-theme="dark"] .santo-date{background:#303744;color:#e8e6e1;border-color:#4b5565}
+html[data-theme="dark"] .santo-other li{border-color:#414854;color:#d1d4da}
+@media(max-width:700px){.santo-editorial-head{grid-template-columns:1fr;padding:22px}.santo-portrait{max-width:460px;width:100%;margin:0 auto}.santo-portrait img{max-height:280px;aspect-ratio:16/10}.santo-story{padding:24px 21px}.santo-story-section p{font-size:16px;line-height:1.85}.santo-other ul{grid-template-columns:1fr}.santo-other{padding:22px 21px}}
+@media print{.santo-day-card{box-shadow:none;border:0}.santo-editorial-head{background:#fff}.santo-portrait img{box-shadow:none}}
 `;}
 function sitemapStylesheet() {
   return '<?xml version="1.0" encoding="UTF-8"?>'+
