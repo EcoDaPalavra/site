@@ -28,7 +28,7 @@ function layout(title, description, canonical, body, ld) {
     '<meta property="og:type" content="article"><meta property="og:site_name" content="Eco da Palavra"><meta property="og:title" content="'+esc(title)+' | Eco da Palavra"><meta property="og:description" content="'+esc(description.slice(0,160))+'"><meta property="og:url" content="'+esc(canonical)+'">'+
     '<link rel="stylesheet" href="'+BASE+'assets/style.css"><link rel="stylesheet" href="'+BASE+'assets/biblia.css">'+
     (ld?'<script type="application/ld+json">'+JSON.stringify(ld).replace(/</g,"\\u003c")+'</script>':"")+
-    '<link rel="stylesheet" href="'+BASE+'assets/accessibility.css"><script src="'+BASE+'assets/accessibility.js" defer></script></head><body><a class="skip-link" href="#main-content">Pular para o conteúdo</a>'+header+'<main class="container bible-main" id="main-content" tabindex="-1">'+body+'</main>''+footer+
+    '<link rel="stylesheet" href="'+BASE+'assets/accessibility.css"><script src="'+BASE+'assets/accessibility.js" defer></script></head><body><a class="skip-link" href="#main-content">Pular para o conteúdo</a>'+header+'<main class="container bible-main" id="main-content" tabindex="-1">'+body+'</main>'+footer+
     '<script src="'+BASE+'assets/biblia.js" defer></script><script>(function(){var b=document.querySelector(".nav-toggle"),n=document.getElementById("main-nav");if(b&&n)b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!o));n.classList.toggle("is-open",!o);});})();</script></body></html>';
 }
 function bookLd(book,s,desc) {
