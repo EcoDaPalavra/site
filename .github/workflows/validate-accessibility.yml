@@ -5,6 +5,7 @@ on:
     paths:
       - "assets/accessibility.*"
       - "assets/songs.js"
+      - "assets/santo-do-dia.js"
       - "scripts/build.js"
       - "scripts/build-biblia.js"
       - "pages/liturgia-diaria.html"
@@ -23,6 +24,7 @@ jobs:
           node --check scripts/build-biblia.js
           node --check assets/accessibility.js
           node --check assets/songs.js
+          node --check assets/santo-do-dia.js
       - name: Build site and Bible
         env:
           BASE_PATH: /site/
@@ -34,6 +36,7 @@ jobs:
           test -s dist/assets/accessibility.css
           test -s dist/assets/accessibility.js
           test -s dist/assets/songs.js
+          test -s dist/assets/santo-do-dia.js
           grep -q 'Pular para o conteúdo' dist/index.html
           ! grep -q 'data-speech="play"' dist/index.html
           ! grep -q 'data-speech="play"' dist/publicacoes/index.html
@@ -43,3 +46,4 @@ jobs:
           grep -q 'data-speech="play"' dist/biblia/genesis/1/index.html
           grep -q 'prefers-reduced-motion' dist/assets/accessibility.css
           grep -q 'SpeechSynthesisUtterance' dist/assets/accessibility.js
+          grep -q 'santo-do-dia-content' dist/santo-do-dia/index.html
