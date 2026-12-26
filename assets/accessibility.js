@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-var synth=window.speechSynthesis,supported=!!(synth&&window.SpeechSynthesisUtterance),activeStop=null;
+var synth=window.speechSynthesis,supported=!!(synth&&window.SpeechSynthesisUtterance),activeStop=null,activePanel=null;
 var initialized=new WeakSet();
 function textLines(root,panel){
   if(!root)return[];
@@ -20,12 +20,12 @@ function initPanel(panel){
     runId++;if(supported)synth.cancel();active=false;paused=false;chunks=[];index=0;
     if(message)status.textContent=message;
     update();
-    if(activeStop===cancel)activeStop=null;
+    if(activeStop===cancel){activeStop=null;activePanel=null;}
   }
   function finish(id){
     if(id!==runId)return;
     active=false;paused=false;chunks=[];index=0;status.textContent="Leitura concluída.";update();
-    if(activeStop===cancel)activeStop=null;
+    if(activeStop===cancel){activeStop=null;activePanel=null;}
   }
   function speakNext(id){
     if(id!==runId||paused||!active)return;
@@ -43,7 +43,7 @@ function initPanel(panel){
     if(activeStop)activeStop("Leitura interrompida para iniciar outra.");
     chunks=textLines(root,panel);
     if(!chunks.length){status.textContent="Não encontrei texto disponível nesta seção.";return;}
-    runId++;var id=runId;synth.cancel();index=0;active=true;paused=false;activeStop=cancel;update();status.textContent="Preparando leitura…";speakNext(id);
+    runId++;var id=runId;synth.cancel();index=0;active=true;paused=false;activeStop=cancel;activePanel=panel;update();status.textContent="Preparando leitura…";speakNext(id);
   });
   pause.addEventListener("click",function(){if(!active)return;if(paused){paused=false;synth.resume();status.textContent="Leitura retomada.";}else{paused=true;synth.pause();status.textContent="Leitura pausada.";}update();});
   stop.addEventListener("click",function(){cancel("Leitura interrompida.");});
@@ -58,5 +58,5 @@ function scan(root){
 }
 scan(document);
 var liturgy=document.getElementById("liturgiaContent");
-if(liturgy)new MutationObserver(function(records){records.forEach(function(record){record.addedNodes.forEach(function(node){if(node.nodeType===1)scan(node);});});}).observe(liturgy,{childList:true,subtree:true});
+if(liturgy)new MutationObserver(function(records){if(activePanel&&!document.documentElement.contains(activePanel)&&activeStop)activeStop("A celebração foi alterada.");records.forEach(function(record){record.addedNodes.forEach(function(node){if(node.nodeType===1)scan(node);});});}).observe(liturgy,{childList:true,subtree:true});
 })();
