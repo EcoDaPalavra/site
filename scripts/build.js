@@ -458,6 +458,93 @@ html[data-theme="dark"] .santo-date{background:#303744;color:#e8e6e1;border-colo
 html[data-theme="dark"] .santo-other li{border-color:#414854;color:#d1d4da}
 @media(max-width:700px){.santo-editorial-head{grid-template-columns:1fr;padding:22px}.santo-portrait{max-width:460px;width:100%;margin:0 auto}.santo-portrait img{max-height:280px;aspect-ratio:16/10}.santo-story{padding:24px 21px}.santo-story-section p{font-size:16px;line-height:1.85}.santo-other ul{grid-template-columns:1fr}.santo-other{padding:22px 21px}}
 @media print{.santo-day-card{box-shadow:none;border:0}.santo-editorial-head{background:#fff}.santo-portrait img{box-shadow:none}}
+
+/* UX responsivo: navegação, cards e destaque editorial */
+.site-header .main-nav-links{
+  background:#263653;
+  color:#fff;
+  box-shadow:0 5px 14px rgba(24,38,63,.14);
+}
+.site-header .main-nav-links a,
+.site-header .main-nav-links a:hover,
+.site-header .main-nav-links a:focus-visible{
+  color:#fff;
+}
+.site-header .main-nav-links a:hover,
+.site-header .main-nav-links a:focus-visible{
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:5px;
+}
+.site-header .main-nav .site-tools{
+  border-top:0;
+  padding-top:8px;
+}
+.site-header .site-tools .site-tool-button,
+.site-header .site-tools .font-tools button{
+  border-color:rgba(38,54,83,.22);
+  background:rgba(38,54,83,.06);
+  color:#263653;
+}
+.site-header .site-tools .font-tools{color:#536078}
+.home-hero{
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  min-width:0;
+}
+.home-hero>*{min-width:0}
+.hero-image{min-width:0;min-height:360px}
+.hero-image img{object-fit:cover}
+.hero-copy{min-width:0;overflow-wrap:anywhere}
+.hero-copy h2{font-size:clamp(25px,2.8vw,36px);overflow-wrap:anywhere}
+.post-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.post-card{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.post-card-image{width:100%;aspect-ratio:16/10;min-width:0}
+.post-card-image img{display:block;width:100%;height:100%;object-fit:cover}
+.post-card-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;min-width:0}
+.post-card h2,.post-card h3{width:100%;overflow-wrap:anywhere}
+.post-card-content>p:not(.post-meta){overflow-wrap:anywhere}
+.post-card .text-link{margin-top:auto;padding-top:16px}
+.post-layout,.post-article,.post-sidebar{min-width:0}
+.post-content{overflow-wrap:anywhere}
+.post-content img,.post-content video,.post-content iframe{max-width:100%}
+@media(max-width:1100px){
+  .home-hero{grid-template-columns:minmax(0,1fr)}
+  .hero-image{min-height:0;aspect-ratio:16/9;max-height:390px}
+  .hero-copy{padding:clamp(24px,4vw,38px)}
+  .post-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .featured-strip{grid-template-columns:1fr}
+  .post-layout{grid-template-columns:minmax(0,1fr) 260px;gap:20px}
+}
+@media(max-width:850px){
+  .site-header .main-nav-links{width:100%;background:#263653}
+  .site-header .main-nav .site-tools{border-top:0;margin-top:4px;padding:8px 0 0}
+  .home-hero{grid-template-columns:minmax(0,1fr)}
+  .hero-image{aspect-ratio:16/9;max-height:340px}
+  .post-layout{display:block}
+}
+@media(max-width:640px){
+  .post-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .post-card{display:grid;grid-template-columns:minmax(112px,38%) minmax(0,1fr);align-items:stretch}
+  .post-card-image{height:100%;min-height:150px;aspect-ratio:auto}
+  .post-card-content{padding:14px 13px}
+  .post-card h2,.post-card h3{font-size:19px;line-height:1.25}
+  .post-card-content>p:not(.post-meta){font-size:13px;line-height:1.5}
+  .post-card .post-meta{font-size:10px;letter-spacing:.5px}
+  .post-card .text-link{padding-top:12px;font-size:10px}
+  .home-hero{grid-template-columns:minmax(0,1fr)}
+  .hero-image{aspect-ratio:16/10;max-height:260px}
+  .hero-copy{padding:22px 20px 25px}
+  .hero-copy h2{font-size:clamp(25px,7vw,31px)}
+  .hero-copy p{font-size:14px;line-height:1.7}
+  .site-header .main-nav-links{gap:0;padding:8px 13px}
+  .site-header .main-nav-links a{padding:10px 2px;font-size:13px}
+}
+@media(max-width:390px){
+  .post-card{grid-template-columns:1fr}
+  .post-card-image{height:auto;aspect-ratio:16/9;min-height:0}
+  .post-card-content{padding:15px}
+}
+
 `;}
 function sitemapStylesheet() {
   return '<?xml version="1.0" encoding="UTF-8"?>'+
