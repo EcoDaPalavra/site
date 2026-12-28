@@ -361,7 +361,7 @@ article{max-width:820px;margin:50px auto}.container>h1,.container article>h1{fon
  .post-article{padding:16px 12px}
 }
 
-.site-header .main-nav{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;background:transparent;box-shadow:none}.site-header .main-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.65vw,24px);flex-wrap:wrap;padding:11px 18px;border-radius:8px;background:inherit;box-shadow:none}
+.site-header .main-nav{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;background:transparent;box-shadow:none}.site-header .main-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.65vw,24px);flex-wrap:wrap;padding:11px 18px;border-radius:8px;background:inherit;box-shadow:none}.site-header .main-nav-links a{color:var(--ink)}.site-header .main-nav-links a:hover,.site-header .main-nav-links a:focus-visible{color:var(--gold-dark)}
 .site-header .main-nav .site-tools{flex:1 0 100%;display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0;padding:5px 2px 0;border-top:1px solid rgba(255,255,255,.18);background:transparent;box-shadow:none}
 .site-header .site-tools .site-tool-button,.site-header .site-tools .font-tools button{min-height:29px;padding:4px 9px;border:1px solid rgba(255,255,255,.32);border-radius:6px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.88);font:500 10px/1.2 var(--sans)}
 .site-header .site-tools .font-tools{gap:4px;color:rgba(255,255,255,.68);font:500 10px var(--sans)}
