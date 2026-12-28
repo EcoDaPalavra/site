@@ -24,7 +24,7 @@ function textOnly(value){
 function safeImage(value){
   try{
     var url=new URL(value,"https://santo.cancaonova.com/");
-    if(url.protocol!=="https:"||! /\\.(?:jpe?g|png|webp|avif|gif)$/i.test(url.pathname))return "";
+    if(url.protocol!=="https:"||! /\.(?:jpe?g|png|webp|avif|gif)$/i.test(url.pathname))return "";
     if(/(?:icon-x-extwitter|twitter|x-logo|social)/i.test(url.pathname))return "";
     return url.href;
   }catch(error){return "";}
