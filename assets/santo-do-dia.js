@@ -22,7 +22,12 @@ function textOnly(value){
     .replace(/[ \t]+/g," ").replace(/\n[ \t]+/g,"\n").trim();
 }
 function safeImage(value){
-  try{var url=new URL(value,"https://santo.cancaonova.com/");return url.protocol==="https:"?url.href:"";}catch(error){return "";}
+  try{
+    var url=new URL(value,"https://santo.cancaonova.com/");
+    if(url.protocol!=="https:"||! /\\.(?:jpe?g|png|webp|avif|gif)$/i.test(url.pathname))return "";
+    if(/(?:icon-x-extwitter|twitter|x-logo|social)/i.test(url.pathname))return "";
+    return url.href;
+  }catch(error){return "";}
 }
 function sectionize(value){
   var source=textOnly(value),pattern=new RegExp("(^|\\n|\\s)(" + SECTION_LABELS.join("|") + ")\\s*:?\\s*","gi");
