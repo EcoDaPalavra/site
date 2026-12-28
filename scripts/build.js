@@ -594,6 +594,21 @@ html[data-theme="dark"] .santo-other li{border-color:#414854;color:#d1d4da}
 }
 
 
+/* Destaque centralizado em telas intermediárias */
+@media(min-width:641px) and (max-width:1300px){
+  .home-hero{grid-template-columns:minmax(0,1fr)}
+  .home-hero .hero-image{
+    display:block;width:min(100%,680px);justify-self:center;
+    min-height:0;max-height:none;aspect-ratio:1/1;margin-inline:auto;
+  }
+  .home-hero .hero-copy{width:100%;min-width:0}
+}
+.site-header .main-nav .site-tools{padding:8px 2px 5px}
+@media(max-width:850px){
+  .site-header .main-nav .site-tools{padding:8px 2px 5px}
+}
+
+
 `;}
 function sitemapStylesheet() {
   return '<?xml version="1.0" encoding="UTF-8"?>'+
