@@ -97,7 +97,24 @@
 
   .layout:has(>.site-sidebar)>.site-sidebar{position:sticky;top:84px}
   @media(max-width:1200px){.layout:has(>.site-sidebar){grid-template-columns:260px minmax(0,1fr)}.layout:has(>.site-sidebar)>.site-sidebar{grid-column:2;position:static}}
-  @media(max-width:760px){.layout:has(>.site-sidebar){grid-template-columns:1fr}.layout:has(>.site-sidebar)>.site-sidebar{grid-column:1}}  </style>
+  @media(max-width:760px){.layout:has(>.site-sidebar){grid-template-columns:1fr}.layout:has(>.site-sidebar)>.site-sidebar{grid-column:1}}  
+    /* O cabeçalho usa integralmente o partial compartilhado pelo gerador. */
+    .site-header .main-nav-links{background:transparent!important;box-shadow:none!important}
+    .site-header .main-nav .site-tools{
+      background:transparent!important;box-shadow:none!important;border:0!important;
+      border-top:0!important;padding:8px 2px 0!important;
+    }
+    .site-header .site-tools .font-tools{color:rgba(255,255,255,.78)!important}
+    .site-header .site-tools .site-tool-button,
+    .site-header .site-tools .font-tools button{
+      border-color:rgba(255,255,255,.32)!important;
+      background:rgba(255,255,255,.08)!important;color:#fff!important;
+    }
+    @media(max-width:850px){
+      .site-header .main-nav-links{background:transparent!important;box-shadow:none!important}
+      .site-header .main-nav .site-tools{background:transparent!important;padding:10px 2px 0!important}
+    }
+</style>
   <script type="application/ld+json" id="structured-data">
   {"@context":"https://schema.org","@type":"WebPage","name":"Liturgia Diária","description":"Leituras, salmo responsorial e Evangelho do dia.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"Eco da Palavra","url":"https://ecodapalavra.com.br/"}}
   </script>
@@ -326,5 +343,19 @@ __SITE_HEADER__
 })();
 </script>
 <script src="__BASE_PATH__assets/accessibility.js" defer></script>
+
+<script>
+(function(){
+  var button=document.querySelector(".site-header .nav-toggle");
+  var nav=document.getElementById("main-nav");
+  if(!button||!nav)return;
+  button.addEventListener("click",function(){
+    var open=button.getAttribute("aria-expanded")==="true";
+    button.setAttribute("aria-expanded",String(!open));
+    button.setAttribute("aria-label",open?"Abrir menu":"Fechar menu");
+    nav.classList.toggle("is-open",!open);
+  });
+})();
+</script>
 </body>
 </html>
