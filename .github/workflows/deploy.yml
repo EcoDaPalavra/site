@@ -35,6 +35,7 @@ jobs:
           CANONICAL_ORIGIN: https://ecodapalavra.github.io
           INDEXABLE: "false"
           GTM_CONTAINER_ID: ${{ secrets.GTM_CONTAINER_ID }}
+          GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
         run: node scripts/integrate-site.js
       - name: Verify global sidebar, assets, SEO and consent
         env:
