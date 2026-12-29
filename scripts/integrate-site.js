@@ -113,7 +113,7 @@ for (const file of htmlFiles) {
     '<link rel="canonical" href="' + escapeHtml(canonical) + '">' +
     '<meta property="og:url" content="' + escapeHtml(canonical) + '">' +
     '<meta name="googlebot" content="' + (INDEXABLE ? "index,follow,max-image-preview:large" : "noindex,follow,noarchive") + '">' +
-    '<script>window.ECO_SITE_CONFIG=' + JSON.stringify({gtmId:GTM_CONTAINER_ID,environment:ENVIRONMENT}) + ';</script>' +
+    '<script>window.ECO_SITE_CONFIG=' + JSON.stringify({gtmId:GTM_CONTAINER_ID,environment:ENVIRONMENT,publicationOrigin:PUBLICATION_ORIGIN}) + ';</script>' +
     '<link rel="stylesheet" href="' + BASE_PATH + 'assets/site-integrations.css">' +
     '<script src="' + BASE_PATH + 'assets/site-integrations.js" defer></script>' +
     jsonLdFor(html, canonical) + "</head>");
