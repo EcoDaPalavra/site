@@ -244,7 +244,14 @@ __SITE_HEADER__
     const desc=`Liturgia de ${dateText}: ${mainTitle}. Leituras, salmo responsorial e Evangelho.`;
     setMeta('description',desc);setMeta('og:title',document.title,true);setMeta('og:description',desc,true);setMeta('twitter:title',document.title);setMeta('twitter:description',desc);
     const ld={"@context":"https://schema.org","@type":"WebPage","name":document.title,"description":desc,"inLanguage":"pt-BR","datePublished":iso(selected),"dateModified":iso(selected),"about":{"@type":"Thing","name":"Liturgia Católica"},"isPartOf":{"@type":"WebSite","name":"Liturgia Diária"}};
-    $('structured-data').textContent=JSON.stringify(ld);
+    let structuredData=$('structured-data');
+    if(!structuredData){
+      structuredData=document.createElement('script');
+      structuredData.type='application/ld+json';
+      structuredData.id='structured-data';
+      document.head.appendChild(structuredData);
+    }
+    structuredData.textContent=JSON.stringify(ld);
   }
   function setMeta(key,value,property=false){let el=document.querySelector(property?`meta[property="${key}"]`:`meta[name="${key}"]`);if(!el){el=document.createElement('meta');el.setAttribute(property?'property':'name',key);document.head.appendChild(el)}el.content=value}
   const WP='https://public-api.wordpress.com/wp/v2/sites/ecodapalavra8.wordpress.com';
