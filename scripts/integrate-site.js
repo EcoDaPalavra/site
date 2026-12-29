@@ -130,4 +130,12 @@ for (const file of walk(OUT).filter(file => /\.(xml|txt)$/i.test(file))) {
   }
   fs.writeFileSync(file, content, "utf8");
 }
+const robotsFile = path.join(OUT, "robots.txt");
+if (!fs.existsSync(robotsFile) || !INDEXABLE) {
+  const robots = INDEXABLE
+    ? "User-agent: *\\nAllow: /\\nSitemap: " + CANONICAL_ORIGIN + "/sitemap_index.xml\\n"
+    : "User-agent: *\\nAllow: /\\n# Ambiente de homologação: páginas HTML usam noindex.\\n";
+  fs.writeFileSync(robotsFile, robots, "utf8");
+}
+
 console.log("Infraestrutura global aplicada em " + htmlFiles.length + " páginas. Ambiente: " + ENVIRONMENT + "; indexável: " + INDEXABLE + ".");
