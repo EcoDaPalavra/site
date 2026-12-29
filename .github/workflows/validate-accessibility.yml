@@ -9,6 +9,9 @@ on:
       - "scripts/build.js"
       - "scripts/build-biblia.js"
       - "scripts/verify-output.js"
+      - "scripts/integrate-site.js"
+      - "assets/site-integrations.js"
+      - "assets/site-integrations.css"
       - "pages/liturgia-diaria.html"
       - ".github/workflows/validate-accessibility.yml"
 jobs:
@@ -27,12 +30,21 @@ jobs:
           node --check assets/songs.js
           node --check assets/santo-do-dia.js
           node --check scripts/verify-output.js
+          node --check scripts/integrate-site.js
+          node --check assets/site-integrations.js
       - name: Build site and Bible
         env:
           BASE_PATH: /site/
         run: |
           node scripts/build.js
           node scripts/build-biblia.js
+      - name: Apply shared SEO and privacy layer
+        env:
+          BASE_PATH: /site/
+          PUBLICATION_ORIGIN: https://ecodapalavra.github.io
+          CANONICAL_ORIGIN: https://ecodapalavra.github.io
+          INDEXABLE: "false"
+        run: node scripts/integrate-site.js
       - name: Verify every page, CSS and accessibility features
         env:
           BASE_PATH: /site/

@@ -1,0 +1,6 @@
+/* Infraestrutura visual compartilhada: preferências de privacidade */
+#eco-cookie-banner, #eco-cookie-dialog, .eco-cookie-manage { box-sizing: border-box; }
+#eco-cookie-banner button:focus-visible, #eco-cookie-dialog button:focus-visible,
+#eco-cookie-dialog input:focus-visible, .eco-cookie-manage:focus-visible {
+  outline: 3px solid #d9b66f; outline-offset: 3px;
+}

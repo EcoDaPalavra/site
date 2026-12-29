@@ -36,6 +36,10 @@ for (const file of htmlFiles) {
     if (!html.includes('class="site-layout"') && !html.includes('class="layout"')) fail(relative + ": contêiner global da sidebar ausente.");
   }
 
+  if (!html.includes('id="eco-global-schema"')) fail(relative + ": Schema.org global ausente.");
+  if (!html.includes("assets/site-integrations.js")) fail(relative + ": script global de consentimento/dataLayer ausente.");
+  if (!html.includes('name="robots"')) fail(relative + ": diretiva robots ausente.");
+  if (!html.includes('rel="canonical"')) fail(relative + ": URL canônica ausente.");
   const links = html.match(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi) || [];
   for (const tag of links) {
     const match = tag.match(/href=["']([^"']+)["']/i);
@@ -51,6 +55,11 @@ for (const file of htmlFiles) {
     }
   }
 }
+
+const sharedCss = path.join(OUT, "assets", "site-integrations.css");
+const sharedJs = path.join(OUT, "assets", "site-integrations.js");
+if (!fs.existsSync(sharedCss)) fail("CSS compartilhado de consentimento ausente.");
+if (!fs.existsSync(sharedJs)) fail("JavaScript compartilhado de consentimento/dataLayer ausente.");
 
 const mainCss = path.join(OUT, "assets", "style.css");
 if (!fs.existsSync(mainCss) || fs.statSync(mainCss).size < 5000) {

@@ -8,6 +8,9 @@ on:
       - ".github/workflows/validate-biblia.yml"
       - "scripts/build.js"
       - "scripts/verify-output.js"
+      - "scripts/integrate-site.js"
+      - "assets/site-integrations.js"
+      - "assets/site-integrations.css"
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -22,7 +25,7 @@ jobs:
         env:
           BASE_PATH: /site/
         run: node scripts/build.js
-      - name: Generate and verify Bible pages
+      - name: Generate Bible pages
         env:
           BASE_PATH: /site/
         run: |
@@ -32,4 +35,14 @@ jobs:
           test -s dist/biblia/genesis/1/index.html
           grep -q "No princípio, Deus criou o céu e a terra" dist/biblia/genesis/1/index.html
           grep -q "biblia-sitemap.xml" dist/sitemap_index.xml
-          node scripts/verify-output.js
+      - name: Apply shared SEO and privacy layer
+        env:
+          BASE_PATH: /site/
+          PUBLICATION_ORIGIN: https://ecodapalavra.github.io
+          CANONICAL_ORIGIN: https://ecodapalavra.github.io
+          INDEXABLE: "false"
+        run: node scripts/integrate-site.js
+      - name: Verify generated site
+        env:
+          BASE_PATH: /site/
+        run: node scripts/verify-output.js
