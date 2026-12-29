@@ -98,6 +98,17 @@ function jsonLdFor(html, canonical) {
 }
 
 if (!fs.existsSync(OUT)) throw new Error("A pasta dist não existe.");
+
+// Os geradores copiam apenas os assets próprios do site. Garanta que os
+// recursos globais de consentimento/dataLayer também sejam publicados em dist.
+const outputAssets = path.join(OUT, "assets");
+fs.mkdirSync(outputAssets, { recursive: true });
+for (const asset of ["site-integrations.css", "site-integrations.js"]) {
+  const source = path.resolve("assets", asset);
+  if (!fs.existsSync(source)) throw new Error("Asset global não encontrado: " + source);
+  fs.copyFileSync(source, path.join(outputAssets, asset));
+}
+
 const htmlFiles = walk(OUT).filter(file => file.endsWith(".html"));
 if (!htmlFiles.length) throw new Error("Nenhuma página HTML encontrada para aplicar a infraestrutura global.");
 
