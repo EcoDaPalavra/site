@@ -28,8 +28,13 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const relative = path.relative(OUT, file);
 
-  if (!html.includes('class="site-sidebar"')) fail(relative + ": sidebar global ausente.");
-  if (!html.includes('class="site-layout"') && !html.includes('class="layout"')) fail(relative + ": contêiner global da sidebar ausente.");
+  // A entrada administrativa é uma página isolada, sem navegação pública nem sidebar.
+  // Todas as páginas editoriais continuam obrigadas a incluir o layout global.
+  const isStandaloneAdminEntry = relative.replace(/\\\\/g, "/") === "admin/index.html";
+  if (!isStandaloneAdminEntry) {
+    if (!html.includes('class="site-sidebar"')) fail(relative + ": sidebar global ausente.");
+    if (!html.includes('class="site-layout"') && !html.includes('class="layout"')) fail(relative + ": contêiner global da sidebar ausente.");
+  }
 
   const links = html.match(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi) || [];
   for (const tag of links) {
