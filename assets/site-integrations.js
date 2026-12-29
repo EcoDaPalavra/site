@@ -68,7 +68,8 @@
     content_title: h1 ? h1.textContent.trim() : document.title,
     content_type: type,
     site_name: "Eco da Palavra",
-    site_environment: config.environment || "unknown"
+    site_environment: config.environment || "unknown",
+    publication_origin: config.publicationOrigin || location.origin
   });
   window.dataLayer.push({ event: "page_view" });
 
@@ -133,7 +134,7 @@
     banner.setAttribute("role","region");
     banner.setAttribute("aria-label","Preferências de privacidade");
     banner.hidden = !!readConsent();
-    banner.innerHTML = '<h2>Privacidade e cookies</h2><p>Utilizamos cookies essenciais para o funcionamento do Eco da Palavra. Com sua autorização, também poderemos utilizar ferramentas de análise para compreender o uso do site e melhorar a experiência. Você pode aceitar, rejeitar ou escolher suas preferências.</p><div class="eco-cookie-actions"><button type="button" class="primary" data-eco-accept> aceitar todos </button><button type="button" data-eco-reject>Rejeitar não essenciais</button><button type="button" data-eco-customize>Personalizar</button></div>';
+    banner.innerHTML = '<h2>Privacidade e cookies</h2><p>Utilizamos cookies essenciais para o funcionamento do Eco da Palavra. Com sua autorização, também poderemos utilizar ferramentas de análise para compreender o uso do site e melhorar a experiência. Você pode aceitar, rejeitar ou escolher suas preferências.</p><div class="eco-cookie-actions"><button type="button" class="primary" data-eco-accept>Aceitar todos</button><button type="button" data-eco-reject>Rejeitar não essenciais</button><button type="button" data-eco-customize>Personalizar</button></div>';
     document.body.appendChild(banner);
 
     dialog = document.createElement("div");
