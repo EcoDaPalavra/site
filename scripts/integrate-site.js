@@ -7,6 +7,7 @@ const PUBLICATION_ORIGIN = cleanOrigin(process.env.PUBLICATION_ORIGIN || "https:
 const CANONICAL_ORIGIN = cleanOrigin(process.env.CANONICAL_ORIGIN || PUBLICATION_ORIGIN);
 const INDEXABLE = String(process.env.INDEXABLE || "false").toLowerCase() === "true";
 const GTM_CONTAINER_ID = String(process.env.GTM_CONTAINER_ID || "").trim();
+const GOOGLE_SITE_VERIFICATION = String(process.env.GOOGLE_SITE_VERIFICATION || "").trim();
 const ENVIRONMENT = INDEXABLE ? "production" : "staging";
 
 function normalizeBase(value) {
@@ -113,6 +114,7 @@ for (const file of htmlFiles) {
     '<link rel="canonical" href="' + escapeHtml(canonical) + '">' +
     '<meta property="og:url" content="' + escapeHtml(canonical) + '">' +
     '<meta name="googlebot" content="' + (INDEXABLE ? "index,follow,max-image-preview:large" : "noindex,follow,noarchive") + '">' +
+    (GOOGLE_SITE_VERIFICATION ? '<meta name="google-site-verification" content="' + escapeHtml(GOOGLE_SITE_VERIFICATION) + '">' : "") +
     '<script>window.ECO_SITE_CONFIG=' + JSON.stringify({gtmId:GTM_CONTAINER_ID,environment:ENVIRONMENT,publicationOrigin:PUBLICATION_ORIGIN}) + ';</script>' +
     '<link rel="stylesheet" href="' + BASE_PATH + 'assets/site-integrations.css">' +
     '<script src="' + BASE_PATH + 'assets/site-integrations.js" defer></script>' +
