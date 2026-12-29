@@ -28,7 +28,15 @@ jobs:
         env:
           BASE_PATH: /site/
         run: node scripts/build-biblia.js
-      - name: Verify global sidebar and CSS on every page
+      - name: Apply shared SEO, consent and analytics infrastructure
+        env:
+          BASE_PATH: /site/
+          PUBLICATION_ORIGIN: https://ecodapalavra.github.io
+          CANONICAL_ORIGIN: https://ecodapalavra.github.io
+          INDEXABLE: "false"
+          GTM_CONTAINER_ID: ${{ secrets.GTM_CONTAINER_ID }}
+        run: node scripts/integrate-site.js
+      - name: Verify global sidebar, assets, SEO and consent
         env:
           BASE_PATH: /site/
         run: node scripts/verify-output.js
