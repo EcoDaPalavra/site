@@ -22,24 +22,24 @@ jobs:
           node-version: 22
       - name: Generate static site
         env:
-          BASE_PATH: /site/
+          BASE_PATH: /
         run: node scripts/build.js
       - name: Generate Bible pages
         env:
-          BASE_PATH: /site/
+          BASE_PATH: /
         run: node scripts/build-biblia.js
       - name: Apply shared SEO, consent and analytics infrastructure
         env:
-          BASE_PATH: /site/
-          PUBLICATION_ORIGIN: https://ecodapalavra.github.io
-          CANONICAL_ORIGIN: https://ecodapalavra.github.io
-          INDEXABLE: "false"
+          BASE_PATH: /
+          PUBLICATION_ORIGIN: https://ecodapalavra.com.br
+          CANONICAL_ORIGIN: https://ecodapalavra.com.br
+          INDEXABLE: "true"
           GTM_CONTAINER_ID: ${{ secrets.GTM_CONTAINER_ID }}
           GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
         run: node scripts/integrate-site.js
       - name: Verify global sidebar, assets, SEO and consent
         env:
-          BASE_PATH: /site/
+          BASE_PATH: /
         run: node scripts/verify-output.js
       - uses: actions/upload-pages-artifact@v3
         with:
