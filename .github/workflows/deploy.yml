@@ -28,6 +28,10 @@ jobs:
         env:
           BASE_PATH: /
         run: node scripts/build-biblia.js
+      - name: Generate static prayer pages
+        env:
+          BASE_PATH: /
+        run: node scripts/build-oracoes.js
       - name: Apply shared SEO, consent and analytics infrastructure
         env:
           BASE_PATH: /
