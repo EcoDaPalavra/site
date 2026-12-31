@@ -35,10 +35,10 @@ function main(){
  const catBody=crumb+'<li aria-hidden="true">/</li><li><span aria-current="page">Oração Eucarística</span></li></ol></nav><header class="oracoes-intro"><p class="eyebrow">Missal Romano</p><h1>Oração Eucarística</h1><p>As Orações Eucarísticas estão no centro da Liturgia Eucarística. Cada texto será apresentado em sequência contínua, com as rubricas delimitadas por linhas próprias.</p></header><div class="oracoes-grid">'+cards+'</div>';
  write(path.join(OUT,"oracoes/oracao-eucaristica/index.html"),page("Oração Eucarística — Missal Romano",catDesc,SITE+"/oracoes/oracao-eucaristica/",catBody,"CollectionPage",{"mainEntity":{"@type":"ItemList","itemListElement":PRAYERS.map((p,i)=>({"@type":"ListItem","position":i+1,"name":p[1],"url":SITE+"/oracoes/oracao-eucaristica/"+p[0]+"/"}))}}));
  function renderInline(text){
-  const pattern=/(\\([^()]*\\)|†|\\bOu:|\\bN\\.)/g;
+  const pattern=/(\([^()]*\)|†|\bOu:|\bN\.)/g;
   return String(text||"").split(pattern).map((part)=>{
    if(!part)return "";
-   if(/^\\([^()]*\\)$/.test(part))return '<span class="oracao-vermelho">'+esc(part)+'</span>';
+   if(/^\([^()]*\)$/.test(part))return '<span class="oracao-vermelho">'+esc(part)+'</span>';
    if(part==="†")return '<span class="oracao-vermelho oracao-cruz" aria-label="sinal da cruz">†</span>';
    if(part==="Ou:")return '<span class="oracao-vermelho">Ou:</span>';
    if(part==="N.")return '<span class="oracao-vermelho">N.</span>';
