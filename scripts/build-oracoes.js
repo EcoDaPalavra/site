@@ -3,12 +3,11 @@ const path = require("node:path");
 const OUT = path.resolve("dist");
 const SITE = "https://ecodapalavra.com.br";
 const BASE = String(process.env.BASE_PATH || "/site/").replace(/^\/?/, "/").replace(/\/?$/, "/");
-const SOURCE = "https://hojeediadeliturgia.wordpress.com/category/rito-da-missa/03-liturgia-eucaristica/oracoes-eucaristicas-03-liturgia-eucaristica/oracoes-eucaristicas-nova-edicao-2023/";
 const PRAYERS = [
-  ["oracao-eucaristica-i","Oração Eucarística I — Cânon Romano","Consulte a referência da Oração Eucarística I, tradicionalmente conhecida como Cânon Romano.",SOURCE],
-  ["oracao-eucaristica-ii","Oração Eucarística II","Consulte a publicação de referência da Oração Eucarística II do Missal Romano.","https://hojeediadeliturgia.wordpress.com/2023/10/08/oracao-eucaristica-ii-nova-edicao-2023/"],
-  ["oracao-eucaristica-iii","Oração Eucarística III","Consulte a referência da Oração Eucarística III do Missal Romano.",SOURCE],
-  ["oracao-eucaristica-iv","Oração Eucarística IV","Consulte a referência da Oração Eucarística IV do Missal Romano.",SOURCE]
+  ["oracao-eucaristica-i","Oração Eucarística I — Cânon Romano","Oração Eucarística I ou Cânon Romano, conforme a publicação da Nova Edição (2023).","https://hojeediadeliturgia.wordpress.com/2023/10/15/oracao-eucaristica-i-nova-edicao-2023/"],
+  ["oracao-eucaristica-ii","Oração Eucarística II","Oração Eucarística II, conforme a publicação da Nova Edição (2023).","https://hojeediadeliturgia.wordpress.com/2023/10/08/oracao-eucaristica-ii-nova-edicao-2023/"],
+  ["oracao-eucaristica-iii","Oração Eucarística III","Oração Eucarística III, conforme a publicação da Nova Edição (2023).","https://hojeediadeliturgia.wordpress.com/2023/10/12/oracao-eucaristica-iii-nova-edicao-2023/"],
+  ["oracao-eucaristica-iv","Oração Eucarística IV","Oração Eucarística IV, conforme a publicação da Nova Edição (2023).","https://hojeediadeliturgia.wordpress.com/2023/10/29/oracao-eucaristica-iv-nova-edicao-2023/"]
 ];
 function write(file,data){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,data,"utf8");}
 function esc(v){return String(v||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
