@@ -240,6 +240,18 @@ else {
   if (!html.includes('class="angelus-share-links"') || !html.includes('data-copy-url=') || !html.includes("facebook.com/sharer/sharer.php") || !html.includes("api.whatsapp.com/send?text=")) fail("Botões de compartilhamento do artigo do Angelus incompletos.");
 }
 
+const integrationsSource = fs.readFileSync(path.join(process.cwd(), "assets", "site-integrations.js"), "utf8");
+const integrationsCss = fs.readFileSync(path.join(process.cwd(), "assets", "site-integrations.css"), "utf8");
+if (!integrationsSource.includes("function buildShareControls()") ||
+    !integrationsSource.includes("className = \"eco-share-links\"") ||
+    !integrationsSource.includes("share_method: \"copy_link\"") ||
+    !integrationsSource.includes("data-share")) {
+  fail("Compartilhamento global ou rastreamento do botão copiar link ausente.");
+}
+if (!integrationsCss.includes(".eco-share-links") || !integrationsCss.includes("@media(max-width:520px)")) {
+  fail("Estilos responsivos do compartilhamento global ausentes.");
+}
+
 if (failures.length) {
   console.error("Falhas na validação do site:");
   failures.forEach(item => console.error(" - " + item));
