@@ -65,6 +65,32 @@ for (const file of htmlFiles) {
       }
     } catch (error) { fail(relative + ": JSON-LD global inválido: " + error.message); }
   }
+  // Todos os blocos JSON-LD, inclusive os específicos de cada seção, precisam ser JSON válido.
+  const jsonLdBlocks = Array.from(html.matchAll(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi));
+  if (!jsonLdBlocks.length) fail(relative + ": nenhum bloco JSON-LD encontrado.");
+  const schemaTypes = [];
+  for (let index = 0; index < jsonLdBlocks.length; index++) {
+    try {
+      const parsed = JSON.parse(jsonLdBlocks[index][1]);
+      const collectTypes = value => {
+        if (!value || typeof value !== "object") return;
+        if (value["@type"]) schemaTypes.push(...(Array.isArray(value["@type"]) ? value["@type"] : [value["@type"]]));
+        if (Array.isArray(value)) value.forEach(collectTypes);
+        else Object.keys(value).forEach(key => { if (key !== "@context") collectTypes(value[key]); });
+      };
+      collectTypes(parsed);
+    } catch (error) {
+      fail(relative + ": bloco JSON-LD " + (index + 1) + " inválido: " + error.message);
+    }
+  }
+  const bibleRoute = relative.replace(/\\/g, "/");
+  if (/^biblia\/index\.html$/.test(bibleRoute) && !schemaTypes.includes("CollectionPage")) {
+    fail(relative + ": Schema.org CollectionPage ausente no índice da Bíblia.");
+  } else if (/^biblia\/[^/]+\/index\.html$/.test(bibleRoute) && !schemaTypes.includes("Book")) {
+    fail(relative + ": Schema.org Book ausente na página do livro bíblico.");
+  } else if (/^biblia\/[^/]+\/\d+\/index\.html$/.test(bibleRoute) && !schemaTypes.includes("Chapter")) {
+    fail(relative + ": Schema.org Chapter ausente na página do capítulo bíblico.");
+  }
   const links = html.match(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi) || [];
   for (const tag of links) {
     const match = tag.match(/href=["']([^"']+)["']/i);
