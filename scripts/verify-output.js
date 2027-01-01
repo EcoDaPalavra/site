@@ -62,7 +62,7 @@ else {
   const robots = fs.readFileSync(robotsPath, "utf8");
   if (robots.includes("\\n")) fail("robots.txt contém sequências literais \\n em vez de quebras de linha.");
   if (!robots.includes("\n")) fail("robots.txt não contém quebras de linha reais.");
-  if (String(process.env.INDEXABLE || "false").toLowerCase() === "true" && !/Sitemap:\\s+https?:\\/\\//i.test(robots)) {
+  if (String(process.env.INDEXABLE || "false").toLowerCase() === "true" && !/Sitemap:\s+https?:\/\//i.test(robots)) {
     fail("robots.txt de produção sem referência ao sitemap.");
   }
   if (String(process.env.INDEXABLE || "false").toLowerCase() !== "true" && !robots.includes("noindex")) {
