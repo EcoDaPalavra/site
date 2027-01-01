@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - "scripts/build-biblia.js"
+      - "scripts/build-angelus.js"
+      - "scripts/build-oracoes.js"
+      - "data/angelus.json"
       - ".github/workflows/deploy.yml"
       - ".github/workflows/validate-biblia.yml"
       - "scripts/build.js"
@@ -19,8 +22,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check Bible generator syntax
-        run: node --check scripts/build-biblia.js
+      - name: Check generator syntax
+        run: |
+          node --check scripts/build-biblia.js
+          node --check scripts/build-oracoes.js
+          node --check scripts/build-angelus.js
       - name: Build static site
         env:
           BASE_PATH: /site/
@@ -35,6 +41,17 @@ jobs:
           test -s dist/biblia/genesis/1/index.html
           grep -q "No princípio, Deus criou o céu e a terra" dist/biblia/genesis/1/index.html
           grep -q "biblia-sitemap.xml" dist/sitemap_index.xml
+          test -s dist/angelus/index.html
+          test -s dist/angelus/a-paz-ja-existe-e-e-dom-de-deus/index.html
+      - name: Generate prayer pages
+        env:
+          BASE_PATH: /site/
+        run: node scripts/build-oracoes.js
+      - name: Generate Angelus archive
+        env:
+          BASE_PATH: /site/
+          PUBLICATION_ORIGIN: https://ecodapalavra.com.br
+        run: node scripts/build-angelus.js
       - name: Apply shared SEO and privacy layer
         env:
           BASE_PATH: /site/
