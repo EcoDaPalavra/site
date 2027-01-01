@@ -1,6 +1,6 @@
 {
   "title": "Ritos da Comunhão",
-  "sourceNote": "Texto-base comum organizado a partir da referência brasileira indicada pelo usuário. As marcações PE/T e outras indicações editoriais foram convertidas para o padrão P/T do Eco da Palavra. As fórmulas introduzidas por 'Ou' são alternativas. A oração depois da Comunhão é própria da celebração e não integra este módulo fixo.",
+  "sourceNote": "Texto-base comum organizado a partir da referência brasileira indicada pelo usuário. As marcações PE/T e outras indicações editoriais foram convertidas para o padrão P/T do Eco da Palavra. As fórmulas introduzidas por 'Ou' são alternativas.",
   "segments": [
     {
       "type": "rubrica",
@@ -299,8 +299,8 @@
     },
     {
       "type": "rubrica",
-      "label": "Depois da Comunhão",
-      "text": "Terminada a distribuição, o sacerdote e os fiéis podem orar por alguns momentos em silêncio. A oração depois da Comunhão é própria da Missa do dia e deve ser inserida a partir do formulário litúrgico correspondente, não como parte fixa deste texto comum."
+      "label": "SILÊNCIO APÓS A COMUNHÃO",
+      "text": "Terminada a distribuição, o sacerdote e os fiéis podem orar por alguns momentos em silêncio."
     }
   ]
 }
