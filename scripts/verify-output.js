@@ -76,6 +76,25 @@ if (!fs.existsSync(mainCss) || fs.statSync(mainCss).size < 5000) {
   }
 }
 
+const angelusIndex = path.join(OUT, "angelus", "index.html");
+const angelusArticle = path.join(OUT, "angelus", "a-paz-ja-existe-e-e-dom-de-deus", "index.html");
+if (!fs.existsSync(angelusIndex)) fail("Arquivo do Angelus ausente: dist/angelus/index.html.");
+else {
+  const html = fs.readFileSync(angelusIndex, "utf8");
+  if (!html.includes("Angelus do Papa") || !html.includes("vaticannews.va/pt/papa.pagelist.angelus.html")) {
+    fail("Arquivo do Angelus sem título ou referência à listagem oficial.");
+  }
+  if (!html.includes('class="site-sidebar"')) fail("Arquivo do Angelus sem destaque na sidebar.");
+}
+if (!fs.existsSync(angelusArticle)) fail("Página editorial inicial do Angelus ausente.");
+else {
+  const html = fs.readFileSync(angelusArticle, "utf8");
+  if (!html.includes("Síntese editorial") || !html.includes("vaticannews.va/pt/papa/news/")) {
+    fail("Página editorial do Angelus sem síntese ou link para a fonte original.");
+  }
+  if (!html.includes("Vídeo oficial")) fail("Página editorial do Angelus sem área de mídia acessível.");
+}
+
 if (failures.length) {
   console.error("Falhas na validação do site:");
   failures.forEach(item => console.error(" - " + item));
