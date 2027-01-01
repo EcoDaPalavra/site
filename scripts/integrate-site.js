@@ -41,12 +41,12 @@ function replaceMeta(html, pattern, replacement) {
 }
 
 function metaValue(html, attribute, key) {
-  const pattern = new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\\"']" + key + "[\\"'])[^>]*\\bcontent=[\\"']([^\\"']*)[\\"'][^>]*>", "i");
+  const pattern = new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\"']" + key + "[\"'])[^>]*\\bcontent=[\"']([^\"']*)[\"'][^>]*>", "i");
   const match = html.match(pattern);
   return match ? match[1] : "";
 }
 function setMeta(html, attribute, key, value) {
-  const pattern = new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\\"']" + key + "[\\"'])[^>]*>", "gi");
+  const pattern = new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\"']" + key + "[\"'])[^>]*>", "gi");
   const tag = '<meta ' + attribute + '="' + escapeHtml(key) + '" content="' + escapeHtml(value) + '">';
   let found = false;
   html = html.replace(pattern, () => { if (found) return ""; found = true; return tag; });
