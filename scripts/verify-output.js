@@ -134,7 +134,7 @@ if (fs.existsSync(sharedJs)) {
   if (!/analytics_storage:\\s*"denied"/.test(integrations) || !/ad_storage:\\s*"denied"/.test(integrations)) {
     fail("Consent Mode deve iniciar com armazenamento de análise e publicidade negados.");
   }
-  if (!/if \\(\\(analytics \\|\\| marketing\\) && gtmId\\) loadGtm\\(\\)/.test(integrations)) {
+  if (!integrations.includes("if ((analytics || marketing) && gtmId) loadGtm();")) {
     fail("GTM deve ser carregado somente após consentimento não essencial.");
   }
 }
