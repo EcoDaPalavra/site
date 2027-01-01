@@ -39,6 +39,44 @@ function routeFor(file) {
 function replaceMeta(html, pattern, replacement) {
   return pattern.test(html) ? html.replace(pattern, replacement) : html;
 }
+
+function metaValue(html, attribute, key) {
+  const pattern = new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\\"']" + key + "[\\"'])[^>]*\\bcontent=[\\"']([^\\"']*)[\\"'][^>]*>", "i");
+  const match = html.match(pattern);
+  return match ? match[1] : "";
+}
+function setMeta(html, attribute, key, value) {
+  const pattern = new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\\"']" + key + "[\\"'])[^>]*>", "gi");
+  const tag = '<meta ' + attribute + '="' + escapeHtml(key) + '" content="' + escapeHtml(value) + '">';
+  let found = false;
+  html = html.replace(pattern, () => { if (found) return ""; found = true; return tag; });
+  return found ? html : html.replace("</head>", tag + "</head>");
+}
+function normalizeMetadata(html, canonical) {
+  const titleMatch = html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i);
+  const h1Match = html.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i);
+  const title = (titleMatch ? titleMatch[1] : h1Match ? h1Match[1] : "Eco da Palavra").replace(/<[^>]+>/g, "").replace(/\\s+/g, " ").trim();
+  let description = metaValue(html, "name", "description");
+  if (!description) description = (h1Match ? h1Match[1] : title).replace(/<[^>]+>/g, "").replace(/\\s+/g, " ").trim();
+  description = description.slice(0, 160);
+  const image = metaValue(html, "property", "og:image") || "https://ecodapalavra8.wordpress.com/wp-content/uploads/2026/12/655a8-logo-eco-da-palavra-para-shared.png";
+  const isArticle = /<article[^>]*class=["'][^"']*(?:angelus-editorial|post-article)[^"']*["']/i.test(html);
+  html = setMeta(html, "name", "description", description);
+  html = setMeta(html, "property", "og:type", isArticle ? "article" : "website");
+  html = setMeta(html, "property", "og:locale", "pt_BR");
+  html = setMeta(html, "property", "og:site_name", "Eco da Palavra");
+  html = setMeta(html, "property", "og:title", title);
+  html = setMeta(html, "property", "og:description", description);
+  html = setMeta(html, "property", "og:url", canonical);
+  html = setMeta(html, "property", "og:image", image);
+  html = setMeta(html, "property", "og:image:alt", title);
+  html = setMeta(html, "name", "twitter:card", "summary_large_image");
+  html = setMeta(html, "name", "twitter:title", title);
+  html = setMeta(html, "name", "twitter:description", description);
+  html = setMeta(html, "name", "twitter:image", image);
+  return html;
+}
+
 function jsonLdFor(html, canonical) {
   const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   const descMatch = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["'][^>]*>/i);
@@ -136,6 +174,7 @@ for (const file of htmlFiles) {
   let html = fs.readFileSync(file, "utf8");
   const route = routeFor(file);
   const canonical = CANONICAL_ORIGIN + route;
+  html = normalizeMetadata(html, canonical);
   html = html.replace(/<meta\s+name=["']robots["'][^>]*>/i, "");
   html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, "");
   html = html.replace(/<meta\s+property=["']og:url["'][^>]*>/i, "");
