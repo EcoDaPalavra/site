@@ -1,0 +1,211 @@
+{
+  "title": "Ritos da Comunhão",
+  "sourceNote": "Texto organizado a partir das páginas 51 a 54 do Missal enviado. A oração depois da Comunhão da página 54 é própria da celebração apresentada e não foi generalizada para as 14 Orações Eucarísticas.",
+  "segments": [
+    {
+      "type": "rubrica",
+      "label": "RITOS DA COMUNHÃO",
+      "text": ""
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote",
+      "text": "Tendo colocado o cálice e a patena sobre o altar, de mãos juntas, diz:"
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Fiéis aos ensinamentos do Salvador, ousamos dizer:"
+    },
+    {
+      "type": "rubrica",
+      "label": "Ou",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Num só coração e numa só alma, ousamos dizer como o Senhor nos ensinou:"
+    },
+    {
+      "type": "rubrica",
+      "label": "Ou",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Porque nos chamamos e somos filhos de Deus, ousamos dizer com toda a confiança:"
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote abre os braços e, juntamente com o povo, continua:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "T",
+      "text": "Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação; mas livrai-nos do mal."
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote, de braços abertos, diz sozinho:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "variant": "silenciosa",
+      "text": "Livrai-nos de todo o mal, Senhor, e dai ao mundo a paz em nossos dias, para que, ajudados pela vossa misericórdia, sejamos sempre livres do pecado e de toda a perturbação, enquanto esperamos a vinda gloriosa de Jesus Cristo nosso Salvador."
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote junta as mãos. O povo conclui a oração, aclamando:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "T",
+      "text": "Vosso é o reino e o poder e a glória para sempre."
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote, de braços abertos, diz em voz alta:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Senhor Jesus Cristo, que dissestes aos vossos Apóstolos: Deixo-vos a paz, dou-vos a minha paz: não olheis aos nossos pecados mas à fé da vossa Igreja e dai-lhe a união e a paz, segundo a vossa vontade,"
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote junta as mãos e continua:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Vós que sois Deus com o Pai na unidade do Espírito Santo."
+    },
+    {
+      "type": "rubrica",
+      "label": "O povo responde:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "T",
+      "text": "Amém."
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote, voltado para o povo, estendendo e juntando as mãos, diz:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "A paz do Senhor esteja sempre convosco."
+    },
+    {
+      "type": "rubrica",
+      "label": "O povo responde:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "T",
+      "text": "O amor de Cristo nos uniu."
+    },
+    {
+      "type": "rubrica",
+      "label": "Conforme as circunstâncias, o diácono ou o sacerdote acrescenta:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Saudai-vos na paz de Cristo."
+    },
+    {
+      "type": "rubrica",
+      "label": "Todos se saúdam",
+      "text": "Segundo os costumes locais, em sinal de mútua paz e caridade. O sacerdote saúda o diácono ou o ministro."
+    },
+    {
+      "type": "rubrica",
+      "label": "Fração do pão",
+      "text": "O sacerdote toma a hóstia, parte-a sobre a patena e deita um fragmento no cálice, dizendo em silêncio:"
+    },
+    {
+      "type": "texto",
+      "variant": "silenciosa",
+      "text": "Esta união do Corpo e Sangue de Nosso Senhor Jesus Cristo, que vamos receber, nos sirva para a vida eterna."
+    },
+    {
+      "type": "rubrica",
+      "label": "Cordeiro de Deus",
+      "text": "Entretanto, canta-se ou recita-se:"
+    },
+    {
+      "type": "texto",
+      "who": "T",
+      "text": "Cordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós. Cordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós. Cordeiro de Deus, que tirais o pecado do mundo, dai-nos a paz."
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote, de mãos juntas, diz em silêncio uma das seguintes orações:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "variant": "silenciosa",
+      "text": "Senhor Jesus Cristo, Filho de Deus vivo, que, por vontade do Pai e com o poder do Espírito Santo, destes a vida ao mundo pela vossa morte, livrai-me de todos os meus pecados e de todo o mal, por este vosso santíssimo Corpo e Sangue; conservai-me sempre fiel aos vossos mandamentos e não permitais que eu me separe de Vós."
+    },
+    {
+      "type": "rubrica",
+      "label": "Ou",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "variant": "silenciosa",
+      "text": "A comunhão do vosso Corpo e Sangue, Senhor Jesus Cristo, não seja para meu julgamento e condenação, mas, pela vossa misericórdia, me sirva de proteção e remédio para a alma e para o corpo."
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote genuflete, toma a hóstia, levanta-a um pouco sobre a patena e, voltado para o povo, diz em voz alta:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Felizes os convidados para a Ceia do Senhor. Eis o Cordeiro de Deus, que tira o pecado do mundo."
+    },
+    {
+      "type": "rubrica",
+      "label": "Juntamente com o povo, acrescenta uma só vez:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "T",
+      "text": "Senhor, eu não sou digno de que entreis em minha morada, mas dizei uma palavra e serei salvo."
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote, voltado para o altar, diz em silêncio:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "variant": "silenciosa",
+      "text": "O Corpo de Cristo me guarde para a vida eterna."
+    },
+    {
+      "type": "rubrica",
+      "label": "Comunhão do sacerdote",
+      "text": "E comunga com reverência o Corpo de Cristo."
+    }
+  ]
+}
