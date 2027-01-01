@@ -92,7 +92,7 @@
       window.dataLayer.push({ event: "eco_read_aloud", action: speech, page_type: type });
       return;
     }
-    if (target.matches("[data-site-theme]")) {
+    if (target.matches("[data-site-theme]") || target.id === "themeBtn") {
       window.dataLayer.push({
         event: "eco_accessibility_setting",
         setting: "theme",
@@ -100,12 +100,16 @@
         page_type: type
       });
     }
-    if (target.matches("[data-site-font]")) {
+    if (target.matches("[data-site-font]") || target.id === "fontDown" || target.id === "fontUp") {
+      var fontAdjustment = target.hasAttribute("data-site-font")
+        ? Number(target.getAttribute("data-site-font")) || 0
+        : target.id === "fontDown" ? -1 : 1;
       window.dataLayer.push({
         event: "eco_accessibility_setting",
         setting: "font_scale",
-        adjustment: Number(target.getAttribute("data-site-font")) || 0,
-        value: getComputedStyle(document.documentElement).getPropertyValue("--site-font-scale").trim() || "1",
+        adjustment: fontAdjustment,
+        value: getComputedStyle(document.documentElement).getPropertyValue("--site-font-scale").trim() ||
+          getComputedStyle(document.documentElement).getPropertyValue("--reading-size").trim() || "1",
         page_type: type
       });
     }
