@@ -235,6 +235,7 @@ else {
     } catch (error) { fail("JSON-LD do Angelus inválido: " + error.message); }
   }
   if (!html.includes('property="og:type" content="article"') || !html.includes('name="twitter:card"')) fail("Metadados sociais do artigo do Angelus incompletos.");
+  if (!html.includes('class="angelus-share-links"') || !html.includes('data-copy-url=') || !html.includes("facebook.com/sharer/sharer.php") || !html.includes("api.whatsapp.com/send?text=")) fail("Botões de compartilhamento do artigo do Angelus incompletos.");
 }
 
 if (failures.length) {
