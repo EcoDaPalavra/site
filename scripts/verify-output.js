@@ -180,18 +180,20 @@ if (!fs.existsSync(mainCss) || fs.statSync(mainCss).size < 5000) {
 }
 
 const homeShell = fs.readFileSync(path.join(OUT, "index.html"), "utf8");
-function shellFragment(html, expression) {
-  const match = html.match(expression);
-  return match ? match[0] : "";
+function shellFragment(html, start, end) {
+  const from = html.indexOf(start);
+  if (from < 0) return "";
+  const to = html.indexOf(end, from);
+  return to < 0 ? "" : html.slice(from, to + end.length);
 }
-const sharedHeader = shellFragment(homeShell, /<div class="topline">[\\s\\S]*?<\\/header>/i);
-const sharedFooter = shellFragment(homeShell, /<footer class="site-footer">[\\s\\S]*?<\\/footer>/i);
+const sharedHeader = shellFragment(homeShell, '<div class="topline">', "</header>");
+const sharedFooter = shellFragment(homeShell, '<footer class="site-footer">', "</footer>");
 for (const file of walk(path.join(OUT, "angelus")).filter(file => file.endsWith(".html"))) {
   const html = fs.readFileSync(file, "utf8");
-  if (!sharedHeader || shellFragment(html, /<div class="topline">[\\s\\S]*?<\\/header>/i) !== sharedHeader) {
+  if (!sharedHeader || shellFragment(html, '<div class="topline">', "</header>") !== sharedHeader) {
     fail(path.relative(OUT, file) + ": cabeçalho/menu institucional diverge da página inicial.");
   }
-  if (!sharedFooter || shellFragment(html, /<footer class="site-footer">[\\s\\S]*?<\\/footer>/i) !== sharedFooter) {
+  if (!sharedFooter || shellFragment(html, '<footer class="site-footer">', "</footer>") !== sharedFooter) {
     fail(path.relative(OUT, file) + ": rodapé institucional diverge da página inicial.");
   }
 }
