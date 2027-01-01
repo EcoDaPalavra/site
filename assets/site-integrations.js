@@ -82,11 +82,31 @@
       window.dataLayer.push({ event: "eco_read_aloud", action: speech, page_type: type });
       return;
     }
+    if (target.matches("[data-site-theme]")) {
+      window.dataLayer.push({
+        event: "eco_accessibility_setting",
+        setting: "theme",
+        value: document.documentElement.getAttribute("data-theme") || "light",
+        page_type: type
+      });
+    }
+    if (target.matches("[data-site-font]")) {
+      window.dataLayer.push({
+        event: "eco_accessibility_setting",
+        setting: "font_scale",
+        adjustment: Number(target.getAttribute("data-site-font")) || 0,
+        value: getComputedStyle(document.documentElement).getPropertyValue("--site-font-scale").trim() || "1",
+        page_type: type
+      });
+    }
     var href = target.href || "";
+    var linkText = (target.textContent || "").trim().slice(0,100);
     if (/whatsapp|facebook|instagram|telegram|share/i.test(href) || target.matches("[data-share]")) {
       window.dataLayer.push({ event: "eco_share", share_url: href, page_type: type });
     } else if (href && target.host && target.host !== location.host) {
-      window.dataLayer.push({ event: "eco_outbound_click", link_url: href, link_text: (target.textContent || "").trim().slice(0,100) });
+      window.dataLayer.push({ event: "eco_outbound_click", link_url: href, link_text: linkText, page_type: type });
+    } else if (target.tagName === "A" && href && target.host === location.host) {
+      window.dataLayer.push({ event: "eco_internal_navigation", link_url: href, link_text: linkText, page_type: type });
     }
   });
 
