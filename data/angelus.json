@@ -1,0 +1,52 @@
+{
+  "source": "Vatican News",
+  "listingUrl": "https://www.vaticannews.va/pt/papa.pagelist.angelus.html",
+  "articles": [
+    {
+      "slug": "a-paz-ja-existe-e-e-dom-de-deus",
+      "sourceUrl": "https://www.vaticannews.va/pt/papa/news/2027-01/papa-angelus-1-janeiro-2027-a-paz-ja-existe-e-e-dom-de-deus.html",
+      "publishedAt": "2027-01-01T12:11:00+01:00",
+      "title": "Papa no Angelus: a paz já existe e é dom de Deus",
+      "pope": "Leão XIV",
+      "author": "Thulio Fonseca",
+      "event": "Angelus — Solenidade de Santa Maria, Mãe de Deus",
+      "summary": "Na primeira reflexão do Angelus de 2027, Leão XIV recorda que a paz é dom de Deus e que nenhuma força pode nos separar de seu amor. Contemplando Maria, Virgem e Mãe, o Papa convida a confiar na graça que torna possível aquilo que parece impossível e a testemunhar a novidade de Cristo na vida cotidiana.",
+      "sections": [
+        {
+          "heading": "A paz é dom de Deus e compromisso de todos",
+          "text": "A bênção apresentada no início do ano não é apenas uma fórmula de bons votos: ela recorda que cada pessoa é alcançada pelo amor fiel de Deus. A paz tem sua origem nele e, por isso, não deve ser tratada como uma conquista frágil reservada a alguns. O convite do Papa é transformar essa certeza em modo de olhar e tratar o próximo, com delicadeza, respeito e disposição para caminhar em concórdia."
+        },
+        {
+          "heading": "Maria ensina a esperar no impossível",
+          "text": "O mistério de Maria, Virgem e Mãe, revela que a ação de Deus ultrapassa aquilo que julgamos possível. A graça não elimina a liberdade humana: desperta um “sim” responsável, capaz de abrir caminhos novos e colaborar para mudar a história. A presença de Deus fortalece o compromisso e a perseverança, mesmo quando os passos parecem pequenos."
+        },
+        {
+          "heading": "A novidade do Natal continua na vida cotidiana",
+          "text": "Assim como os pastores voltaram às suas tarefas depois de encontrar Jesus, também os cristãos são enviados de volta à vida comum. O encontro com Cristo não termina na celebração: torna-se testemunho nos ambientes em que vivemos, por meio de uma existência renovada, reconciliada e comprometida com a paz."
+        }
+      ],
+      "quotes": [
+        {
+          "text": "A paz já existe e é dom de Deus.",
+          "context": "Síntese da afirmação central da reflexão."
+        },
+        {
+          "text": "Caminhemos juntos na concórdia.",
+          "context": "Apelo do Papa ao modo como nos relacionamos."
+        },
+        {
+          "text": "Deus conosco.",
+          "context": "Expressão que ilumina a esperança cristã."
+        }
+      ],
+      "tags": [
+        "Papa Leão XIV",
+        "Angelus",
+        "Paz",
+        "Maria",
+        "Ano Novo"
+      ],
+      "videoEmbedUrl": null
+    }
+  ]
+}
