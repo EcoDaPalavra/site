@@ -87,6 +87,7 @@ else {
   if (!html.includes('class="site-sidebar"')) fail("Arquivo do Angelus sem destaque na sidebar.");
   if (!/<aside[^>]*class="site-sidebar"[\s\S]*?Angelus do Papa/i.test(html)) fail("Atalho do Angelus ausente na sidebar.");
   if (!html.includes("angelus-sidebar-feature")) fail("Card de destaque do Angelus ausente na sidebar.");
+  if (html.includes('data-speech="play"')) fail("O leitor de texto não deve aparecer no arquivo do Angelus.");
 }
 if (!fs.existsSync(angelusArticle)) fail("Página editorial inicial do Angelus ausente.");
 else {
@@ -95,6 +96,25 @@ else {
     fail("Página editorial do Angelus sem síntese ou link para a fonte original.");
   }
   if (!html.includes("Vídeo oficial")) fail("Página editorial do Angelus sem área de mídia acessível.");
+  if (!html.includes('data-speech="play"') || !html.includes('data-speech="pause"') || !html.includes('data-speech="stop"') || !html.includes('data-speech="rate"')) fail("Leitor de texto incompleto na página editorial do Angelus.");
+  if (!html.includes('aria-live="polite"')) fail("Status acessível do leitor de texto ausente.");
+  const schemaMatch = html.match(/<script[^>]*id="eco-global-schema"[^>]*>([\\s\\S]*?)<\\/script>/i);
+  if (!schemaMatch) fail("Dados estruturados globais ausentes na página do Angelus.");
+  else {
+    try {
+      const schema = JSON.parse(schemaMatch[1]);
+      const graph = schema["@graph"] || [];
+      const article = graph.find(node => node["@type"] === "Article");
+      const breadcrumb = graph.find(node => node["@type"] === "BreadcrumbList");
+      if (!article) fail("Schema.org Article ausente na página editorial do Angelus.");
+      else {
+        if (!article.headline || !article.datePublished || !article.author || !article.isBasedOn) fail("Schema.org Article do Angelus sem headline, data, autoria ou fonte.");
+        if (article.author.name !== "Eco da Palavra") fail("Autoria editorial incorreta no Schema.org do Angelus.");
+      }
+      if (!breadcrumb || !Array.isArray(breadcrumb.itemListElement) || breadcrumb.itemListElement.length !== 3) fail("BreadcrumbList do Angelus ausente ou incompleto.");
+    } catch (error) { fail("JSON-LD do Angelus inválido: " + error.message); }
+  }
+  if (!html.includes('property="og:type" content="article"') || !html.includes('name="twitter:card"')) fail("Metadados sociais do artigo do Angelus incompletos.");
 }
 
 if (failures.length) {
