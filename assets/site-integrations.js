@@ -51,6 +51,7 @@
     if (/\/liturgia-diaria\/?$/i.test(path)) return "liturgia";
     if (/\/biblia(?:\/|$)/i.test(path)) return "biblia";
     if (/\/santo-do-dia\/?$/i.test(path)) return "santo";
+    if (/\/angelus(?:\/|$)/i.test(path)) return document.querySelector(".angelus-editorial") ? "angelus_artigo" : "angelus_arquivo";
     if (/\/category\/|\/tag\//i.test(path)) return "arquivo";
     if (document.querySelector(".post-article, article.post")) return "artigo";
     if (/\/publicacoes\/?$/i.test(path)) return "publicacoes";
