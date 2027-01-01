@@ -45,7 +45,6 @@ jobs:
           node scripts/build.js
           node scripts/build-biblia.js
           node scripts/build-oracoes.js
-          BASE_PATH: /site/
       - name: Build Angelus archive
         env:
           BASE_PATH: /site/
