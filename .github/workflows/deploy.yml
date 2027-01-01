@@ -32,6 +32,11 @@ jobs:
         env:
           BASE_PATH: /
         run: node scripts/build-oracoes.js
+      - name: Generate Angelus archive and editorial pages
+        env:
+          BASE_PATH: /
+          PUBLICATION_ORIGIN: https://ecodapalavra.com.br
+        run: node scripts/build-angelus.js
       - name: Apply shared SEO, consent and analytics infrastructure
         env:
           BASE_PATH: /
