@@ -248,6 +248,11 @@ if (!integrationsSource.includes("function buildShareControls()") ||
     !integrationsSource.includes("data-share")) {
   fail("Compartilhamento global ou rastreamento do botão copiar link ausente.");
 }
+if (!integrationsSource.includes("new MutationObserver(function () { buildShareControls(); })") ||
+    !integrationsSource.includes("copy.setAttribute(\"data-copy-url\", shareUrl)") ||
+    !integrationsSource.includes("links[0].href = \"https://www.facebook.com/sharer/sharer.php?u=\"")) {
+  fail("Compartilhamento não acompanha conteúdo e URL atualizados dinamicamente.");
+}
 if (!integrationsCss.includes(".eco-share-links") || !integrationsCss.includes("@media(max-width:520px)")) {
   fail("Estilos responsivos do compartilhamento global ausentes.");
 }

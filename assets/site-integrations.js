@@ -137,28 +137,49 @@
   });
 
   function buildShareControls() {
-    if (document.querySelector(".share-links,.angelus-share-links,.eco-share-links")) return;
+    if (document.querySelector(".share-links,.angelus-share-links")) return;
     var reader = document.querySelector("main .reading-assistant");
-    if (!reader) return;
+    var nav = document.querySelector("main .eco-share-links");
+    if (!reader) {
+      if (nav) nav.remove();
+      return;
+    }
     var target = reader.closest(".oracao-detail,.bible-reading,.post-article,.angelus-editorial") ||
       reader.closest(".bible-chapters") || reader.parentElement;
-    if (!target || target.querySelector(".eco-share-links")) return;
+    if (!target) return;
     var url = new URL(location.href);
     url.hash = "";
     var shareUrl = url.href;
     var titleNode = document.querySelector("main h1");
     var title = titleNode ? titleNode.textContent.trim() : document.title;
-    var nav = document.createElement("nav");
-    nav.className = "eco-share-links";
-    nav.setAttribute("aria-label", "Compartilhar conteúdo");
-    nav.innerHTML = '<span>Compartilhe este conteúdo:</span>' +
-      '<a data-share target="_blank" rel="noopener noreferrer nofollow" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl) + '">Facebook</a>' +
-      '<a data-share target="_blank" rel="noopener noreferrer nofollow" href="https://api.whatsapp.com/send?text=' + encodeURIComponent(title + " " + shareUrl) + '">WhatsApp</a>' +
-      '<a data-share target="_blank" rel="noopener noreferrer nofollow" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl) + '">LinkedIn</a>' +
-      '<button type="button" class="eco-copy-link" data-copy-url="' + shareUrl.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">Copiar link</button>';
-    target.insertAdjacentElement("afterend", nav);
+    if (!nav) {
+      nav = document.createElement("nav");
+      nav.className = "eco-share-links";
+      nav.setAttribute("aria-label", "Compartilhar conteúdo");
+      nav.innerHTML = '<span>Compartilhe este conteúdo:</span>' +
+        '<a data-share target="_blank" rel="noopener noreferrer nofollow">Facebook</a>' +
+        '<a data-share target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>' +
+        '<a data-share target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a>' +
+        '<button type="button" class="eco-copy-link">Copiar link</button>';
+    }
+    var links = nav.querySelectorAll("a[data-share]");
+    if (links.length === 3) {
+      links[0].href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl);
+      links[1].href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(title + " " + shareUrl);
+      links[2].href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(shareUrl);
+    }
+    var copy = nav.querySelector(".eco-copy-link");
+    if (copy) copy.setAttribute("data-copy-url", shareUrl);
+    if (nav.parentElement !== target.parentElement || nav.previousElementSibling !== target) {
+      target.insertAdjacentElement("afterend", nav);
+    }
   }
   buildShareControls();
+  var shareObserverRoot = document.querySelector("main");
+  if (shareObserverRoot && window.MutationObserver) {
+    var shareObserver = new MutationObserver(function () { buildShareControls(); });
+    shareObserver.observe(shareObserverRoot, { childList: true, subtree: true });
+  }
 
   var banner, dialog, preferencesReturnFocus;
   function closePreferences() {
