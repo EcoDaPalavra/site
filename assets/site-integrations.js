@@ -124,8 +124,12 @@
   function closePreferences() {
     if (!dialog || dialog.hidden) return;
     dialog.hidden = true;
-    if (preferencesReturnFocus && typeof preferencesReturnFocus.focus === "function") {
+    if (preferencesReturnFocus && !preferencesReturnFocus.closest("[hidden]") &&
+        typeof preferencesReturnFocus.focus === "function") {
       preferencesReturnFocus.focus();
+    } else {
+      var manageButton = document.querySelector(".eco-cookie-manage");
+      if (manageButton) manageButton.focus();
     }
     preferencesReturnFocus = null;
   }
