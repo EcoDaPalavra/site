@@ -169,6 +169,16 @@
     },
     {
       "type": "rubrica",
+      "label": "Ou",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "variant": "silenciosa",
+      "text": "A comunhão do vosso Corpo e Sangue, Senhor Jesus Cristo, não seja para meu julgamento e condenação, mas, pela vossa misericórdia, me sirva de proteção e remédio para a alma e para o corpo."
+    },
+    {
+      "type": "rubrica",
       "label": "CONVITE À COMUNHÃO",
       "text": "Terminada a fração do pão e feita a genuflexão, o sacerdote eleva a hóstia repartida e, se for oportuno, o cálice ou a patena. Escolhe uma das invocações:"
     },
@@ -236,6 +246,26 @@
       "type": "texto",
       "who": "T",
       "text": "Senhor, eu não sou digno de que entreis em minha morada, mas dizei uma palavra e serei salvo."
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote, voltado para o altar, diz em silêncio antes de comungar:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "variant": "silenciosa",
+      "text": "O Corpo de Cristo me guarde para a vida eterna."
+    },
+    {
+      "type": "rubrica",
+      "label": "E, se comungar do cálice, diz em silêncio:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "variant": "silenciosa",
+      "text": "O Sangue de Cristo me guarde para a vida eterna."
     },
     {
       "type": "rubrica",
