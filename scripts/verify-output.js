@@ -253,6 +253,10 @@ if (!integrationsSource.includes("new MutationObserver(function () { buildShareC
     !integrationsSource.includes("links[0].href = \"https://www.facebook.com/sharer/sharer.php?u=\"")) {
   fail("Compartilhamento não acompanha conteúdo e URL atualizados dinamicamente.");
 }
+if (!integrationsSource.includes('target.matches(".eco-copy-link,.copy-link,.angelus-copy-link")') ||
+    !integrationsSource.includes('share_method: "copy_link"')) {
+  fail("A ação de copiar link deve ser rastreada em todas as seções editoriais.");
+}
 if (!integrationsCss.includes(".eco-share-links") || !integrationsCss.includes("@media(max-width:520px)")) {
   fail("Estilos responsivos do compartilhamento global ausentes.");
 }
