@@ -137,6 +137,26 @@ if (fs.existsSync(sharedJs)) {
   if (!integrations.includes("if ((analytics || marketing) && gtmId) loadGtm();")) {
     fail("GTM deve ser carregado somente após consentimento não essencial.");
   }
+  if (!integrations.includes('typeof saved.analytics !== "boolean"') ||
+      !integrations.includes('typeof saved.marketing !== "boolean"')) {
+    fail("Preferências armazenadas precisam ser validadas antes de serem aplicadas.");
+  }
+  if (!integrations.includes("var pageViewSent = false;") ||
+      !integrations.includes('if (!pageViewSent)') ||
+      (integrations.match(/event: "page_view"/g) || []).length !== 1) {
+    fail("page_view deve ser emitido uma única vez e somente após consentimento.");
+  }
+  for (const accessibilityFeature of [
+    'event.key === "Escape"',
+    'event.key !== "Tab"',
+    'dialog.querySelectorAll(',
+    'preferencesReturnFocus',
+    'consent_action: action || "customize"'
+  ]) {
+    if (!integrations.includes(accessibilityFeature)) {
+      fail("Consentimento sem recurso de acessibilidade/rastreabilidade: " + accessibilityFeature);
+    }
+  }
 }
 
 
