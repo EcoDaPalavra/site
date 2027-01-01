@@ -47,15 +47,15 @@ for (const file of htmlFiles) {
     ["name", "twitter:title"], ["name", "twitter:description"], ["name", "twitter:image"]
   ];
   for (const [attribute, key] of requiredMeta) {
-    const escaped = key.replace(/[.*+?^\${}()|[\]\\]/g, "\\  if (!html.includes('rel="canonical"')) fail(relative + ": URL canônica ausente.");
-");
+    const escaped = key;
+    const count = (html.match(new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\\"']" + escaped + "[\\"'])[^>]*>", "gi")) || []).length;
     const count = (html.match(new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\\"']" + escaped + "[\\"'])[^>]*>", "gi")) || []).length;
     if (count !== 1) fail(relative + ": metadado " + key + " deve aparecer uma única vez (encontrado: " + count + ").");
   }
-  const canonicalMatch = html.match(/<link\\b(?=[^>]*rel=["']canonical["'])[^>]*href=["']([^"']+)["'][^>]*>/i);
-  const ogUrlMatch = html.match(/<meta\\b(?=[^>]*property=["']og:url["'])[^>]*content=["']([^"']+)["'][^>]*>/i);
+  const canonicalMatch = html.match(/<link\b(?=[^>]*rel=["']canonical["'])[^>]*href=["']([^"']+)["'][^>]*>/i);
+  const ogUrlMatch = html.match(/<meta\b(?=[^>]*property=["']og:url["'])[^>]*content=["']([^"']+)["'][^>]*>/i);
   if (canonicalMatch && ogUrlMatch && canonicalMatch[1] !== ogUrlMatch[1]) fail(relative + ": canonical e og:url não correspondem.");
-  const globalSchema = html.match(/<script[^>]*id=["']eco-global-schema["'][^>]*>([\\s\\S]*?)<\\/script>/i);
+  const globalSchema = html.match(/<script[^>]*id=["']eco-global-schema["'][^>]*>([\s\S]*?)<\/script>/i);
   if (!globalSchema) fail(relative + ": bloco JSON-LD global ausente.");
   else {
     try {
