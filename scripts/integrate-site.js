@@ -53,11 +53,11 @@ function setMeta(html, attribute, key, value) {
   return found ? html : html.replace("</head>", tag + "</head>");
 }
 function normalizeMetadata(html, canonical) {
-  const titleMatch = html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i);
-  const h1Match = html.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i);
-  const title = (titleMatch ? titleMatch[1] : h1Match ? h1Match[1] : "Eco da Palavra").replace(/<[^>]+>/g, "").replace(/\\s+/g, " ").trim();
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  const title = (titleMatch ? titleMatch[1] : h1Match ? h1Match[1] : "Eco da Palavra").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
   let description = metaValue(html, "name", "description");
-  if (!description) description = (h1Match ? h1Match[1] : title).replace(/<[^>]+>/g, "").replace(/\\s+/g, " ").trim();
+  if (!description) description = (h1Match ? h1Match[1] : title).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
   description = description.slice(0, 160);
   const image = metaValue(html, "property", "og:image") || "https://ecodapalavra8.wordpress.com/wp-content/uploads/2026/12/655a8-logo-eco-da-palavra-para-shared.png";
   const isArticle = /<article[^>]*class=["'][^"']*(?:angelus-editorial|post-article)[^"']*["']/i.test(html);
