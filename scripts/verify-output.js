@@ -85,6 +85,7 @@ else {
     fail("Arquivo do Angelus sem título ou referência à listagem oficial.");
   }
   if (!html.includes('class="site-sidebar"')) fail("Arquivo do Angelus sem destaque na sidebar.");
+  if (!/<aside[^>]*class="site-sidebar"[\\s\\S]*?Angelus do Papa/i.test(html)) fail("Atalho do Angelus ausente na sidebar.");
 }
 if (!fs.existsSync(angelusArticle)) fail("Página editorial inicial do Angelus ausente.");
 else {
