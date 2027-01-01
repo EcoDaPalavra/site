@@ -4,7 +4,7 @@ const OUT=path.resolve("dist"),BASE=String(process.env.BASE_PATH||"/").replace(/
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function dec(v){return String(v||"").replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16)));}
 function plain(v){return dec(String(v||"").replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim());}
-function meta(html,key){const re=new RegExp("<meta[^>]*(?:name|property)=[\\"']"+key+"[\\"'][^>]*>","i"),tag=String(html||"").match(re);if(!tag)return"";const m=tag[0].match(/\bcontent=[\\"']([^\\"']*)[\\"']/i);return m?dec(m[1]):"";}
+function meta(html,key){const re=new RegExp("<meta[^>]*(?:name|property)=['\"]"+key+"['\"][^>]*>","i"),tag=String(html||"").match(re);if(!tag)return"";const m=tag[0].match(/\bcontent=(?:"([^"]*)"|'([^']*)')/i);return m?dec(m[1]||m[2]):"";}
 function abs(u){try{return new URL(u,"https://www.vaticannews.va").href;}catch(_){return"";}}
 function slugUrl(u){try{return new URL(u).pathname.split("/").filter(Boolean).pop().replace(/\.html$/i,"");}catch(_){return"";}}
 function dateText(v){const m=String(v||"").match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?m[3]+"-"+m[2]+"-"+m[1]:"";}
