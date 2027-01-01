@@ -15,8 +15,13 @@
   });
 
   function readConsent() {
-    try { return JSON.parse(localStorage.getItem(storageKey) || "null"); }
-    catch (e) { return null; }
+    try {
+      var saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (!saved || typeof saved !== "object" ||
+          typeof saved.analytics !== "boolean" ||
+          typeof saved.marketing !== "boolean") return null;
+      return { necessary: true, analytics: saved.analytics, marketing: saved.marketing };
+    } catch (e) { return null; }
   }
   function updateConsent(consent) {
     var analytics = !!consent.analytics;
@@ -33,9 +38,16 @@
       consent_analytics: analytics,
       consent_marketing: marketing
     });
-    if ((analytics || marketing) && gtmId) loadGtm();
+    if (analytics || marketing) {
+      if (gtmId) loadGtm();
+      if (!pageViewSent) {
+        window.dataLayer.push({ event: "page_view" });
+        pageViewSent = true;
+      }
+    }
   }
   var gtmLoaded = false;
+  var pageViewSent = false;
   function loadGtm() {
     if (gtmLoaded || !/^GTM-[A-Z0-9]+$/i.test(gtmId)) return;
     gtmLoaded = true;
@@ -72,8 +84,6 @@
     site_environment: config.environment || "unknown",
     publication_origin: config.publicationOrigin || location.origin
   });
-  window.dataLayer.push({ event: "page_view" });
-
   document.addEventListener("click", function (event) {
     var target = event.target.closest("a,button");
     if (!target) return;
@@ -110,20 +120,43 @@
     }
   });
 
-  var banner, dialog;
-  function saveConsent(consent) {
+  var banner, dialog, preferencesReturnFocus;
+  function closePreferences() {
+    if (!dialog || dialog.hidden) return;
+    dialog.hidden = true;
+    if (preferencesReturnFocus && !preferencesReturnFocus.closest("[hidden]") &&
+        typeof preferencesReturnFocus.focus === "function") {
+      preferencesReturnFocus.focus();
+    } else {
+      var manageButton = document.querySelector(".eco-cookie-manage");
+      if (manageButton) manageButton.focus();
+    }
+    preferencesReturnFocus = null;
+  }
+  function saveConsent(consent, action) {
     consent.necessary = true;
     consent.updatedAt = new Date().toISOString();
+    consent.version = 1;
     try { localStorage.setItem(storageKey, JSON.stringify(consent)); } catch (e) {}
     updateConsent(consent);
     if (banner) banner.hidden = true;
-    if (dialog) dialog.hidden = true;
-    window.dataLayer.push({ event: "eco_cookie_consent_saved" });
+    closePreferences();
+    window.dataLayer.push({
+      event: "eco_cookie_consent_saved",
+      consent_necessary: true,
+      consent_analytics: !!consent.analytics,
+      consent_marketing: !!consent.marketing,
+      consent_action: action || "customize"
+    });
   }
   function openPreferences() {
     if (dialog) {
+      preferencesReturnFocus = document.activeElement;
+      var stored = currentConsent();
+      document.getElementById("eco-consent-analytics").checked = !!stored.analytics;
+      document.getElementById("eco-consent-marketing").checked = !!stored.marketing;
       dialog.hidden = false;
-      var first = dialog.querySelector("input");
+      var first = document.getElementById("eco-consent-analytics");
       if (first) first.focus();
     }
   }
@@ -172,17 +205,38 @@
     document.body.appendChild(manage);
 
     banner.addEventListener("click", function (event) {
-      if (event.target.closest("[data-eco-accept]")) saveConsent({analytics:true,marketing:true});
-      if (event.target.closest("[data-eco-reject]")) saveConsent({analytics:false,marketing:false});
+      if (event.target.closest("[data-eco-accept]")) saveConsent({analytics:true,marketing:true}, "accept_all");
+      if (event.target.closest("[data-eco-reject]")) saveConsent({analytics:false,marketing:false}, "reject_non_essential");
       if (event.target.closest("[data-eco-customize]")) openPreferences();
     });
     dialog.addEventListener("click", function (event) {
-      if (event.target === dialog || event.target.closest("[data-eco-close]")) dialog.hidden = true;
+      if (event.target === dialog || event.target.closest("[data-eco-close]")) closePreferences();
       if (event.target.closest("[data-eco-save]")) {
         saveConsent({
           analytics: !!document.getElementById("eco-consent-analytics").checked,
           marketing: !!document.getElementById("eco-consent-marketing").checked
-        });
+        }, "customize");
+      }
+    });
+    dialog.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closePreferences();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      var focusable = Array.from(dialog.querySelectorAll(
+        'button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+      )).filter(function (element) { return element.offsetWidth || element.offsetHeight || element.getClientRects().length; });
+      if (!focusable.length) return;
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     });
     var stored = currentConsent();
