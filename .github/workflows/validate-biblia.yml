@@ -53,6 +53,7 @@ jobs:
           node scripts/build-angelus.js
           test -s dist/angelus/index.html
           test -s dist/angelus/a-paz-ja-existe-e-e-dom-de-deus/index.html
+          grep -q "angelus-sidebar-feature" dist/index.html
       - name: Apply shared SEO and privacy layer
         env:
           BASE_PATH: /site/
