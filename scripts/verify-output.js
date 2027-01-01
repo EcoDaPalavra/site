@@ -152,7 +152,10 @@ if (fs.existsSync(sharedJs)) {
     'event.key !== "Tab"',
     'dialog.querySelectorAll(',
     'preferencesReturnFocus',
-    'consent_action: action || "customize"'
+    'consent_action: action || "customize"',
+    'target.id === "themeBtn"',
+    'target.id === "fontDown"',
+    'target.id === "fontUp"'
   ]) {
     if (!integrations.includes(accessibilityFeature)) {
       fail("Consentimento sem recurso de acessibilidade/rastreabilidade: " + accessibilityFeature);
