@@ -13,7 +13,7 @@ function initPanel(panel){
   initialized.add(panel);
   var play=panel.querySelector('[data-speech="play"]'),pause=panel.querySelector('[data-speech="pause"]'),stop=panel.querySelector('[data-speech="stop"]'),rate=panel.querySelector('[data-speech="rate"]'),status=panel.querySelector('[data-speech="status"]');
   if(!play||!pause||!stop||!rate||!status)return;
-  var root=panel.closest(".celebration")||panel.closest(".post-content")||panel.closest(".bible-reading")||panel.closest(".bible-chapters")||panel.closest(".oracao-detail");
+  var root=panel.closest(".celebration")||panel.closest(".post-content")||panel.closest(".bible-reading")||panel.closest(".bible-chapters")||panel.closest(".oracao-detail")||panel.closest(".angelus-editorial");
   var chunks=[],index=0,active=false,paused=false,runId=0;
   function update(){play.disabled=active&&!paused;pause.disabled=!active||paused;stop.disabled=!active;pause.textContent=paused?"Continuar":"Pausar";}
   function cancel(message){
