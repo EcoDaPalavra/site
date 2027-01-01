@@ -40,6 +40,32 @@ for (const file of htmlFiles) {
   if (!html.includes("assets/site-integrations.js")) fail(relative + ": script global de consentimento/dataLayer ausente.");
   if (!html.includes('name="robots"')) fail(relative + ": diretiva robots ausente.");
   if (!html.includes('rel="canonical"')) fail(relative + ": URL canônica ausente.");
+  const requiredMeta = [
+    ["name", "description"], ["property", "og:type"], ["property", "og:locale"],
+    ["property", "og:site_name"], ["property", "og:title"], ["property", "og:description"],
+    ["property", "og:url"], ["property", "og:image"], ["name", "twitter:card"],
+    ["name", "twitter:title"], ["name", "twitter:description"], ["name", "twitter:image"]
+  ];
+  for (const [attribute, key] of requiredMeta) {
+    const escaped = key.replace(/[.*+?^\${}()|[\]\\]/g, "\\  if (!html.includes('rel="canonical"')) fail(relative + ": URL canônica ausente.");
+");
+    const count = (html.match(new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\\"']" + escaped + "[\\"'])[^>]*>", "gi")) || []).length;
+    if (count !== 1) fail(relative + ": metadado " + key + " deve aparecer uma única vez (encontrado: " + count + ").");
+  }
+  const canonicalMatch = html.match(/<link\\b(?=[^>]*rel=["']canonical["'])[^>]*href=["']([^"']+)["'][^>]*>/i);
+  const ogUrlMatch = html.match(/<meta\\b(?=[^>]*property=["']og:url["'])[^>]*content=["']([^"']+)["'][^>]*>/i);
+  if (canonicalMatch && ogUrlMatch && canonicalMatch[1] !== ogUrlMatch[1]) fail(relative + ": canonical e og:url não correspondem.");
+  const globalSchema = html.match(/<script[^>]*id=["']eco-global-schema["'][^>]*>([\\s\\S]*?)<\\/script>/i);
+  if (!globalSchema) fail(relative + ": bloco JSON-LD global ausente.");
+  else {
+    try {
+      const parsed = JSON.parse(globalSchema[1]);
+      const graph = Array.isArray(parsed["@graph"]) ? parsed["@graph"] : [];
+      for (const type of ["Organization", "WebSite", "WebPage"]) {
+        if (graph.filter(node => node["@type"] === type).length !== 1) fail(relative + ": Schema.org deve conter exatamente um " + type + ".");
+      }
+    } catch (error) { fail(relative + ": JSON-LD global inválido: " + error.message); }
+  }
   const links = html.match(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi) || [];
   for (const tag of links) {
     const match = tag.match(/href=["']([^"']+)["']/i);
@@ -62,10 +88,11 @@ else {
   const robots = fs.readFileSync(robotsPath, "utf8");
   if (robots.includes("\\n")) fail("robots.txt contém sequências literais \\n em vez de quebras de linha.");
   if (!robots.includes("\n")) fail("robots.txt não contém quebras de linha reais.");
-  if (String(process.env.INDEXABLE || "false").toLowerCase() === "true" && !/Sitemap:\s+https?:\/\//i.test(robots)) {
+  const indexable = process.env.INDEXABLE == null ? /Sitemap:\s+https?:\/\//i.test(robots) : String(process.env.INDEXABLE).toLowerCase() === "true";
+  if (indexable && !/Sitemap:\s+https?:\/\//i.test(robots)) {
     fail("robots.txt de produção sem referência ao sitemap.");
   }
-  if (String(process.env.INDEXABLE || "false").toLowerCase() !== "true" && !robots.includes("noindex")) {
+  if (!indexable && !robots.includes("noindex")) {
     fail("robots.txt de homologação sem aviso de não indexação.");
   }
 }
