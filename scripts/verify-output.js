@@ -49,7 +49,6 @@ for (const file of htmlFiles) {
   for (const [attribute, key] of requiredMeta) {
     const escaped = key;
     const count = (html.match(new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\\"']" + escaped + "[\\"'])[^>]*>", "gi")) || []).length;
-    const count = (html.match(new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\\"']" + escaped + "[\\"'])[^>]*>", "gi")) || []).length;
     if (count !== 1) fail(relative + ": metadado " + key + " deve aparecer uma única vez (encontrado: " + count + ").");
   }
   const canonicalMatch = html.match(/<link\b(?=[^>]*rel=["']canonical["'])[^>]*href=["']([^"']+)["'][^>]*>/i);
