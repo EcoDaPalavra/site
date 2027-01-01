@@ -179,6 +179,22 @@ if (!fs.existsSync(mainCss) || fs.statSync(mainCss).size < 5000) {
   }
 }
 
+const homeShell = fs.readFileSync(path.join(OUT, "index.html"), "utf8");
+function shellFragment(html, expression) {
+  const match = html.match(expression);
+  return match ? match[0] : "";
+}
+const sharedHeader = shellFragment(homeShell, /<div class="topline">[\\s\\S]*?<\\/header>/i);
+const sharedFooter = shellFragment(homeShell, /<footer class="site-footer">[\\s\\S]*?<\\/footer>/i);
+for (const file of walk(path.join(OUT, "angelus")).filter(file => file.endsWith(".html"))) {
+  const html = fs.readFileSync(file, "utf8");
+  if (!sharedHeader || shellFragment(html, /<div class="topline">[\\s\\S]*?<\\/header>/i) !== sharedHeader) {
+    fail(path.relative(OUT, file) + ": cabeçalho/menu institucional diverge da página inicial.");
+  }
+  if (!sharedFooter || shellFragment(html, /<footer class="site-footer">[\\s\\S]*?<\\/footer>/i) !== sharedFooter) {
+    fail(path.relative(OUT, file) + ": rodapé institucional diverge da página inicial.");
+  }
+}
 const angelusIndex = path.join(OUT, "angelus", "index.html");
 const angelusArticle = path.join(OUT, "angelus", "a-paz-ja-existe-e-e-dom-de-deus", "index.html");
 if (!fs.existsSync(angelusIndex)) fail("Arquivo do Angelus ausente: dist/angelus/index.html.");
