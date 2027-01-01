@@ -75,7 +75,8 @@ function jsonLdFor(html, canonical) {
       "publisher": {"@id": CANONICAL_ORIGIN + "/#organization"}
     }
   ];
-  if (/<(?:article|div)[^>]*class=["'][^"']*(?:post-article|post-content)[^"']*["']/i.test(html)) {
+  const isAngelusArticle = /<article[^>]*class=["\'][^"\']*angelus-editorial[^"\']*["\']/i.test(html);
+  if (isAngelusArticle || /<(?:article|div)[^>]*class=["\'][^"\']*(?:post-article|post-content)[^"\']*["\']/i.test(html)) {
     const article = {
       "@type": "Article",
       "@id": canonical + "#article",
@@ -88,6 +89,25 @@ function jsonLdFor(html, canonical) {
     if (image) article.image = [image];
     const date = html.match(/<time[^>]+datetime=["']([^"']+)["']/i);
     if (date) article.datePublished = date[1];
+    if (isAngelusArticle) {
+      article.author = {"@type":"Organization","name":"Eco da Palavra","url":CANONICAL_ORIGIN + "/"};
+      article.articleSection = "Angelus do Papa";
+      const pope = html.match(/class=["']angelus-byline["'][\s\S]*?<span[^>]*>([\s\S]*?)<\/span>/i);
+      if (pope) article.about = {"@type":"Person","name":pope[1].replace(/<[^>]+>/g,"").trim()};
+      const source = html.match(/class=["']angelus-source-box["'][\s\S]*?<a[^>]+href=["']([^"']+)["']/i);
+      if (source) { article.isBasedOn = source[1]; article.citation = source[1]; }
+      const tags = html.match(/<ul[^>]*class=["']angelus-tags["'][^>]*>([\s\S]*?)<\/ul>/i);
+      if (tags) article.keywords = Array.from(tags[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)).map(match => match[1].replace(/<[^>]+>/g,"").trim()).filter(Boolean);
+      graph.push({
+        "@type":"BreadcrumbList",
+        "@id":canonical + "#breadcrumb",
+        "itemListElement":[
+          {"@type":"ListItem","position":1,"name":"Início","item":CANONICAL_ORIGIN + "/"},
+          {"@type":"ListItem","position":2,"name":"Angelus do Papa","item":CANONICAL_ORIGIN + "/angelus/"},
+          {"@type":"ListItem","position":3,"name":pageName || title,"item":canonical}
+        ]
+      });
+    }
     const author = html.match(/class=["'][^"']*author[^"']*["'][^>]*>([\s\S]{0,300}?)<\//i);
     if (author) article.author = {"@type":"Person","name":author[1].replace(/<[^>]+>/g,"").trim()};
     graph.push(article);
