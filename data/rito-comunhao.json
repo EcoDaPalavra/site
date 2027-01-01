@@ -1,6 +1,6 @@
 {
   "title": "Ritos da Comunhão",
-  "sourceNote": "Texto organizado a partir das páginas 51 a 54 do Missal enviado. A oração depois da Comunhão da página 54 é própria da celebração apresentada e não foi generalizada para as 14 Orações Eucarísticas.",
+  "sourceNote": "Texto-base comum organizado a partir da referência brasileira indicada pelo usuário. As marcações PE/T e outras indicações editoriais foram convertidas para o padrão P/T do Eco da Palavra. As fórmulas introduzidas por 'Ou' são alternativas. A oração depois da Comunhão é própria da celebração e não integra este módulo fixo.",
   "segments": [
     {
       "type": "rubrica",
@@ -9,13 +9,13 @@
     },
     {
       "type": "rubrica",
-      "label": "O sacerdote",
-      "text": "Tendo colocado o cálice e a patena sobre o altar, de mãos juntas, diz:"
+      "label": "O sacerdote depõe a patena e o cálice sobre o corporal. Em seguida, convida a assembleia para a Oração do Pai-Nosso, escolhendo uma das fórmulas:",
+      "text": ""
     },
     {
       "type": "texto",
       "who": "P",
-      "text": "Fiéis aos ensinamentos do Salvador, ousamos dizer:"
+      "text": "Obedientes à palavra do Salvador e formados por seu divino ensinamento, ousamos dizer:"
     },
     {
       "type": "rubrica",
@@ -25,7 +25,7 @@
     {
       "type": "texto",
       "who": "P",
-      "text": "Num só coração e numa só alma, ousamos dizer como o Senhor nos ensinou:"
+      "text": "Guiados pelo Espírito de Jesus e iluminados pela sabedoria do Evangelho, ousamos dizer:"
     },
     {
       "type": "rubrica",
@@ -35,82 +35,87 @@
     {
       "type": "texto",
       "who": "P",
-      "text": "Porque nos chamamos e somos filhos de Deus, ousamos dizer com toda a confiança:"
+      "text": "O Senhor nos comunicou seu Espírito. Com a confiança e a liberdade de filhos e filhas, digamos juntos:"
     },
     {
       "type": "rubrica",
-      "label": "O sacerdote abre os braços e, juntamente com o povo, continua:",
-      "text": ""
-    },
-    {
-      "type": "texto",
-      "who": "T",
-      "text": "Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação; mas livrai-nos do mal."
-    },
-    {
-      "type": "rubrica",
-      "label": "O sacerdote, de braços abertos, diz sozinho:",
-      "text": ""
-    },
-    {
-      "type": "texto",
-      "variant": "silenciosa",
-      "text": "Livrai-nos de todo o mal, Senhor, e dai ao mundo a paz em nossos dias, para que, ajudados pela vossa misericórdia, sejamos sempre livres do pecado e de toda a perturbação, enquanto esperamos a vinda gloriosa de Jesus Cristo nosso Salvador."
-    },
-    {
-      "type": "rubrica",
-      "label": "O sacerdote junta as mãos. O povo conclui a oração, aclamando:",
-      "text": ""
-    },
-    {
-      "type": "texto",
-      "who": "T",
-      "text": "Vosso é o reino e o poder e a glória para sempre."
-    },
-    {
-      "type": "rubrica",
-      "label": "O sacerdote, de braços abertos, diz em voz alta:",
+      "label": "Ou",
       "text": ""
     },
     {
       "type": "texto",
       "who": "P",
-      "text": "Senhor Jesus Cristo, que dissestes aos vossos Apóstolos: Deixo-vos a paz, dou-vos a minha paz: não olheis aos nossos pecados mas à fé da vossa Igreja e dai-lhe a união e a paz, segundo a vossa vontade,"
+      "text": "Antes de participar do banquete da Eucaristia, sinal de reconciliação e vínculo de união fraterna, rezemos juntos como o Senhor nos ensinou:"
     },
     {
       "type": "rubrica",
-      "label": "O sacerdote junta as mãos e continua:",
+      "label": "Ou",
       "text": ""
     },
     {
       "type": "texto",
       "who": "P",
-      "text": "Vós que sois Deus com o Pai na unidade do Espírito Santo."
+      "text": "Rezemos com amor e confiança a oração que o Senhor Jesus nos ensinou:"
     },
     {
       "type": "rubrica",
-      "label": "O povo responde:",
+      "label": "Ou",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Elevemos a Deus, confiantes em nossa conversão, a oração que Jesus nos ensinou:"
+    },
+    {
+      "type": "rubrica",
+      "label": "Ou",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Confiantes, elevemos ao Pai a oração que o seu Filho nos ensinou:"
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote ergue as mãos e reza com o povo:",
       "text": ""
     },
     {
       "type": "texto",
       "who": "T",
-      "text": "Amém."
+      "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino, seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido, e não nos deixeis cair em tentação, mas livrai-nos do mal."
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Livrai-nos de todos os males, ó Pai, e dai-nos hoje a vossa paz. Ajudados pela vossa misericórdia, sejamos sempre livres do pecado e protegidos de todos os perigos, enquanto, vivendo a esperança, aguardamos a vinda de Cristo Salvador."
+    },
+    {
+      "type": "texto",
+      "who": "T",
+      "text": "Vosso é o Reino, o poder e a glória para sempre!"
     },
     {
       "type": "rubrica",
-      "label": "O sacerdote, voltado para o povo, estendendo e juntando as mãos, diz:",
+      "label": "ORAÇÃO PELA PAZ",
       "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Senhor Jesus Cristo, dissestes aos vossos apóstolos: Eu vos deixo a paz, eu vos dou a minha paz. Não olheis os nossos pecados, mas a fé que anima vossa Igreja; dai-lhe, segundo o vosso desejo, a paz e a unidade. Vós, que sois Deus, com o Pai e o Espírito Santo."
+    },
+    {
+      "type": "texto",
+      "who": "T",
+      "text": "Amém!"
     },
     {
       "type": "texto",
       "who": "P",
       "text": "A paz do Senhor esteja sempre convosco."
-    },
-    {
-      "type": "rubrica",
-      "label": "O povo responde:",
-      "text": ""
     },
     {
       "type": "texto",
@@ -119,33 +124,23 @@
     },
     {
       "type": "rubrica",
-      "label": "Conforme as circunstâncias, o diácono ou o sacerdote acrescenta:",
+      "label": "O sacerdote ou o diácono convida a assembleia:",
       "text": ""
     },
     {
       "type": "texto",
       "who": "P",
-      "text": "Saudai-vos na paz de Cristo."
+      "text": "Irmãos e irmãs, saudai-vos em Cristo Jesus."
     },
     {
       "type": "rubrica",
-      "label": "Todos se saúdam",
-      "text": "Segundo os costumes locais, em sinal de mútua paz e caridade. O sacerdote saúda o diácono ou o ministro."
+      "label": "Todos se cumprimentam com um gesto sóbrio.",
+      "text": ""
     },
     {
       "type": "rubrica",
-      "label": "Fração do pão",
-      "text": "O sacerdote toma a hóstia, parte-a sobre a patena e deita um fragmento no cálice, dizendo em silêncio:"
-    },
-    {
-      "type": "texto",
-      "variant": "silenciosa",
-      "text": "Esta união do Corpo e Sangue de Nosso Senhor Jesus Cristo, que vamos receber, nos sirva para a vida eterna."
-    },
-    {
-      "type": "rubrica",
-      "label": "Cordeiro de Deus",
-      "text": "Entretanto, canta-se ou recita-se:"
+      "label": "FRAÇÃO DO PÃO",
+      "text": "Ao findar o rito da paz, inicia-se a fração do pão. O sacerdote parte a hóstia enquanto a comunidade reza ou canta o Cordeiro de Deus, que pode prolongar-se até o fim da fração. A última invocação será sempre “dai-nos a paz”."
     },
     {
       "type": "texto",
@@ -154,13 +149,33 @@
     },
     {
       "type": "rubrica",
-      "label": "O sacerdote, de mãos juntas, diz em silêncio uma das seguintes orações:",
+      "label": "Enquanto parte o pão e coloca uma parte da hóstia no cálice, o sacerdote diz em silêncio:",
       "text": ""
     },
     {
       "type": "texto",
       "variant": "silenciosa",
-      "text": "Senhor Jesus Cristo, Filho de Deus vivo, que, por vontade do Pai e com o poder do Espírito Santo, destes a vida ao mundo pela vossa morte, livrai-me de todos os meus pecados e de todo o mal, por este vosso santíssimo Corpo e Sangue; conservai-me sempre fiel aos vossos mandamentos e não permitais que eu me separe de Vós."
+      "text": "Esta união do Corpo e do Sangue de Jesus, o Cristo e Senhor nosso, que vamos receber, nos sirva para a vida eterna."
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote, de mãos juntas, diz em silêncio a oração de preparação para a Comunhão:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "variant": "silenciosa",
+      "text": "Senhor Jesus Cristo, o vosso Corpo e o vosso Sangue, que vou receber, não se tornem causa de juízo e condenação; mas, por vossa bondade, sejam sustento e remédio para minha vida."
+    },
+    {
+      "type": "rubrica",
+      "label": "CONVITE À COMUNHÃO",
+      "text": "Terminada a fração do pão e feita a genuflexão, o sacerdote eleva a hóstia repartida e, se for oportuno, o cálice ou a patena. Escolhe uma das invocações:"
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Provai e vede como o Senhor é bom; feliz de quem nele encontra seu refúgio. Eis o Cordeiro de Deus, que tira o pecado do mundo."
     },
     {
       "type": "rubrica",
@@ -169,12 +184,32 @@
     },
     {
       "type": "texto",
-      "variant": "silenciosa",
-      "text": "A comunhão do vosso Corpo e Sangue, Senhor Jesus Cristo, não seja para meu julgamento e condenação, mas, pela vossa misericórdia, me sirva de proteção e remédio para a alma e para o corpo."
+      "who": "P",
+      "text": "Quem come minha carne e bebe meu sangue permanece em mim e eu nele. Eis o Cordeiro de Deus, que tira o pecado do mundo."
     },
     {
       "type": "rubrica",
-      "label": "O sacerdote genuflete, toma a hóstia, levanta-a um pouco sobre a patena e, voltado para o povo, diz em voz alta:",
+      "label": "Ou",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Eu sou a luz do mundo; quem me segue não andará nas trevas, mas terá a luz da vida. Eis o Cordeiro de Deus, que tira o pecado do mundo."
+    },
+    {
+      "type": "rubrica",
+      "label": "Ou",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Eu sou o pão vivo, que desceu do céu: se alguém come deste Pão viverá eternamente. Eis o Cordeiro de Deus, que tira o pecado do mundo."
+    },
+    {
+      "type": "rubrica",
+      "label": "Ou",
       "text": ""
     },
     {
@@ -184,7 +219,17 @@
     },
     {
       "type": "rubrica",
-      "label": "Juntamente com o povo, acrescenta uma só vez:",
+      "label": "Ou",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "P",
+      "text": "Felizes os convidados para o banquete nupcial do Cordeiro. Eis o Cordeiro de Deus, que tira o pecado do mundo."
+    },
+    {
+      "type": "rubrica",
+      "label": "O sacerdote e a assembleia dizem uma só vez:",
       "text": ""
     },
     {
@@ -194,18 +239,38 @@
     },
     {
       "type": "rubrica",
-      "label": "O sacerdote, voltado para o altar, diz em silêncio:",
+      "label": "COMUNHÃO",
+      "text": "O sacerdote comunga e, em seguida, os concelebrantes. Depois, ministra-se a Comunhão ao povo. É louvável fazê-lo nas duas espécies ou, por necessidade pastoral, somente em uma."
+    },
+    {
+      "type": "rubrica",
+      "label": "Ao distribuir a Comunhão, o sacerdote ou ministro apresenta a hóstia a cada fiel e diz:",
       "text": ""
     },
     {
       "type": "texto",
-      "variant": "silenciosa",
-      "text": "O Corpo de Cristo me guarde para a vida eterna."
+      "who": "M",
+      "text": "Corpo de Cristo."
     },
     {
       "type": "rubrica",
-      "label": "Comunhão do sacerdote",
-      "text": "E comunga com reverência o Corpo de Cristo."
+      "label": "Quem comunga responde:",
+      "text": ""
+    },
+    {
+      "type": "texto",
+      "who": "T",
+      "text": "Amém."
+    },
+    {
+      "type": "rubrica",
+      "label": "PURIFICAÇÃO DOS VASOS SAGRADOS",
+      "text": "A purificação faça-se, sempre que possível, na credência ou no lado direito do altar. Em casos graves, pode ser feita no meio do altar."
+    },
+    {
+      "type": "rubrica",
+      "label": "Depois da Comunhão",
+      "text": "Terminada a distribuição, o sacerdote e os fiéis podem orar por alguns momentos em silêncio. A oração depois da Comunhão é própria da Missa do dia e deve ser inserida a partir do formulário litúrgico correspondente, não como parte fixa deste texto comum."
     }
   ]
 }
