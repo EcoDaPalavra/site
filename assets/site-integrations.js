@@ -113,14 +113,16 @@
         page_type: type
       });
     }
-    if (target.matches(".eco-copy-link")) {
+    if (target.matches(".eco-copy-link,.copy-link,.angelus-copy-link")) {
       var copyUrl = target.getAttribute("data-copy-url") || location.href;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(copyUrl).then(function () {
-          target.textContent = "Link copiado";
-        }).catch(function () { window.prompt("Copie o link:", copyUrl); });
-      } else {
-        window.prompt("Copie o link:", copyUrl);
+      if (target.matches(".eco-copy-link")) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(copyUrl).then(function () {
+            target.textContent = "Link copiado";
+          }).catch(function () { window.prompt("Copie o link:", copyUrl); });
+        } else {
+          window.prompt("Copie o link:", copyUrl);
+        }
       }
       window.dataLayer.push({ event: "eco_share", share_method: "copy_link", share_url: copyUrl, page_type: type });
       return;
