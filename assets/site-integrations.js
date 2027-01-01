@@ -124,6 +124,30 @@
     }
   });
 
+  function buildShareControls() {
+    if (document.querySelector(".share-links,.angelus-share-links,.eco-share-links")) return;
+    var reader = document.querySelector("main .reading-assistant");
+    if (!reader) return;
+    var target = reader.closest(".oracao-detail,.bible-reading,.post-article,.angelus-editorial") ||
+      reader.closest(".bible-chapters") || reader.parentElement;
+    if (!target || target.querySelector(".eco-share-links")) return;
+    var url = new URL(location.href);
+    url.hash = "";
+    var shareUrl = url.href;
+    var titleNode = document.querySelector("main h1");
+    var title = titleNode ? titleNode.textContent.trim() : document.title;
+    var nav = document.createElement("nav");
+    nav.className = "eco-share-links";
+    nav.setAttribute("aria-label", "Compartilhar conteúdo");
+    nav.innerHTML = '<span>Compartilhe este conteúdo:</span>' +
+      '<a data-share target="_blank" rel="noopener noreferrer nofollow" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareUrl) + '">Facebook</a>' +
+      '<a data-share target="_blank" rel="noopener noreferrer nofollow" href="https://api.whatsapp.com/send?text=' + encodeURIComponent(title + " " + shareUrl) + '">WhatsApp</a>' +
+      '<a data-share target="_blank" rel="noopener noreferrer nofollow" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl) + '">LinkedIn</a>' +
+      '<button type="button" class="eco-copy-link" data-copy-url="' + shareUrl.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">Copiar link</button>';
+    target.insertAdjacentElement("afterend", nav);
+  }
+  buildShareControls();
+
   var banner, dialog, preferencesReturnFocus;
   function closePreferences() {
     if (!dialog || dialog.hidden) return;
