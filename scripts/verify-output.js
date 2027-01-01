@@ -98,7 +98,7 @@ else {
   if (!html.includes("Vídeo oficial")) fail("Página editorial do Angelus sem área de mídia acessível.");
   if (!html.includes('data-speech="play"') || !html.includes('data-speech="pause"') || !html.includes('data-speech="stop"') || !html.includes('data-speech="rate"')) fail("Leitor de texto incompleto na página editorial do Angelus.");
   if (!html.includes('aria-live="polite"')) fail("Status acessível do leitor de texto ausente.");
-  const schemaMatch = html.match(/<script[^>]*id="eco-global-schema"[^>]*>([\\s\\S]*?)<\\/script>/i);
+  const schemaMatch = html.match(/<script[^>]*id="eco-global-schema"[^>]*>([\s\S]*?)<\/script>/i);
   if (!schemaMatch) fail("Dados estruturados globais ausentes na página do Angelus.");
   else {
     try {
