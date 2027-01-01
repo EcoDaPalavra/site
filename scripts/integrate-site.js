@@ -147,7 +147,7 @@ function jsonLdFor(html, canonical) {
       });
     }
     const author = html.match(/class=["'][^"']*author[^"']*["'][^>]*>([\s\S]{0,300}?)<\//i);
-    if (author) article.author = {"@type":"Person","name":author[1].replace(/<[^>]+>/g,"").trim()};
+    if (author && !article.author) article.author = {"@type":"Person","name":author[1].replace(/<[^>]+>/g,"").trim()};
     graph.push(article);
   }
   return '<script type="application/ld+json" id="eco-global-schema">' +

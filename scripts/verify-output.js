@@ -179,6 +179,24 @@ if (!fs.existsSync(mainCss) || fs.statSync(mainCss).size < 5000) {
   }
 }
 
+const homeShell = fs.readFileSync(path.join(OUT, "index.html"), "utf8");
+function shellFragment(html, start, end) {
+  const from = html.indexOf(start);
+  if (from < 0) return "";
+  const to = html.indexOf(end, from);
+  return to < 0 ? "" : html.slice(from, to + end.length);
+}
+const sharedHeader = shellFragment(homeShell, '<div class="topline">', "</header>");
+const sharedFooter = shellFragment(homeShell, '<footer class="site-footer">', "</footer>");
+for (const file of walk(path.join(OUT, "angelus")).filter(file => file.endsWith(".html"))) {
+  const html = fs.readFileSync(file, "utf8");
+  if (!sharedHeader || shellFragment(html, '<div class="topline">', "</header>") !== sharedHeader) {
+    fail(path.relative(OUT, file) + ": cabeçalho/menu institucional diverge da página inicial.");
+  }
+  if (!sharedFooter || shellFragment(html, '<footer class="site-footer">', "</footer>") !== sharedFooter) {
+    fail(path.relative(OUT, file) + ": rodapé institucional diverge da página inicial.");
+  }
+}
 const angelusIndex = path.join(OUT, "angelus", "index.html");
 const angelusArticle = path.join(OUT, "angelus", "a-paz-ja-existe-e-e-dom-de-deus", "index.html");
 if (!fs.existsSync(angelusIndex)) fail("Arquivo do Angelus ausente: dist/angelus/index.html.");
@@ -219,6 +237,7 @@ else {
     } catch (error) { fail("JSON-LD do Angelus inválido: " + error.message); }
   }
   if (!html.includes('property="og:type" content="article"') || !html.includes('name="twitter:card"')) fail("Metadados sociais do artigo do Angelus incompletos.");
+  if (!html.includes('class="angelus-share-links"') || !html.includes('data-copy-url=') || !html.includes("facebook.com/sharer/sharer.php") || !html.includes("api.whatsapp.com/send?text=")) fail("Botões de compartilhamento do artigo do Angelus incompletos.");
 }
 
 if (failures.length) {
