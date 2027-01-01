@@ -8,6 +8,10 @@ on:
       - "assets/santo-do-dia.js"
       - "scripts/build.js"
       - "scripts/build-biblia.js"
+      - "scripts/build-oracoes.js"
+      - "scripts/build-angelus.js"
+      - "data/angelus.json"
+      - ".github/workflows/deploy.yml"
       - "scripts/verify-output.js"
       - "scripts/integrate-site.js"
       - "assets/site-integrations.js"
@@ -26,6 +30,8 @@ jobs:
         run: |
           node --check scripts/build.js
           node --check scripts/build-biblia.js
+          node --check scripts/build-oracoes.js
+          node --check scripts/build-angelus.js
           node --check assets/accessibility.js
           node --check assets/songs.js
           node --check assets/santo-do-dia.js
@@ -38,6 +44,13 @@ jobs:
         run: |
           node scripts/build.js
           node scripts/build-biblia.js
+          node scripts/build-oracoes.js
+          BASE_PATH: /site/
+      - name: Build Angelus archive
+        env:
+          BASE_PATH: /site/
+          PUBLICATION_ORIGIN: https://ecodapalavra.com.br
+        run: node scripts/build-angelus.js
       - name: Apply shared SEO and privacy layer
         env:
           BASE_PATH: /site/
@@ -55,6 +68,10 @@ jobs:
           test -s dist/assets/accessibility.js
           test -s dist/assets/songs.js
           test -s dist/assets/santo-do-dia.js
+          test -s dist/angelus/index.html
+          test -s dist/angelus/a-paz-ja-existe-e-e-dom-de-deus/index.html
+          grep -q "Angelus do Papa" dist/index.html
+          grep -q "Angelus do Papa" dist/angelus/index.html
           grep -q 'Pular para o conteúdo' dist/index.html
           grep -q 'site-sidebar' dist/index.html
           grep -q 'site-sidebar' dist/liturgia-diaria/index.html
