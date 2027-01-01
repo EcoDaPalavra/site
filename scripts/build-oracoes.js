@@ -4,10 +4,20 @@ const OUT = path.resolve("dist");
 const SITE = "https://ecodapalavra.com.br";
 const BASE = String(process.env.BASE_PATH || "/site/").replace(/^\/?/, "/").replace(/\/?$/, "/");
 const PRAYERS = [
-  ["oracao-eucaristica-i","Oração Eucarística I — Cânon Romano","Oração Eucarística I ou Cânon Romano, conforme a publicação da Nova Edição (2023).","https://hojeediadeliturgia.wordpress.com/2023/10/15/oracao-eucaristica-i-nova-edicao-2023/"],
-  ["oracao-eucaristica-ii","Oração Eucarística II","Oração Eucarística II, conforme a publicação da Nova Edição (2023).","https://hojeediadeliturgia.wordpress.com/2023/10/08/oracao-eucaristica-ii-nova-edicao-2023/"],
-  ["oracao-eucaristica-iii","Oração Eucarística III","Oração Eucarística III, conforme a publicação da Nova Edição (2023).","https://hojeediadeliturgia.wordpress.com/2023/10/12/oracao-eucaristica-iii-nova-edicao-2023/"],
-  ["oracao-eucaristica-iv","Oração Eucarística IV","Oração Eucarística IV, conforme a publicação da Nova Edição (2023).","https://hojeediadeliturgia.wordpress.com/2023/10/29/oracao-eucaristica-iv-nova-edicao-2023/"]
+  ["oracao-eucaristica-i","Oração Eucarística I — Cânon Romano","Oração Eucarística I ou Cânon Romano."],
+  ["oracao-eucaristica-ii","Oração Eucarística II","Oração Eucarística II."],
+  ["oracao-eucaristica-iii","Oração Eucarística III","Oração Eucarística III."],
+  ["oracao-eucaristica-iv","Oração Eucarística IV","Oração Eucarística IV."],
+  ["oracao-eucaristica-v","Oração Eucarística V","Oração Eucarística V."],
+  ["oracao-eucaristica-reconciliacao-i","Oração Eucarística sobre a Reconciliação I","Oração Eucarística sobre a Reconciliação I."],
+  ["oracao-eucaristica-reconciliacao-ii","Oração Eucarística sobre a Reconciliação II","Oração Eucarística sobre a Reconciliação II."],
+  ["oracao-eucaristica-diversas-circunstancias-i","Oração Eucarística para diversas circunstâncias I","A Igreja a caminho da unidade."],
+  ["oracao-eucaristica-diversas-circunstancias-ii","Oração Eucarística para diversas circunstâncias II","Deus conduz sua Igreja no caminho da salvação."],
+  ["oracao-eucaristica-diversas-circunstancias-iii","Oração Eucarística para diversas circunstâncias III","Jesus, caminho para o Pai."],
+  ["oracao-eucaristica-diversas-circunstancias-iv","Oração Eucarística para diversas circunstâncias IV","Jesus que passa fazendo o bem."],
+  ["oracao-eucaristica-criancas-i","Oração Eucarística para Missa com as crianças I","Oração Eucarística para Missa com as crianças I."],
+  ["oracao-eucaristica-criancas-ii","Oração Eucarística para Missa com as crianças II","Oração Eucarística para Missa com as crianças II."],
+  ["oracao-eucaristica-criancas-iii","Oração Eucarística para Missa com as crianças III","Oração Eucarística para Missa com as crianças III."]
 ];
 function write(file,data){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,data,"utf8");}
 function esc(v){return String(v||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
@@ -53,7 +63,7 @@ function main(){
     return '<div class="oracao-rubrica" role="note" aria-label="Rubrica litúrgica"><span class="oracao-rubrica__linha" aria-hidden="true"></span><p><strong class="oracao-vermelho">'+esc(label)+'</strong>'+(segment.text?' — <span class="oracao-vermelho">'+renderInline(segment.text)+'</span>':'')+'</p><span class="oracao-rubrica__linha" aria-hidden="true"></span></div>';
    }
    if(segment.type!=="texto")return "";
-   const response=segment.who==="T";
+   const response=segment.who==="T" || segment.who==="T.";
    return '<p class="oracao-paragrafo'+(response?' oracao-resposta':'')+'">'+(segment.who?'<strong class="oracao-interlocutor">'+esc(segment.who)+':</strong> ':'')+renderInline(segment.text||"")+'</p>';
   }).join("")+'</div>';
  }
