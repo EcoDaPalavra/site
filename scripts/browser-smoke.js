@@ -79,7 +79,7 @@ const server = http.createServer((req,res)=>{
       const nav=page.locator("main .eco-share-links");
       await nav.waitFor({state:"visible"});
       for(const host of ["facebook.com/sharer","api.whatsapp.com/send","linkedin.com/sharing"]) {
-        if(!(await nav.locator("a").evaluateAll(links=>links.some(a=>a.href.includes(host))))) throw new Error("link de compartilhamento ausente: "+host);
+        if(!(await nav.locator("a").evaluateAll((links,expectedHost)=>links.some(a=>a.href.includes(expectedHost)),host))) throw new Error("link de compartilhamento ausente: "+host);
       }
       const url=await nav.locator(".eco-copy-link").getAttribute("data-copy-url");
       if(!url || !url.includes("/oracao-eucaristica-ii/")) throw new Error("URL de cópia incorreta");
