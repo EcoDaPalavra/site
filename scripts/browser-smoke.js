@@ -29,6 +29,7 @@ const server = http.createServer((req,res)=>{
   try {
     await check("consentimento: rejeitar, persistir e não carregar GTM",async context=>{
       const page=await context.newPage();
+      await page.route("https://www.googletagmanager.com/**",route=>route.abort());
       await page.goto("http://127.0.0.1:4173/");
       await page.locator("#eco-cookie-banner").waitFor({state:"visible"});
       await page.locator("[data-eco-reject]").click();
@@ -153,6 +154,17 @@ const server = http.createServer((req,res)=>{
       await panel.locator('[data-speech="stop"]').click();
       const state=await page.evaluate(()=>window.__speech);
       if(!state.spoken.length||state.cancelled<1) throw new Error("comandos do leitor dinâmico não chegaram à API");
+    });
+    await check("GTM: só carregar após consentimento e emitir bootstrap",async context=>{
+      const page=await context.newPage();
+      await page.route("https://www.googletagmanager.com/**",route=>route.abort());
+      await page.goto("http://127.0.0.1:4173/");
+      if(await page.locator('script[src*="googletagmanager.com/gtm.js"]').count()) throw new Error("GTM carregou antes da escolha");
+      await page.locator("[data-eco-accept]").click();
+      const gtm=page.locator('script[src*="googletagmanager.com/gtm.js?id=GTM-TEST123"]');
+      if(await gtm.count()!==1) throw new Error("script GTM não foi inserido após consentimento");
+      const bootstrap=await page.evaluate(()=>({start:window.dataLayer.some(x=>x&&x.event==="gtm.js"&&x["gtm.start"]),consent:window.dataLayer.some(x=>x&&x.event==="eco_consent_update")}));
+      if(!bootstrap.start||!bootstrap.consent) throw new Error("bootstrap GTM ou atualização de consentimento ausente");
     });
     await check("consentimento: aceitar todos e personalizar",async context=>{
       const page=await context.newPage();

@@ -25,6 +25,7 @@ jobs:
           PUBLICATION_ORIGIN: https://ecodapalavra.com.br
           CANONICAL_ORIGIN: https://ecodapalavra.com.br
           INDEXABLE: "true"
+          GTM_CONTAINER_ID: GTM-TEST123
         run: |
           node scripts/build.js
           node scripts/build-biblia.js
