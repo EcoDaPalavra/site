@@ -36,10 +36,12 @@ const server = http.createServer((req,res)=>{
       const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("eco-cookie-consent-v1")));
       if(!saved || saved.analytics!==false || saved.marketing!==false) throw new Error("preferências de rejeição não foram persistidas");
       if(await page.locator('script[src*="googletagmanager.com/gtm.js"]').count()) throw new Error("GTM foi carregado após rejeição");
+      const savedEvents=await page.evaluate(()=>window.dataLayer.filter(x=>x&&x.event).map(x=>x.event));
+      if(!savedEvents.includes("eco_cookie_consent_saved")) throw new Error("evento de gravação do consentimento não foi emitido");
       await page.reload();
       if(await page.locator("#eco-cookie-banner").isVisible()) throw new Error("banner reapareceu após recarregar");
       const events=await page.evaluate(()=>window.dataLayer.filter(x=>x&&x.event).map(x=>x.event));
-      if(!events.includes("eco_cookie_consent_saved") || events.includes("page_view")) throw new Error("eventos de consentimento/page_view incorretos após rejeição");
+      if(events.includes("page_view")) throw new Error("page_view foi emitido sem consentimento");
     });
     await check("preferências: foco, Escape e restauração",async context=>{
       const page=await context.newPage();
