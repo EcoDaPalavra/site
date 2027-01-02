@@ -4,6 +4,9 @@ const path = require("node:path");
 const OUT = path.resolve("dist");
 const BASE = String(process.env.BASE_PATH || "/").replace(/^\/?/, "/").replace(/\/?$/, "/");
 const failures = [];
+const qualityWarnings = [];
+const canonicalUrls = new Map();
+const titleValues = new Map();
 let htmlCount = 0;
 
 function walk(dir) {
@@ -27,6 +30,20 @@ for (const file of htmlFiles) {
   htmlCount++;
   const html = fs.readFileSync(file, "utf8");
   const relative = path.relative(OUT, file);
+  const titleMatch = html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i);
+  const titleText = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, "").replace(/\\s+/g, " ").trim() : "";
+  if (!titleText) fail(relative + ": título HTML ausente ou vazio.");
+  else titleValues.set(titleText, (titleValues.get(titleText) || 0) + 1);
+  const canonicalMatchForAudit = html.match(/<link\\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
+  if (!canonicalMatchForAudit || !/^https:\\/\\//i.test(canonicalMatchForAudit[1])) fail(relative + ": canonical ausente ou não usa HTTPS absoluto.");
+  else canonicalUrls.set(canonicalMatchForAudit[1], (canonicalUrls.get(canonicalMatchForAudit[1]) || 0) + 1);
+  const descriptionForAudit = html.match(/<meta\\b[^>]*name=["']description["'][^>]*content=["']([^"']*)["']/i);
+  if (!descriptionForAudit || !descriptionForAudit[1].trim()) fail(relative + ": meta description vazia.");
+  else if (descriptionForAudit[1].trim().length < 50) qualityWarnings.push(relative + ": meta description curta (" + descriptionForAudit[1].trim().length + " caracteres).");
+  const ogImageForAudit = html.match(/<meta\\b[^>]*property=["']og:image["'][^>]*content=["']([^"']*)["']/i);
+  const twitterImageForAudit = html.match(/<meta\\b[^>]*name=["']twitter:image["'][^>]*content=["']([^"']*)["']/i);
+  if (!ogImageForAudit || !/^https:\\/\\//i.test(ogImageForAudit[1])) fail(relative + ": og:image ausente ou não usa HTTPS absoluto.");
+  if (!twitterImageForAudit || !/^https:\\/\\//i.test(twitterImageForAudit[1])) fail(relative + ": twitter:image ausente ou não usa HTTPS absoluto.");
 
   // A entrada administrativa é uma página isolada, sem navegação pública nem sidebar.
   // Todas as páginas editoriais continuam obrigadas a incluir o layout global.
@@ -259,6 +276,17 @@ if (!integrationsSource.includes('target.matches(".eco-copy-link,.copy-link,.ang
 }
 if (!integrationsCss.includes(".eco-share-links") || !integrationsCss.includes("@media(max-width:520px)")) {
   fail("Estilos responsivos do compartilhamento global ausentes.");
+}
+
+for (const [url, count] of canonicalUrls) {
+  if (count > 1) fail("URL canônica duplicada em " + count + " páginas: " + url);
+}
+for (const [title, count] of titleValues) {
+  if (count > 1) qualityWarnings.push("Título HTML repetido em " + count + " páginas: " + title);
+}
+if (qualityWarnings.length) {
+  console.warn("Alertas de qualidade SEO (não bloqueantes):");
+  qualityWarnings.forEach(item => console.warn(" - " + item));
 }
 
 if (failures.length) {
