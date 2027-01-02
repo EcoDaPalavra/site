@@ -43,7 +43,7 @@ for (const file of htmlFiles) {
   const ogImageForAudit = html.match(/<meta\b[^>]*property=["']og:image["'][^>]*content=["']([^"']*)["']/i);
   const twitterImageForAudit = html.match(/<meta\b[^>]*name=["']twitter:image["'][^>]*content=["']([^"']*)["']/i);
   if (!ogImageForAudit || !/^https:\/\//i.test(ogImageForAudit[1])) fail(relative + ": og:image ausente ou não usa HTTPS absoluto.");
-  if (!twitterImageForAudit || !/^https:\\/\\//i.test(twitterImageForAudit[1])) fail(relative + ": twitter:image ausente ou não usa HTTPS absoluto.");
+  if (!twitterImageForAudit || !/^https:\/\//i.test(twitterImageForAudit[1])) fail(relative + ": twitter:image ausente ou não usa HTTPS absoluto.");
 
   // A entrada administrativa é uma página isolada, sem navegação pública nem sidebar.
   // Todas as páginas editoriais continuam obrigadas a incluir o layout global.
