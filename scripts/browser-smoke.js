@@ -71,7 +71,7 @@ const server = http.createServer((req,res)=>{
       await panel.locator('[data-speech="stop"]').click();
       if(!(await panel.locator('[data-speech="stop"]').isDisabled())) throw new Error("parar permaneceu habilitado após interromper");
       const state=await page.evaluate(()=>window.__speech);
-      if(!state.spoken.length || state.paused!==1 || state.resumed!==1 || state.cancelled<2) throw new Error("API de voz não recebeu os comandos esperados");
+      if(!state.spoken.length || state.paused!==1 || state.resumed!==1 || state.cancelled<2) throw new Error("API de voz não recebeu os comandos esperados: "+JSON.stringify(state));
     });
     await check("compartilhamento: página de oração e links sociais",async context=>{
       const page=await context.newPage();
