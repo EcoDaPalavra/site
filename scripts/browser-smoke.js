@@ -57,8 +57,8 @@ const server = http.createServer((req,res)=>{
     await check("leitor: iniciar, pausar, continuar e parar",async context=>{
       await context.addInitScript(()=>{
         window.__speech={spoken:[],cancelled:0,paused:0,resumed:0};
-        window.SpeechSynthesisUtterance=function(text){this.text=text;};
-        window.speechSynthesis={getVoices:()=>[{lang:"pt-BR"}],speak:u=>window.__speech.spoken.push(u.text),cancel:()=>window.__speech.cancelled++,pause:()=>window.__speech.paused++,resume:()=>window.__speech.resumed++};
+        Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:function(text){this.text=text;}});
+        Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{getVoices:()=>[{lang:"pt-BR"}],speak:u=>window.__speech.spoken.push(u.text),cancel:()=>window.__speech.cancelled++,pause:()=>window.__speech.paused++,resume:()=>window.__speech.resumed++}});
       });
       const page=await context.newPage();
       await page.goto("http://127.0.0.1:4173/biblia/genesis/1/");
@@ -71,7 +71,7 @@ const server = http.createServer((req,res)=>{
       await panel.locator('[data-speech="stop"]').click();
       if(!(await panel.locator('[data-speech="stop"]').isDisabled())) throw new Error("parar permaneceu habilitado após interromper");
       const state=await page.evaluate(()=>window.__speech);
-      if(!state.spoken.length || state.paused!==1 || state.resumed!==1 || state.cancelled<2) throw new Error("API de voz não recebeu os comandos esperados");
+      if(!state.spoken.length || state.paused!==1 || state.resumed!==1 || state.cancelled<2) throw new Error("API de voz não recebeu os comandos esperados: "+JSON.stringify(state));
     });
     await check("compartilhamento: página de oração e links sociais",async context=>{
       const page=await context.newPage();
@@ -79,7 +79,7 @@ const server = http.createServer((req,res)=>{
       const nav=page.locator("main .eco-share-links");
       await nav.waitFor({state:"visible"});
       for(const host of ["facebook.com/sharer","api.whatsapp.com/send","linkedin.com/sharing"]) {
-        if(!(await nav.locator("a").evaluateAll(links=>links.some(a=>a.href.includes(host))))) throw new Error("link de compartilhamento ausente: "+host);
+        if(!(await nav.locator("a").evaluateAll((links,expectedHost)=>links.some(a=>a.href.includes(expectedHost)),host))) throw new Error("link de compartilhamento ausente: "+host);
       }
       const url=await nav.locator(".eco-copy-link").getAttribute("data-copy-url");
       if(!url || !url.includes("/oracao-eucaristica-ii/")) throw new Error("URL de cópia incorreta");
