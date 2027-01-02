@@ -106,6 +106,95 @@ const server = http.createServer((req,res)=>{
       const dims=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
       if(dims.scroll>dims.width+1) throw new Error("rolagem horizontal: viewport "+dims.width+"px, documento "+dims.scroll+"px");
     });
+
+    await check("tema e fonte: alternância, persistência e dataLayer",async context=>{
+      const page=await context.newPage();
+      await page.goto("http://127.0.0.1:4173/liturgia-diaria/?date=2027-01-02");
+      const before=await page.evaluate(()=>({theme:document.documentElement.dataset.theme,size:getComputedStyle(document.documentElement).getPropertyValue("--reading-size").trim()}));
+      await page.locator("#themeBtn").click();
+      const afterTheme=await page.evaluate(()=>document.documentElement.dataset.theme);
+      if(afterTheme===before.theme) throw new Error("tema não alternou");
+      await page.locator("#fontUp").click();
+      const afterSize=await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--reading-size").trim());
+      if(!afterSize || afterSize===before.size) throw new Error("tamanho da fonte não mudou");
+      const events=await page.evaluate(()=>window.dataLayer.filter(x=>x&&x.event==="eco_accessibility_setting").map(x=>x.setting));
+      if(!events.includes("theme")||!events.includes("font_scale")) throw new Error("eventos de acessibilidade ausentes: "+events.join(","));
+      await page.reload();
+      if(await page.evaluate(()=>document.documentElement.dataset.theme)!==afterTheme) throw new Error("tema não persistiu após recarregar");
+    });
+    await check("menu móvel: teclado, aria-expanded e foco",async context=>{
+      const page=await context.newPage({viewport:{width:390,height:844}});
+      await page.goto("http://127.0.0.1:4173/");
+      const toggle=page.locator(".site-header .nav-toggle");
+      const nav=page.locator("#main-nav");
+      await toggle.waitFor({state:"visible"});
+      await toggle.focus();
+      await page.keyboard.press("Enter");
+      if(await toggle.getAttribute("aria-expanded")!=="true") throw new Error("Enter não abriu o menu");
+      if(!(await nav.evaluate(el=>el.classList.contains("is-open")))) throw new Error("menu não recebeu is-open");
+      if(!(await toggle.evaluate(el=>el===document.activeElement))) throw new Error("foco saiu do botão após abrir");
+      await page.keyboard.press("Space");
+      if(await toggle.getAttribute("aria-expanded")!=="false") throw new Error("Espaço não fechou o menu");
+    });
+    await check("leitor dinâmico: inicialização após atualização da Liturgia",async context=>{
+      await context.addInitScript(()=>{
+        window.__speech={spoken:[],cancelled:0,paused:0,resumed:0};
+        Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:function(text){this.text=text;}});
+        Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{getVoices:()=>[{lang:"pt-BR"}],speak:u=>window.__speech.spoken.push(u.text),cancel:()=>window.__speech.cancelled++,pause:()=>window.__speech.paused++,resume:()=>window.__speech.resumed++}});
+      });
+      const page=await context.newPage();
+      await page.goto("http://127.0.0.1:4173/liturgia-diaria/?date=2027-01-02");
+      await page.locator("#liturgiaContent").evaluate(root=>{
+        root.innerHTML='<section class="celebration"><h2 class="celebration-title">Celebração inserida dinamicamente</h2><section class="reading-assistant"><button type="button" data-speech="play">Ouvir</button><button type="button" data-speech="pause" disabled>Pausar</button><button type="button" data-speech="stop" disabled>Parar</button><label>Velocidade <select data-speech="rate"><option value="1" selected>1×</option></select></label><p data-speech="status"></p></section><p class="plain-paragraph">Texto litúrgico de teste para leitura.</p></section>';
+      });
+      const panel=page.locator("#liturgiaContent .reading-assistant");
+      await panel.locator('[data-speech="play"]').click();
+      if(await panel.locator('[data-speech="pause"]').isDisabled()) throw new Error("leitor dinâmico não foi inicializado");
+      await panel.locator('[data-speech="stop"]').click();
+      const state=await page.evaluate(()=>window.__speech);
+      if(!state.spoken.length||state.cancelled<1) throw new Error("comandos do leitor dinâmico não chegaram à API");
+    });
+    await check("consentimento: aceitar todos e personalizar",async context=>{
+      const page=await context.newPage();
+      await page.goto("http://127.0.0.1:4173/");
+      await page.locator("[data-eco-accept]").click();
+      const accepted=await page.evaluate(()=>({saved:JSON.parse(localStorage.getItem("eco-cookie-consent-v1")),events:window.dataLayer.filter(x=>x&&x.event).map(x=>x.event)}));
+      if(!accepted.saved||accepted.saved.analytics!==true||accepted.saved.marketing!==true) throw new Error("aceitação integral não foi persistida");
+      if(!accepted.events.includes("page_view")||!accepted.events.includes("eco_consent_update")) throw new Error("eventos de consentimento/page_view ausentes");
+      await page.evaluate(()=>localStorage.removeItem("eco-cookie-consent-v1"));
+      await page.reload();
+      await page.locator("[data-eco-customize]").click();
+      await page.locator("#eco-consent-analytics").check();
+      await page.locator("#eco-consent-marketing").uncheck();
+      await page.locator("[data-eco-save]").click();
+      const custom=await page.evaluate(()=>JSON.parse(localStorage.getItem("eco-cookie-consent-v1")));
+      if(!custom||custom.analytics!==true||custom.marketing!==false) throw new Error("preferências personalizadas não foram persistidas");
+    });
+    await check("responsividade: páginas principais em múltiplas larguras",async context=>{
+      const page=await context.newPage();
+      const paths=["/","/oracoes/oracao-eucaristica/","/biblia/genesis/1/","/liturgia-diaria/?date=2027-01-02"];
+      for(const width of [320,360,390,768,1024,1440]){
+        await page.setViewportSize({width,height:900});
+        for(const path of paths){
+          await page.goto("http://127.0.0.1:4173"+path,{waitUntil:"domcontentloaded"});
+          await page.waitForTimeout(120);
+          const dims=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
+          if(dims.scroll>dims.width+1) throw new Error(path+" excede viewport "+width+"px (documento "+dims.scroll+"px)");
+        }
+      }
+    });
+    await check("dataLayer: navegação interna registrada",async context=>{
+      const page=await context.newPage();
+      await page.goto("http://127.0.0.1:4173/");
+      const toggle=page.locator(".site-header .nav-toggle");
+      await toggle.click();
+      const link=page.locator('#main-nav a[href]').first();
+      await link.waitFor({state:"visible"});
+      await link.evaluate(a=>a.addEventListener("click",e=>e.preventDefault(),{once:true}));
+      await link.click();
+      const events=await page.evaluate(()=>window.dataLayer.filter(x=>x&&x.event==="eco_internal_navigation"));
+      if(!events.length) throw new Error("eco_internal_navigation não foi emitido");
+    });
   } finally {
     await browser.close();
     await new Promise(resolve=>server.close(resolve));
