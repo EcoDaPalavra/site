@@ -145,7 +145,7 @@ const server = http.createServer((req,res)=>{
       const page=await context.newPage();
       await page.goto("http://127.0.0.1:4173/liturgia-diaria/?date=2027-01-02");
       await page.locator("#liturgiaContent").evaluate(root=>{
-        root.innerHTML='<section class="celebration"><h2 class="celebration-title">Celebração inserida dinamicamente</h2><section class="reading-assistant"><button type="button" data-speech="play">Ouvir</button><button type="button" data-speech="pause" disabled>Pausar</button><button type="button" data-speech="stop" disabled>Parar</button><p data-speech="status"></p></section><p class="plain-paragraph">Texto litúrgico de teste para leitura.</p></section>';
+        root.innerHTML='<section class="celebration"><h2 class="celebration-title">Celebração inserida dinamicamente</h2><section class="reading-assistant"><button type="button" data-speech="play">Ouvir</button><button type="button" data-speech="pause" disabled>Pausar</button><button type="button" data-speech="stop" disabled>Parar</button><label>Velocidade <select data-speech="rate"><option value="1" selected>1×</option></select></label><p data-speech="status"></p></section><p class="plain-paragraph">Texto litúrgico de teste para leitura.</p></section>';
       });
       const panel=page.locator("#liturgiaContent .reading-assistant");
       await panel.locator('[data-speech="play"]').click();
@@ -186,6 +186,8 @@ const server = http.createServer((req,res)=>{
     await check("dataLayer: navegação interna registrada",async context=>{
       const page=await context.newPage();
       await page.goto("http://127.0.0.1:4173/");
+      const toggle=page.locator(".site-header .nav-toggle");
+      await toggle.click();
       const link=page.locator('#main-nav a[href]').first();
       await link.waitFor({state:"visible"});
       await link.evaluate(a=>a.addEventListener("click",e=>e.preventDefault(),{once:true}));
