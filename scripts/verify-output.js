@@ -30,19 +30,19 @@ for (const file of htmlFiles) {
   htmlCount++;
   const html = fs.readFileSync(file, "utf8");
   const relative = path.relative(OUT, file);
-  const titleMatch = html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i);
-  const titleText = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, "").replace(/\\s+/g, " ").trim() : "";
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const titleText = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim() : "";
   if (!titleText) fail(relative + ": título HTML ausente ou vazio.");
   else titleValues.set(titleText, (titleValues.get(titleText) || 0) + 1);
-  const canonicalMatchForAudit = html.match(/<link\\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
-  if (!canonicalMatchForAudit || !/^https:\\/\\//i.test(canonicalMatchForAudit[1])) fail(relative + ": canonical ausente ou não usa HTTPS absoluto.");
+  const canonicalMatchForAudit = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
+  if (!canonicalMatchForAudit || !/^https:\/\//i.test(canonicalMatchForAudit[1])) fail(relative + ": canonical ausente ou não usa HTTPS absoluto.");
   else canonicalUrls.set(canonicalMatchForAudit[1], (canonicalUrls.get(canonicalMatchForAudit[1]) || 0) + 1);
-  const descriptionForAudit = html.match(/<meta\\b[^>]*name=["']description["'][^>]*content=["']([^"']*)["']/i);
+  const descriptionForAudit = html.match(/<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']*)["']/i);
   if (!descriptionForAudit || !descriptionForAudit[1].trim()) fail(relative + ": meta description vazia.");
   else if (descriptionForAudit[1].trim().length < 50) qualityWarnings.push(relative + ": meta description curta (" + descriptionForAudit[1].trim().length + " caracteres).");
-  const ogImageForAudit = html.match(/<meta\\b[^>]*property=["']og:image["'][^>]*content=["']([^"']*)["']/i);
-  const twitterImageForAudit = html.match(/<meta\\b[^>]*name=["']twitter:image["'][^>]*content=["']([^"']*)["']/i);
-  if (!ogImageForAudit || !/^https:\\/\\//i.test(ogImageForAudit[1])) fail(relative + ": og:image ausente ou não usa HTTPS absoluto.");
+  const ogImageForAudit = html.match(/<meta\b[^>]*property=["']og:image["'][^>]*content=["']([^"']*)["']/i);
+  const twitterImageForAudit = html.match(/<meta\b[^>]*name=["']twitter:image["'][^>]*content=["']([^"']*)["']/i);
+  if (!ogImageForAudit || !/^https:\/\//i.test(ogImageForAudit[1])) fail(relative + ": og:image ausente ou não usa HTTPS absoluto.");
   if (!twitterImageForAudit || !/^https:\\/\\//i.test(twitterImageForAudit[1])) fail(relative + ": twitter:image ausente ou não usa HTTPS absoluto.");
 
   // A entrada administrativa é uma página isolada, sem navegação pública nem sidebar.
