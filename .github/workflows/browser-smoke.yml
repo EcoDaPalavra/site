@@ -1,0 +1,38 @@
+name: Browser functional smoke tests
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "assets/**"
+      - "scripts/**"
+      - "pages/liturgia-diaria.html"
+      - "data/**"
+      - ".github/workflows/browser-smoke.yml"
+  workflow_dispatch:
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build all public sections
+        env:
+          BASE_PATH: /
+          PUBLICATION_ORIGIN: https://ecodapalavra.com.br
+          CANONICAL_ORIGIN: https://ecodapalavra.com.br
+          INDEXABLE: "true"
+        run: |
+          node scripts/build.js
+          node scripts/build-biblia.js
+          node scripts/build-oracoes.js
+          node scripts/build-angelus.js
+          node scripts/integrate-site.js
+          node scripts/verify-output.js
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run browser functional smoke tests
+        run: node scripts/browser-smoke.js
