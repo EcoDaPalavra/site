@@ -57,8 +57,8 @@ const server = http.createServer((req,res)=>{
     await check("leitor: iniciar, pausar, continuar e parar",async context=>{
       await context.addInitScript(()=>{
         window.__speech={spoken:[],cancelled:0,paused:0,resumed:0};
-        window.SpeechSynthesisUtterance=function(text){this.text=text;};
-        window.speechSynthesis={getVoices:()=>[{lang:"pt-BR"}],speak:u=>window.__speech.spoken.push(u.text),cancel:()=>window.__speech.cancelled++,pause:()=>window.__speech.paused++,resume:()=>window.__speech.resumed++};
+        Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:function(text){this.text=text;}});
+        Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{getVoices:()=>[{lang:"pt-BR"}],speak:u=>window.__speech.spoken.push(u.text),cancel:()=>window.__speech.cancelled++,pause:()=>window.__speech.paused++,resume:()=>window.__speech.resumed++}});
       });
       const page=await context.newPage();
       await page.goto("http://127.0.0.1:4173/biblia/genesis/1/");
